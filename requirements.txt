@@ -1,0 +1,30 @@
+# PauseShop dependencies (CPU-only, Windows-friendly), tested with Python 3.11 on Windows 11.
+# Install inside the project venv:  pip install -r requirements.txt
+# Note: on Windows, the torch wheel from PyPI is the CPU build, which is what we want.
+# Versions are pinned to the ones verified to install and run on this machine.
+
+# --- Deep learning core ---
+torch==2.15.0
+torchvision==0.29.2
+
+# --- Phase 1: clothing detection + segmentation (YOLOv8, DeepFashion2 weights) ---
+ultralytics==8.4.236
+huggingface_hub==2.7.0     # downloads the pretrained weights from Hugging Face
+
+# --- Image handling / numerics ---
+numpy==2.4.6
+opencv-python==5.1.0.95
+Pillow==13.0.0
+pandas==3.1.2
+matplotlib==3.11.2
+tqdm==4.70.1
+
+# --- Phase 3-4: CLIP embeddings, zero-shot descriptions, similarity search ---
+open_clip_torch==4.3.0
+faiss-cpu==1.16.1
+kaggle==2.2.5              # downloads the product catalog
+
+# --- Phase 5: web backend ---
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34   # lets FastAPI receive uploaded frame images

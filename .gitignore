@@ -1,0 +1,62 @@
+# ------------------------------------------------------------
+# PauseShop .gitignore
+# Rule: code and small docs/figures go in git. Datasets, model
+# weights, videos, indexes, embeddings and the venv never do.
+# ------------------------------------------------------------
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Big / generated folders (datasets, weights, debug outputs)
+data/
+models/
+outputs/
+runs/
+
+# Model weights and checkpoints, wherever they end up
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+*.bin
+
+# Videos
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.m4v
+
+# FAISS index, embeddings, cached arrays
+*.faiss
+*.index
+*.npy
+*.npz
+*.pkl
+
+# Dataset archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Credentials (never commit)
+kaggle.json
+.env
+.claude/settings.local.json
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
