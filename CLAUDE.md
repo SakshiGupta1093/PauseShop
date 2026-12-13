@@ -105,7 +105,35 @@ data/ models/ outputs/ .venv/   git-ignored
   - Early sign for Phase 6 (5 queries): cut-out beat the plain box crop on jeans and Zidane's jacket; the box crop of the
     bus fleece picked up the blue bus and returned navy shirts.
 - Phase 3 timings: index build 20.7 min (14 images/s, once). Search 75-260 ms per garment after the first.
-  Cold start of a fresh Python process (imports + loading detector, person model, CLIP, index) ~25-30 s, once per server start.
+  Cold start of a fresh Python process (imports + loading detector, person model, CLIP, index) ~12-30 s, once per server start.
+
+## Phase 3 fixes (user-requested, after the Phase 3 commit)
+Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30, 130, 170, 230, 270, 290, 310, 350,
+360, 410, 450, 510, 520, 550 s), 40 garments. I judged each top-5 list: "good" = at least 3 of 5 products plausible
+(same kind of garment and similar main colour). Result: 13 good, 25 bad, 2 wrong detections (R13 jacket bottom as
+"trousers", R40 coat as "skirt"). Judgments: `outputs/analysis/my_judgments.csv` (not in git; row ids match
+`outputs/analysis/all_garments_log.csv` and `all_garments_part*.png`, made with skipping/cutoff disabled).
+1. **Kidswear excluded at search time** (switch `EXCLUDE_KIDSWEAR`, no rebuild): CatalogSearch builds its FAISS
+   ID selectors only from allowed products. Kidswear = gender Boys/Girls OR a kids word in the name
+   (`KIDSWEAR_NAME_PATTERN`), because many kids' items are labelled Men/Women (the "Levis Kids ... Dean White Black" hub
+   is gender "Men"). Excludes 1,259 of 17,627. The 51 Men/Women items caught by name were all kids brands.
+   Side effect: new hubs appear ("Hanes Men Black Pack of 3 T-shirt" in 17 of 40 lists, "Nike Windrunner Yellow Jacket"
+   in 10, Urban Yoga capris for trousers). Hubness is a general CLIP image-to-image issue here.
+2. **Skip too small / too fragmented** (`MIN_GARMENT_AREA` = 1.5% of frame, `MAX_GARMENT_PIECES` = 2,
+   `MIN_PIECE_SHARE` = 5% specks ignored). `GarmentCrop` now has `area_fraction`, `pieces`, `skip_reason`; skipped
+   garments are kept and logged, not searched. Data: the only 2 garments under 1.5% were bad/wrong; the next (1.95%) was
+   good. Piece count is a weak signal (2-piece garments good 2/8 vs 1-piece 11/30) and open jackets are naturally 2
+   pieces, so a limit of 1 would drop good results (Zidane, R14). No garment had more than 2 significant pieces.
+   The user's example (240 s #1, two scraps) is caught by the score cutoff instead (top score 0.578).
+3. **"No good match" cutoff** `NO_GOOD_MATCH_SCORE` = 0.70 (`catalog.is_good_match()`): the user's pattern holds only at
+   the low end. Good lists' top-1 scores: 0.707-0.860 (median 0.793); bad: 0.578-0.792 (median 0.699). Every list
+   below 0.70 was bad (13 of 25 bad, 0 of 13 good). Above 0.70 they overlap (bad up to 0.792), and scores are not
+   comparable across groups (bad trousers median 0.716). Margin is thin (0.707 vs 0.70); recheck in Phase 6.
+   Other cutoffs: 0.75 drops 19 bad / 4 good; 0.80 drops 25 bad / 7 good.
+4. Final run with all fixes: 40 garments -> 24 shown (13 good = 54%, was 13/40 = 33%), 14 no good match (all bad or
+   wrong detection), 2 skipped. Figures: `outputs/similar_products.png` (before) vs `outputs/similar_products_after.png`
+   (same 5 frames, after), `outputs/similar_products_new_frames_part1/2.png` (14 new frames), each with a `_log.csv`.
+- `search_similar.py` log statuses: `shown`, `no_good_match`, `skipped` (+ reason); NO GOOD MATCH rows are red in the figure.
 
 ## Known issues and notes for later phases
 - Class confusion between shirt and outwear (bus.jpg fleece, Tears of Steel military jacket and patterned jacket all
@@ -114,8 +142,9 @@ data/ models/ outputs/ .venv/   git-ignored
   on shoulder stays in the plaid shirt's mask). Trimming can't fix that.
 - When one person's arm crosses in front of another's garment, trimming removes that band (correct, but leaves a gap in the cut-out).
 - Occluders such as bridge railings stay inside garment masks.
-- **Phase 4 idea (not decided, ask the user):** for weak, fragmented cut-outs, combine the image embedding with the
-  CLIP text embedding of the Phase 4 description (e.g. "a navy blue jacket") into one query vector.
+- **Phase 4 plan (user approved the idea):** combine the image embedding with the CLIP text embedding of the
+  Phase 4 description (e.g. "a navy blue jacket") into one query vector, as a config on/off switch for the report.
+- `outputs/analysis/my_judgments.csv` is report-relevant but git-ignored; consider moving it to `reports/` in Phase 6.
 - Catalog photos are tiny (60x80) and blurry after upscaling, while query crops are sharp: a domain gap. Matching relies
   on colour/shape/garment type more than fine texture.
 - `kaggle==2.2.5` imports `six` without declaring it: `six` is pinned in requirements.txt.
@@ -132,6 +161,8 @@ data/ models/ outputs/ .venv/   git-ignored
 - [x] Tears of Steel downloaded, frames extracted, Phase 1 checked on 4 movie frames
 - [x] Phase 2: person segmentation, mask trimming (switchable), background removal + garment crops (committed and pushed)
 - [x] Phase 3: catalog download, dedupe + garment groups, CLIP embeddings, FAISS index, search test with group filter
+  (committed 2e85d16, pushed)
+- [x] Phase 3 fixes: kidswear filter, skip small/fragmented garments, no-good-match cutoff, 14 more test frames
   (committed and pushed)
 - [ ] Phase 4: CLIP zero-shot descriptions + Google Shopping link
 - [ ] Phase 5: FastAPI backend + web player

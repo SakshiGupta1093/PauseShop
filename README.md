@@ -73,9 +73,13 @@ python -m scripts.crop_garments --images path\to\frame.jpg
 python -m scripts.search_similar --frames path\to\frame.jpg
 ```
 
-Settings such as detection thresholds and the on/off switches used for the report
-comparisons (`TRIM_MASKS_TO_PERSON`, `FILTER_SEARCH_BY_GARMENT_GROUP`) are in
-[pauseshop/config.py](pauseshop/config.py).
+`search_similar` also writes a `_log.csv` next to the figure: one line per garment with its
+size, number of mask pieces and status (`shown`, `no_good_match`, or `skipped` with the reason).
+
+Settings are in [pauseshop/config.py](pauseshop/config.py), including the on/off switches used
+for the report comparisons (`TRIM_MASKS_TO_PERSON`, `FILTER_SEARCH_BY_GARMENT_GROUP`,
+`EXCLUDE_KIDSWEAR`) and the quality thresholds (`MIN_GARMENT_AREA`, `MAX_GARMENT_PIECES`,
+`NO_GOOD_MATCH_SCORE`).
 
 ## Project layout
 

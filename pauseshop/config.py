@@ -58,6 +58,17 @@ MIN_PERSON_OVERLAP = 0.5
 CROP_PADDING = 0.05                      # margin around each crop, as a fraction of the box size
 CROP_BACKGROUND_BGR = (255, 255, 255)    # white, like the catalog's product photos
 
+# Skip garments that are too small or too fragmented to search well. Skipped garments
+# are still logged with the reason (counted in the report), but not searched.
+# Chosen from 40 garments in 19 frames (see CLAUDE.md, "Phase 3 fixes"):
+#   - below 1.5% of the frame: the 2 garments there were both bad (one was a mis-detection);
+#     the next smallest (1.95%) gave good results, so we don't go higher.
+#   - pieces: open jackets are naturally 2 pieces (left and right halves), and a limit of 1
+#     would have skipped 2 good results, so we only skip 3 or more pieces.
+MIN_GARMENT_AREA = 0.015     # minimum mask area as a fraction of the frame (0.015 = 1.5%); 0 disables
+MAX_GARMENT_PIECES = 2       # maximum number of separate mask pieces; None disables
+MIN_PIECE_SHARE = 0.05       # when counting pieces, ignore specks smaller than 5% of the garment's mask
+
 # ---------------------------------------------------------------------------
 # Phase 3: product catalog, CLIP embeddings, FAISS index
 # ---------------------------------------------------------------------------
@@ -88,6 +99,13 @@ INDEX_PRODUCTS_CSV = INDEX_DIR / "catalog_products.csv"   # row i of this table 
 INDEX_EMBEDDINGS = INDEX_DIR / "catalog_embeddings.npy"   # raw embeddings (handy for evaluation)
 SEARCH_TOP_K = 5               # products shown per garment
 
+# "No good match" cutoff on the best product's similarity: below it, we say "no close
+# match" instead of showing poor products. None disables.
+# From 38 judged garments in 19 frames: every result list whose top score was below 0.70
+# was bad (13 of 25 bad lists) and no good list scored below 0.707. Above 0.70, good and
+# bad overlap (bad lists reached 0.79), so this removes about half the bad lists, not all.
+NO_GOOD_MATCH_SCORE = 0.70
+
 # Garment-group filter. ON/OFF switch for the report comparison:
 #   True  -> only return products of the same coarse group as the detected garment
 #            (a jacket can match any top, but never shorts or jeans)
@@ -95,6 +113,13 @@ SEARCH_TOP_K = 5               # products shown per garment
 # Without it, 4 of 5 test queries returned products from the wrong group
 # (e.g. black shorts for a black jacket), because CLIP compares overall color/shape.
 FILTER_SEARCH_BY_GARMENT_GROUP = True
+
+# Kidswear filter. ON/OFF switch for the report comparison:
+#   True  -> never return children's clothing (the demo videos show adults only)
+#   False -> search adult and kids' items alike
+# Applied when the index is loaded (no rebuild needed). Without it, one kids' T-shirt
+# showed up in 7 of 13 test result lists.
+EXCLUDE_KIDSWEAR = True
 
 # Detector class -> coarse group. All six upper-body classes form one "top" group,
 # because the detector often mixes up shirts and jackets (see Phase 1 notes).

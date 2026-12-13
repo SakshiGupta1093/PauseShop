@@ -13,6 +13,8 @@ For each garment:
        spill onto a neighbor
     2. paint every pixel outside the mask white
     3. crop to the garment's box, plus a small margin
+    4. check the mask is big enough and not too fragmented to search well; if not,
+       the garment gets a skip_reason (it is kept, so it can be logged and counted)
 
 Why white? The catalog photos show each product on a plain white background.
 Making our query crops look the same should help CLIP compare the garment itself,
@@ -20,6 +22,7 @@ not the street or room behind it. Phase 6 measures whether this actually helps.
 """
 from dataclasses import dataclass, replace
 
+import cv2
 import numpy as np
 
 from pauseshop import config
@@ -33,6 +36,9 @@ class GarmentCrop:
     person_index: int | None    # which person wears it (index into person masks), None if unknown
     cutout: np.ndarray          # garment on a white background, cropped (BGR)
     box_crop: np.ndarray        # same rectangle with the original background (BGR)
+    area_fraction: float        # mask area / frame area (0.05 = the garment covers 5% of the frame)
+    pieces: int                 # number of separate mask pieces (specks ignored)
+    skip_reason: str | None     # why this garment is not searched, or None if it is fine
 
 
 # ---------------------------------------------------------------------------
@@ -122,6 +128,29 @@ def cut_out(image_bgr: np.ndarray, detection: Detection,
     return cutout, box_crop
 
 
+# ---------------------------------------------------------------------------
+# Step 4: is this garment worth searching?
+# ---------------------------------------------------------------------------
+
+def count_pieces(mask: np.ndarray, min_share: float = config.MIN_PIECE_SHARE) -> int:
+    """
+    Number of separate pieces in a mask (connected regions of True pixels).
+    Specks smaller than `min_share` of the whole mask are not counted.
+    """
+    _, _, stats, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=8)
+    piece_sizes = stats[1:, cv2.CC_STAT_AREA]  # row 0 describes the background, so skip it
+    return int((piece_sizes >= min_share * piece_sizes.sum()).sum())
+
+
+def find_skip_reason(area_fraction: float, pieces: int) -> str | None:
+    """Return why a garment is too small or too fragmented to search, or None if it is fine."""
+    if area_fraction < config.MIN_GARMENT_AREA:
+        return f"too small ({100 * area_fraction:.1f}% of frame < {100 * config.MIN_GARMENT_AREA:.1f}%)"
+    if config.MAX_GARMENT_PIECES is not None and pieces > config.MAX_GARMENT_PIECES:
+        return f"too fragmented ({pieces} pieces > {config.MAX_GARMENT_PIECES})"
+    return None
+
+
 def extract_garments(image_bgr: np.ndarray, detections: list[Detection],
                      person_masks: list[np.ndarray] | None = None,
                      trim_to_person: bool = config.TRIM_MASKS_TO_PERSON) -> list[GarmentCrop]:
@@ -129,12 +158,23 @@ def extract_garments(image_bgr: np.ndarray, detections: list[Detection],
     Phase 2 entry point: turn the detector's output into clean garment crops.
 
     person_masks (from PersonSegmenter) is only used when trim_to_person is True.
+    Every detection comes back as a GarmentCrop; check `skip_reason` before searching it.
     """
+    frame_area = image_bgr.shape[0] * image_bgr.shape[1]
     garments = []
     for detection in detections:
         wearer = None
         if trim_to_person and person_masks:
             detection, wearer = trim_to_wearer(detection, person_masks)
         cutout, box_crop = cut_out(image_bgr, detection)
-        garments.append(GarmentCrop(detection=detection, person_index=wearer, cutout=cutout, box_crop=box_crop))
+
+        # Judge the final (trimmed) mask.
+        area_fraction = float(detection.mask.sum()) / frame_area
+        pieces = count_pieces(detection.mask)
+
+        garments.append(GarmentCrop(
+            detection=detection, person_index=wearer, cutout=cutout, box_crop=box_crop,
+            area_fraction=area_fraction, pieces=pieces,
+            skip_reason=find_skip_reason(area_fraction, pieces),
+        ))
     return garments

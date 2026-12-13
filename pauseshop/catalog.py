@@ -10,7 +10,8 @@ Offline, once (scripts/build_index.py):
 
 Online, on every pause (CatalogSearch.search):
     embed the garment crop with CLIP and ask FAISS for the 5 nearest product embeddings,
-    optionally only among products of the same garment group as the detection.
+    optionally only among products of the same garment group as the detection and
+    leaving out kidswear. is_good_match() then says whether the best one is close enough to show.
 """
 import hashlib
 from pathlib import Path
@@ -45,6 +46,23 @@ def catalog_garment_group(sub_category: str, article_type: str) -> str:
     if article_type == "Skirts":
         return "skirt"
     return "trousers"  # the rest of Bottomwear: jeans, trousers, track pants, leggings, capris, ...
+
+
+# Words in a product name that mark children's clothing ("Kid's", "Boys", "Girl", "Teens", ...).
+KIDSWEAR_NAME_PATTERN = r"\b(?:kids?|kid's|kidswear|boys?|boy's|girls?|girl's|teens?|infants?|baby)\b"
+
+
+def is_kidswear(products: pd.DataFrame) -> pd.Series:
+    """
+    True for every children's product.
+
+    The catalog's gender column alone is not enough: many kids' items are labeled
+    "Men" or "Women" (e.g. "Levis Kids Boy's Dean White Black Kidswear" has gender "Men").
+    So an item counts as kidswear if its gender is Boys/Girls OR its name contains a kids word.
+    """
+    kids_gender = products["gender"].isin(["Boys", "Girls"])
+    kids_name = products["productDisplayName"].str.contains(KIDSWEAR_NAME_PATTERN, case=False, regex=True)
+    return kids_gender | kids_name
 
 
 # ---------------------------------------------------------------------------
@@ -109,37 +127,46 @@ def build_index(embeddings: np.ndarray) -> faiss.Index:
 class CatalogSearch:
     """Loads the saved index and answers: which products look most like this garment?"""
 
-    def __init__(self, embedder: ClipEmbedder):
+    def __init__(self, embedder: ClipEmbedder,
+                 filter_by_group: bool = config.FILTER_SEARCH_BY_GARMENT_GROUP,
+                 exclude_kidswear: bool = config.EXCLUDE_KIDSWEAR):
         if not config.INDEX_FILE.exists():
             raise FileNotFoundError(
                 f"No catalog index at {config.INDEX_FILE}.\n"
                 "Build it first with:  python -m scripts.build_index"
             )
         self.embedder = embedder
+        self.filter_by_group = filter_by_group
         self.index = faiss.read_index(str(config.INDEX_FILE))
         self.products = pd.read_csv(config.INDEX_PRODUCTS_CSV)  # row i = vector i in the index
 
-        # For each garment group, a FAISS "ID selector" listing the products in that group.
-        # Passing one to search() makes FAISS consider only those products (exact filtering).
-        self.group_selectors = {}
-        for group, rows in self.products.groupby("garment_group").groups.items():
-            self.group_selectors[group] = faiss.IDSelectorBatch(np.array(rows, dtype="int64"))
+        # Which products may appear in results at all.
+        allowed = pd.Series(True, index=self.products.index)
+        if exclude_kidswear:
+            allowed &= ~is_kidswear(self.products)
+
+        # FAISS "ID selectors": lists of the products a search may return. Passing one to
+        # index.search() makes FAISS consider only those products (exact filtering, no rebuild).
+        #   "all"            -> every allowed product
+        #   "top", "dress".. -> allowed products of that garment group
+        self.selectors = {"all": faiss.IDSelectorBatch(np.flatnonzero(allowed).astype("int64"))}
+        for group in self.products["garment_group"].unique():
+            rows = np.flatnonzero(allowed & (self.products["garment_group"] == group))
+            self.selectors[group] = faiss.IDSelectorBatch(rows.astype("int64"))
 
     def search(self, image: Image.Image, group: str | None = None,
                k: int = config.SEARCH_TOP_K) -> list[dict]:
         """
         Return the k most similar products, best first, each as a dict with a 'similarity' score.
 
-        group: the detected garment's coarse group ("top", "trousers", ...). When given and
-               config.FILTER_SEARCH_BY_GARMENT_GROUP is on, only products of that group are searched.
+        group: the detected garment's coarse group ("top", "trousers", ...). When given and the
+               group filter is on, only products of that group are searched.
         """
         query = self.embedder.embed_images([image])  # shape (1, 512)
 
-        if group is not None and config.FILTER_SEARCH_BY_GARMENT_GROUP:
-            params = faiss.SearchParameters(sel=self.group_selectors[group])
-            scores, rows = self.index.search(query, k, params=params)
-        else:
-            scores, rows = self.index.search(query, k)  # shapes (1, k): similarities and row numbers
+        selector_name = group if (group is not None and self.filter_by_group) else "all"
+        params = faiss.SearchParameters(sel=self.selectors[selector_name])
+        scores, rows = self.index.search(query, k, params=params)  # shapes (1, k): similarities, row numbers
 
         results = []
         for score, row in zip(scores[0], rows[0]):
@@ -148,3 +175,16 @@ class CatalogSearch:
             product["image_path"] = str(product_image_path(product["id"]))
             results.append(product)
         return results
+
+
+def is_good_match(results: list[dict], cutoff: float | None = config.NO_GOOD_MATCH_SCORE) -> bool:
+    """
+    True if the best product is similar enough to show (see config.NO_GOOD_MATCH_SCORE).
+    Below the cutoff the results were almost always poor in our tests, so the UI should
+    say "no close match" instead.
+    """
+    if not results:
+        return False
+    if cutoff is None:
+        return True
+    return results[0]["similarity"] >= cutoff
