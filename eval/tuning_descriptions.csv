@@ -1,0 +1,41 @@
+row,frame,garment,detector_label,ref_type,ref_outerwear,detector_outerwear,clip_type,clip_type_score,clip_outerwear,clip_colour,clip_colour_score,colour_ok,clip_pattern,clip_pattern_score,pattern_ok,description,shown_in_phase3
+R1,zidane,1,long sleeved outwear,suit jacket,yes,yes,coat,0.303,yes,olive green,0.521,False,plain,0.921,True,olive green coat,True
+R2,zidane,2,long sleeved outwear,suit jacket,yes,yes,blazer,0.553,yes,black,0.461,True,plain,0.821,True,black blazer,False
+R3,tears_of_steel_720p_t0040.0s,1,trousers,jeans,-,no,trousers,0.358,no,navy blue,0.452,True,plain,0.755,True,navy blue trousers,True
+R4,tears_of_steel_720p_t0040.0s,2,long sleeved outwear,jacket,yes,yes,jacket,0.274,yes,navy blue,0.241,True,printed,0.452,False,navy blue printed jacket,False
+R5,tears_of_steel_720p_t0040.0s,3,trousers,leggings,-,no,leggings,0.66,no,pink,0.633,False,plain,0.314,True,pink leggings,True
+R6,tears_of_steel_720p_t0040.0s,4,long sleeved outwear,jacket,yes,yes,jacket,0.368,yes,blue,0.606,True,plain,0.867,True,blue jacket,True
+R7,tears_of_steel_720p_t0180.0s,1,long sleeved shirt,military jacket,yes,no,leather jacket,0.494,yes,brown,0.597,True,plain,0.547,True,brown leather jacket,True
+R8,tears_of_steel_720p_t0180.0s,2,long sleeved outwear,jacket,yes,yes,jacket,0.402,yes,brown,0.287,True,plaid,0.938,True,brown plaid jacket,True
+R9,tears_of_steel_720p_t0240.0s,1,long sleeved outwear,jacket,yes,yes,tank top,0.233,no,brown,0.298,True,plain,0.906,True,brown tank top,False
+R10,tears_of_steel_720p_t0240.0s,2,long sleeved shirt,patterned shirt,unsure,no,raincoat,0.536,yes,maroon,0.482,True,floral,0.578,True,maroon floral raincoat,False
+R11,tears_of_steel_720p_t0240.0s,3,long sleeved outwear,plaid shirt,no,yes,denim jacket,0.416,yes,brown,0.22,False,plaid,0.977,True,brown plaid denim jacket,True
+R12,tears_of_steel_720p_t0280.0s,1,long sleeved shirt,jacket,yes,no,raincoat,0.894,yes,blue,0.486,True,printed,0.497,True,blue printed raincoat,True
+R13,tears_of_steel_720p_t0280.0s,2,trousers,wrong_detection,-,no,jeans,0.336,no,yellow,0.455,False,printed,0.443,False,yellow printed jeans,False
+R14,tears_of_steel_720p_t0030.0s,1,long sleeved outwear,jacket,yes,yes,raincoat,0.372,yes,navy blue,0.42,False,plain,0.924,True,navy blue raincoat,True
+R15,tears_of_steel_720p_t0030.0s,2,trousers,jeans,-,no,cargo pants,0.4,no,black,0.607,True,plain,0.751,True,black cargo pants,True
+R16,tears_of_steel_720p_t0030.0s,3,long sleeved shirt,jacket,yes,no,jacket,0.51,yes,blue,0.436,True,printed,0.607,False,blue printed jacket,True
+R17,tears_of_steel_720p_t0030.0s,4,trousers,leggings,-,no,leggings,0.77,no,pink,0.703,False,printed,0.692,False,pink printed leggings,True
+R18,tears_of_steel_720p_t0130.0s,1,long sleeved outwear,jacket,yes,yes,denim jacket,0.548,yes,blue,0.315,True,plaid,0.902,True,blue plaid denim jacket,False
+R19,tears_of_steel_720p_t0170.0s,1,trousers,trousers,-,no,leggings,0.285,no,black,0.503,True,plain,0.593,True,black leggings,True
+R20,tears_of_steel_720p_t0170.0s,2,long sleeved outwear,plaid shirt/coat,unsure,yes,denim jacket,0.382,yes,navy blue,0.236,True,plaid,0.985,True,navy blue plaid denim jacket,True
+R21,tears_of_steel_720p_t0230.0s,1,long sleeved outwear,patterned shirt,unsure,yes,raincoat,0.56,yes,maroon,0.328,True,floral,0.688,True,maroon floral raincoat,True
+R22,tears_of_steel_720p_t0270.0s,1,trousers,jeans,-,no,trousers,0.615,no,navy blue,0.389,True,plain,0.76,True,navy blue trousers,False
+R23,tears_of_steel_720p_t0270.0s,2,long sleeved outwear,jacket,yes,yes,leather jacket,0.289,yes,navy blue,0.562,True,plain,0.828,True,navy blue leather jacket,True
+R24,tears_of_steel_720p_t0290.0s,1,trousers,trousers,-,no,trousers,0.394,no,black,0.577,True,plain,0.877,True,black trousers,False
+R25,tears_of_steel_720p_t0290.0s,2,long sleeved shirt,leather jacket,yes,no,raincoat,0.569,yes,maroon,0.624,True,plain,0.859,True,maroon raincoat,True
+R26,tears_of_steel_720p_t0290.0s,3,long sleeved shirt,military jacket,yes,no,leather jacket,0.434,yes,brown,0.672,True,plain,0.467,True,brown leather jacket,False
+R27,tears_of_steel_720p_t0310.0s,1,long sleeved outwear,jacket,yes,yes,raincoat,0.833,yes,black,0.414,True,plain,0.916,True,black raincoat,True
+R28,tears_of_steel_720p_t0350.0s,1,trousers,jeans,-,no,trousers,0.372,no,grey,0.237,False,plain,0.433,True,grey trousers,False
+R29,tears_of_steel_720p_t0350.0s,2,trousers,leggings,-,no,track pants,0.575,no,pink,0.3,False,plain,0.618,True,pink track pants,False
+R30,tears_of_steel_720p_t0350.0s,3,long sleeved outwear,jacket,yes,yes,jacket,0.417,yes,blue,0.554,True,plain,0.78,True,blue jacket,True
+R31,tears_of_steel_720p_t0350.0s,4,long sleeved outwear,jacket,yes,yes,denim jacket,0.542,yes,blue,0.588,True,plain,0.458,True,blue denim jacket,True
+R32,tears_of_steel_720p_t0360.0s,1,short sleeved shirt,t-shirt,no,no,denim jacket,0.402,yes,navy blue,0.602,False,plain,0.469,False,navy blue denim jacket,True
+R33,tears_of_steel_720p_t0410.0s,1,long sleeved shirt,military jacket,yes,no,leather jacket,0.287,yes,brown,0.776,True,plain,0.461,True,brown leather jacket,False
+R34,tears_of_steel_720p_t0410.0s,2,long sleeved shirt,patterned shirt,unsure,no,tank top,0.482,no,brown,0.565,False,plaid,0.446,False,brown plaid tank top,False
+R35,tears_of_steel_720p_t0450.0s,1,long sleeved shirt,rain jacket,yes,no,raincoat,0.278,yes,beige,0.535,True,plain,0.794,True,beige raincoat,True
+R36,tears_of_steel_720p_t0510.0s,1,trousers,jeans,-,no,track pants,0.343,no,blue,0.309,True,plain,0.524,True,blue track pants,True
+R37,tears_of_steel_720p_t0510.0s,2,long sleeved outwear,jacket,yes,yes,raincoat,0.888,yes,navy blue,0.411,True,plain,0.734,True,navy blue raincoat,False
+R38,tears_of_steel_720p_t0520.0s,1,short sleeved shirt,t-shirt,no,no,tank top,0.236,no,blue,0.316,False,plain,0.56,True,blue tank top,True
+R39,tears_of_steel_720p_t0550.0s,1,long sleeved shirt,plaid shirt/coat,unsure,no,denim jacket,0.42,yes,brown,0.387,True,plaid,0.699,True,brown plaid denim jacket,False
+R40,tears_of_steel_720p_t0550.0s,2,skirt,wrong_detection,-,no,skirt,0.603,no,brown,0.232,False,plaid,0.833,False,brown plaid skirt,False

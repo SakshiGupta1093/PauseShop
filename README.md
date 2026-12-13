@@ -68,24 +68,38 @@ python -m scripts.detect_image --images path\to\frame.jpg
 # Saves a comparison figure: box crop | mask cut-out | mask trimmed to its person
 python -m scripts.crop_garments --images path\to\frame.jpg
 
-# Phase 3: for every garment in a frame, find the 5 most similar catalog products
+# Phases 3-4: for every garment in a frame, describe it ("navy blue jacket"), build its
+# Google Shopping link and find the 5 most similar catalog products
 # (default image: data/test_images/zidane.jpg)
 python -m scripts.search_similar --frames path\to\frame.jpg
+
+# Phase 4 tuning: compare text/image weights for the search on the tuning frames
+python -m scripts.compare_text_weights
 ```
 
 `search_similar` also writes a `_log.csv` next to the figure: one line per garment with its
-size, number of mask pieces and status (`shown`, `no_good_match`, or `skipped` with the reason).
+size, number of mask pieces, description, Google Shopping link and status (`shown`,
+`no_good_match`, or `skipped` with the reason).
 
 Settings are in [pauseshop/config.py](pauseshop/config.py), including the on/off switches used
 for the report comparisons (`TRIM_MASKS_TO_PERSON`, `FILTER_SEARCH_BY_GARMENT_GROUP`,
-`EXCLUDE_KIDSWEAR`) and the quality thresholds (`MIN_GARMENT_AREA`, `MAX_GARMENT_PIECES`,
-`NO_GOOD_MATCH_SCORE`).
+`EXCLUDE_KIDSWEAR`, `FUSE_TEXT_WITH_IMAGE`) and the tuned values (`MIN_GARMENT_AREA`,
+`MAX_GARMENT_PIECES`, `NO_GOOD_MATCH_SCORE`, `TEXT_WEIGHT`).
+
+## Tuning data
+
+The thresholds and weights were chosen on 19 **tuning frames** listed in
+[eval/tuning_frames.txt](eval/tuning_frames.txt). The evidence is in `eval/`: hand judgments
+of the image-only results (`tuning_judgments.csv`), reference labels per garment
+(`tuning_garment_labels.csv`), the text-weight comparison (`text_weight_comparison.csv`) and
+the CLIP descriptions (`tuning_descriptions.csv`). The final evaluation uses different frames.
 
 ## Project layout
 
 ```
-pauseshop/     pipeline code (config, detection, garments, ...)
+pauseshop/     pipeline code (config, detection, garments, embeddings, catalog, describe)
 scripts/       runnable entry points
+eval/          tuning frame list, labels and results (small CSV/text files)
 data/          datasets, videos, frames, test images   (not in git)
 models/        model weights                           (not in git)
 outputs/       debug images from the scripts           (not in git)

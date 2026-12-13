@@ -1,16 +1,19 @@
 """
-Phase 3 test: for every garment in a frame, find the most similar catalog products.
+Phase 3 + 4 test: for every garment in a frame, describe it and find similar catalog products.
 
 Runs the pipeline so far on each frame:
-    detect garments -> segment people -> cut out each garment -> search the catalog
+    detect garments -> segment people -> cut out each garment -> CLIP description
+    -> search the catalog (image embedding, mixed with the description's text embedding
+       when FUSE_TEXT_WITH_IMAGE is on)
 and saves:
-    <out>.png       one row per garment: the cut-out, then its top-5 products with their
-                    name and CLIP cosine similarity. Skipped garments show the reason;
-                    rows below the "no good match" cutoff are marked in red (products still
-                    drawn, so the decision can be checked). Long runs are split into
+    <out>.png       one row per garment: the cut-out with its description, then its top-5
+                    products with their name and search score. Skipped garments show the
+                    reason; rows below the "no good match" cutoff are marked in red (products
+                    still drawn, so the decision can be checked). Long runs are split into
                     <out>_part1.png, <out>_part2.png, ...
-    <out>_log.csv   one line per garment: size, pieces, status (shown / no_good_match /
-                    skipped, with the reason), top scores. Use it to count cases for the report.
+    <out>_log.csv   one line per garment: size, pieces, description, Google Shopping link,
+                    status (shown / no_good_match / skipped, with the reason), scores.
+                    Use it to count cases for the report.
 
 Usage (from the repo root, with the venv active):
     python -m scripts.search_similar                                  # uses data/test_images/zidane.jpg
@@ -18,7 +21,7 @@ Usage (from the repo root, with the venv active):
 
 Switches in pauseshop/config.py change what it does:
     TRIM_MASKS_TO_PERSON, FILTER_SEARCH_BY_GARMENT_GROUP, EXCLUDE_KIDSWEAR,
-    MIN_GARMENT_AREA, MAX_GARMENT_PIECES, NO_GOOD_MATCH_SCORE
+    MIN_GARMENT_AREA, MAX_GARMENT_PIECES, NO_GOOD_MATCH_SCORE, FUSE_TEXT_WITH_IMAGE, TEXT_WEIGHT
 """
 import argparse
 import textwrap
@@ -33,7 +36,8 @@ import pandas as pd
 from PIL import Image
 
 from pauseshop import config
-from pauseshop.catalog import CatalogSearch, is_good_match
+from pauseshop.catalog import CatalogSearch, fuse_query, is_good_match
+from pauseshop.describe import GarmentDescriber
 from pauseshop.detection import ClothingDetector, PersonSegmenter
 from pauseshop.embeddings import ClipEmbedder, bgr_to_pil
 from pauseshop.garments import extract_garments
@@ -85,13 +89,16 @@ def main() -> None:
 
     start = time.perf_counter()
     detector, person_segmenter = ClothingDetector(), PersonSegmenter()
-    searcher = CatalogSearch(ClipEmbedder())
+    embedder = ClipEmbedder()
+    describer = GarmentDescriber(embedder)
+    searcher = CatalogSearch()
     print(f"Models + index loaded in {time.perf_counter() - start:.1f} s ({searcher.index.ntotal} products)")
     print(f"TRIM_MASKS_TO_PERSON={config.TRIM_MASKS_TO_PERSON}  "
           f"FILTER_SEARCH_BY_GARMENT_GROUP={config.FILTER_SEARCH_BY_GARMENT_GROUP}  "
           f"EXCLUDE_KIDSWEAR={config.EXCLUDE_KIDSWEAR}\n"
           f"MIN_GARMENT_AREA={config.MIN_GARMENT_AREA}  MAX_GARMENT_PIECES={config.MAX_GARMENT_PIECES}  "
-          f"NO_GOOD_MATCH_SCORE={config.NO_GOOD_MATCH_SCORE}\n")
+          f"NO_GOOD_MATCH_SCORE={config.NO_GOOD_MATCH_SCORE}\n"
+          f"FUSE_TEXT_WITH_IMAGE={config.FUSE_TEXT_WITH_IMAGE}  TEXT_WEIGHT={config.TEXT_WEIGHT}\n")
 
     figure_rows, log_rows = [], []
     for frame_path in args.frames:
@@ -109,20 +116,32 @@ def main() -> None:
             row_id = len(log_rows) + 1
             header = (f"R{row_id} {frame_path.stem} #{i} {label} "
                       f"({100 * garment.area_fraction:.1f}% of frame, {garment.pieces} piece(s))")
-            query = bgr_to_pil(garment.cutout)
+            crop = bgr_to_pil(garment.cutout)
 
-            results = None
+            results, description, best_image = None, None, None
             if garment.skip_reason:
                 status = "skipped"
                 print(f"{header}\n  SKIPPED: {garment.skip_reason}\n")
             else:
                 start = time.perf_counter()
+                image_embedding = embedder.embed_images([crop])
+                description = describer.describe(image_embedding, group)
+                if config.FUSE_TEXT_WITH_IMAGE:
+                    text_embedding = describer.embed_description(description.text)
+                    query = fuse_query(image_embedding, text_embedding, config.TEXT_WEIGHT)
+                else:
+                    query = image_embedding
                 results = searcher.search(query, group=group)
+                # The cutoff is checked on the image-only score it was tuned on.
+                best_image = searcher.best_image_score(image_embedding, group)
                 elapsed = time.perf_counter() - start
-                status = "shown" if is_good_match(results) else "no_good_match"
-                print(f"{header}  [group '{group}', search {elapsed * 1000:.0f} ms]")
+                status = "shown" if is_good_match(best_image) else "no_good_match"
+                print(f"{header}  [group '{group}', describe + search {elapsed * 1000:.0f} ms]")
+                print(f"  description: {description.text}  (type {description.type_score:.2f}, "
+                      f"colour {description.colour_score:.2f}, pattern {description.pattern_score:.2f})")
+                print(f"  {description.shopping_url}")
                 if status == "no_good_match":
-                    print(f"  NO GOOD MATCH: best score {results[0]['similarity']:.3f} < {config.NO_GOOD_MATCH_SCORE}")
+                    print(f"  NO GOOD MATCH: best image score {best_image:.3f} < {config.NO_GOOD_MATCH_SCORE}")
                 for rank, product in enumerate(results, start=1):
                     print(f"  {rank}. {product['similarity']:.3f}  {product['articleType']:<12} {product['productDisplayName']}")
                 print()
@@ -130,15 +149,20 @@ def main() -> None:
             log_rows.append({
                 "row": f"R{row_id}", "frame": frame_path.stem, "garment": i, "label": label, "group": group,
                 "area_pct": round(100 * garment.area_fraction, 2), "pieces": garment.pieces,
+                "description": description.text if description else "",
                 "status": status,
                 "skip_reason": garment.skip_reason or "",
+                "best_image_score": round(best_image, 4) if best_image is not None else None,
                 "top1_score": round(results[0]["similarity"], 4) if results else None,
                 "top5_mean_score": round(sum(p["similarity"] for p in results) / len(results), 4) if results else None,
                 "top1_product": results[0]["productDisplayName"] if results else "",
+                "shopping_url": description.shopping_url if description else "",
             })
+            title = f"R{row_id} {frame_path.stem.replace('tears_of_steel_720p_', '')}\n#{i} {label}"
+            if description:
+                title += f"\n\"{description.text}\""
             figure_rows.append({
-                "title": f"R{row_id} {frame_path.stem.replace('tears_of_steel_720p_', '')}\n#{i} {label}",
-                "query": query, "results": results, "skip_reason": garment.skip_reason,
+                "title": title, "query": crop, "results": results, "skip_reason": garment.skip_reason,
                 "no_good_match": status == "no_good_match",
             })
 

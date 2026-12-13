@@ -8,4 +8,6 @@ This package holds the computer-vision pipeline. Each module is one stage:
     garments.py   - Phase 2: background removal, giving one clean crop per garment
     embeddings.py - Phase 3: CLIP model that turns images (and text) into vectors
     catalog.py    - Phase 3: product catalog, FAISS index, similar-product search
+                    (Phase 4: optionally mixed with the description's text embedding)
+    describe.py   - Phase 4: zero-shot description ("navy blue jacket") + Google Shopping link
 """

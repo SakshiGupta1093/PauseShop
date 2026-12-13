@@ -1,0 +1,41 @@
+row,frame,garment,detector_label,group,area_pct,pieces,top1_score_image_only,top1_product,judgment,note
+R1,zidane,1,long sleeved outwear,top,18.54,2,0.8071,Nike Men Football Soccer Black Jacket,good,black jackets for a black suit jacket
+R2,zidane,2,long sleeved outwear,top,13.37,1,0.6637,Arrow New York Men Black Check Slim Fit Shirt,bad,only 1 blazer fits; cut-out has a gap where Zidane's arm crosses
+R3,tears_of_steel_720p_t0040.0s,1,trousers,trousers,2.94,1,0.7798,French Connection Men Blue Jeans,good,5/5 jeans
+R4,tears_of_steel_720p_t0040.0s,2,long sleeved outwear,top,4.2,2,0.6451,Puma Men's Summer Graphic White T-shirt,bad,open jacket = two dark strips; results are T-shirts
+R5,tears_of_steel_720p_t0040.0s,3,trousers,trousers,2.72,1,0.7655,Domyos Women Black Capri,bad,black leggings with pink stripes; only 2/5 dark bottoms
+R6,tears_of_steel_720p_t0040.0s,4,long sleeved outwear,top,3.93,1,0.7502,Nike Men Windrunner Yellow Jacket,bad,"blue/black jacket; 2/5 plausible (black puffer, dark hoodie)"
+R7,tears_of_steel_720p_t0180.0s,1,long sleeved shirt,top,10.48,1,0.7251,Nike Men Casual Black Jacket,good,military jacket -> 4 dark jackets (colour a bit off: olive vs black)
+R8,tears_of_steel_720p_t0180.0s,2,long sleeved outwear,top,14.3,1,0.7074,Scullers Men White Check Shirt,good,dark jacket over plaid shirt -> 4 check shirts
+R9,tears_of_steel_720p_t0240.0s,1,long sleeved outwear,top,2.43,2,0.5783,Tantra Unisex Printed Green Tshirts,bad,two tiny dark scraps -> T-shirts
+R10,tears_of_steel_720p_t0240.0s,2,long sleeved shirt,top,9.77,1,0.6581,Nike Womens White Top,bad,fragmented red patterned shirt -> white/pink T-shirts
+R11,tears_of_steel_720p_t0240.0s,3,long sleeved outwear,top,13.27,1,0.7138,Locomotive Men Blue Check Shirt,good,plaid shirt -> 4 check shirts
+R12,tears_of_steel_720p_t0280.0s,1,long sleeved shirt,top,6.41,1,0.7932,Nike Men Windrunner Yellow Jacket,good,navy jacket with yellow print -> 5 jackets
+R13,tears_of_steel_720p_t0280.0s,2,trousers,trousers,1.29,1,0.7698,French Connection Men Blue Jeans,wrong_detection,'trousers' box is really the bottom of the jacket
+R14,tears_of_steel_720p_t0030.0s,1,long sleeved outwear,top,4.92,2,0.8171,Nike Women Football Red Jacket,good,open grey jacket -> 4 dark jackets/sweatshirt
+R15,tears_of_steel_720p_t0030.0s,2,trousers,trousers,3.59,1,0.7525,Urban Yoga Men Grey  Bottom Yoga Pants,bad,dark jeans -> grey yoga pants and capris
+R16,tears_of_steel_720p_t0030.0s,3,long sleeved shirt,top,6.2,1,0.751,Nike Men Windrunner Yellow Jacket,good,borderline: 3 dark hoodies/jackets
+R17,tears_of_steel_720p_t0030.0s,4,trousers,trousers,2.79,1,0.8408,Domyos Women Black Capri,good,black leggings with pink -> black track pants with pink trim
+R18,tears_of_steel_720p_t0130.0s,1,long sleeved outwear,top,15.27,1,0.6206,Locomotive Men Blue Check Shirt,bad,dark jacket in a dark scene -> check shirts and T-shirts
+R19,tears_of_steel_720p_t0170.0s,1,trousers,trousers,4.43,1,0.7408,Urban Yoga Women Yoga Grey Capri,bad,"dark trousers; 2/5 plausible (jeans, navy track pants)"
+R20,tears_of_steel_720p_t0170.0s,2,long sleeved outwear,top,4.35,2,0.7233,Hanes Men Black Pack of 3 T-shirt,bad,plaid shirt seen from behind (2 pieces) -> plain T-shirts
+R21,tears_of_steel_720p_t0230.0s,1,long sleeved outwear,top,16.16,1,0.721,Nike Men's As Cruiser T-Shirts,bad,red patterned shirt fragment -> T-shirts
+R22,tears_of_steel_720p_t0270.0s,1,trousers,trousers,3.79,1,0.6981,Urban Yoga Women Yoga Grey Capri,bad,dark jeans -> grey capris and brown trousers
+R23,tears_of_steel_720p_t0270.0s,2,long sleeved outwear,top,3.39,2,0.7841,Hanes Men Black Pack of 3 T-shirt,bad,open black leather jacket -> T-shirts (high score 0.784)
+R24,tears_of_steel_720p_t0290.0s,1,trousers,trousers,6.89,1,0.6877,Black Coffee  Brown Formal Trousers,bad,brown trousers; 2/5 brown trousers
+R25,tears_of_steel_720p_t0290.0s,2,long sleeved shirt,top,24.39,1,0.7916,Hanes Men Black Pack of 3 T-shirt,bad,red leather jacket; 2/5 red jackets (high score 0.792)
+R26,tears_of_steel_720p_t0290.0s,3,long sleeved shirt,top,12.03,1,0.6586,Tantra Unisex Printed Red Tshirts,bad,brown leather jacket -> T-shirts
+R27,tears_of_steel_720p_t0310.0s,1,long sleeved outwear,top,8.27,2,0.7755,Hanes Men Black Pack of 3 T-shirt,bad,two dark scraps -> T-shirts (high score 0.775)
+R28,tears_of_steel_720p_t0350.0s,1,trousers,trousers,2.37,1,0.6745,Urban Yoga Women's Fitted Yoga Cream Track Pant,bad,dark trousers; 2/5 plausible
+R29,tears_of_steel_720p_t0350.0s,2,trousers,trousers,1.3,1,0.7162,Urban Yoga Women's Fitted Yoga Blue Track Pant,bad,small trousers crop -> light-coloured yoga pants
+R30,tears_of_steel_720p_t0350.0s,3,long sleeved outwear,top,4.2,1,0.7282,Nike Men Windrunner Yellow Jacket,bad,"blue/black jacket; 2/5 plausible (navy jacket, dark hoodie)"
+R31,tears_of_steel_720p_t0350.0s,4,long sleeved outwear,top,3.46,1,0.74,Nike Men Windrunner Yellow Jacket,bad,patterned jacket; only the yellow/blue windbreaker fits
+R32,tears_of_steel_720p_t0360.0s,1,short sleeved shirt,top,9.64,1,0.8595,Hanes Men Black Pack of 3 T-shirt,good,borderline: light tee under a jacket -> grey/white T-shirts
+R33,tears_of_steel_720p_t0410.0s,1,long sleeved shirt,top,10.37,1,0.5982,Tantra Unisex Printed Blue Tshirts,bad,military jacket -> bright printed T-shirts
+R34,tears_of_steel_720p_t0410.0s,2,long sleeved shirt,top,11.21,2,0.6694,Nike Womens White Top,bad,red jacket in 2 pieces -> T-shirts
+R35,tears_of_steel_720p_t0450.0s,1,long sleeved shirt,top,16.36,1,0.8141,Hanes Men Black Pack of 3 T-shirt,good,"borderline: white hooded top -> white/grey tees, light shirts"
+R36,tears_of_steel_720p_t0510.0s,1,trousers,trousers,1.95,1,0.7357,Urban Yoga Women Yoga Grey Capri,good,"borderline: grey-blue trousers -> grey capris/pants, jeans"
+R37,tears_of_steel_720p_t0510.0s,2,long sleeved outwear,top,3.95,1,0.6989,Nike Men Windrunner Yellow Jacket,bad,navy jacket with yellow lining; only the windbreaker fits
+R38,tears_of_steel_720p_t0520.0s,1,short sleeved shirt,top,6.83,1,0.8019,Hanes Men Black Pack of 3 T-shirt,good,borderline: grey tee under a jacket -> grey/dark T-shirts
+R39,tears_of_steel_720p_t0550.0s,1,long sleeved shirt,top,6.94,1,0.6252,Tantra Unisex Printed Blue Tshirts,bad,brown plaid shirt from behind -> bright T-shirts
+R40,tears_of_steel_720p_t0550.0s,2,skirt,skirt,4.3,1,0.6224,United Colors of Benetton Women Black Skirt,wrong_detection,'skirt' is really the old man's coat

@@ -1,0 +1,24 @@
+# TUNING FRAMES: used to choose thresholds and settings (garment size/pieces limits,
+# the "no good match" score cutoff, the text/image weight). Do NOT use these for the
+# Phase 6 evaluation: evaluate on separate frames that played no part in tuning.
+# One path per line, relative to the repo root. Garment numbers (#1, #2, ...) follow the
+# detector's output order (most confident first), as in eval/tuning_judgments.csv.
+data/test_images/zidane.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0040.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0180.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0240.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0280.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0030.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0130.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0170.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0230.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0270.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0290.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0310.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0350.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0360.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0410.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0450.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0510.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0520.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0550.0s.jpg

@@ -138,3 +138,21 @@ DETECTOR_CLASS_TO_GROUP = {
     "vest dress": "dress",
     "sling dress": "dress",
 }
+
+# ---------------------------------------------------------------------------
+# Phase 4: zero-shot description + text/image search
+# ---------------------------------------------------------------------------
+# Text+image search. ON/OFF switch for the report comparison:
+#   True  -> search with a mix of the garment's image embedding and the CLIP text
+#            embedding of its description ("navy blue jacket"):
+#                query = (1 - TEXT_WEIGHT) * image + TEXT_WEIGHT * text   (then normalized)
+#            Products are then ranked by the same mix of image similarity and text similarity.
+#   False -> search with the image embedding only (Phase 3 behaviour)
+FUSE_TEXT_WITH_IMAGE = True
+# 0 = image only, 1 = text only. Chosen on the 38 tuning garments (scripts/compare_text_weights.py,
+# eval/text_weight_comparison.csv): share of top-5 products with the right type AND colour
+# went 0.19 (image only) -> 0.38 at 0.4, the best weight (0.3-0.6 are all close; text only: 0.27).
+# The image-only "hub" T-shirt (Hanes black 3-pack) dropped from 17 of 38 lists to 5.
+TEXT_WEIGHT = 0.4
+
+GOOGLE_SHOPPING_URL = "https://www.google.com/search?tbm=shop&q="   # + the description, URL-encoded

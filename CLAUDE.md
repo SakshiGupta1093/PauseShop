@@ -42,19 +42,23 @@ and shows visually similar catalog products plus a Google Shopping link (like Pr
 ## Layout
 ```
 pauseshop/          pipeline package
-  config.py         all paths, model names, thresholds, the TRIM_MASKS_TO_PERSON switch
+  config.py         all paths, model names, thresholds and on/off switches
   detection.py      Phase 1: ClothingDetector.detect() -> list[Detection]; draw_detections()
                     Phase 2: PersonSegmenter.segment() -> list of person masks
   garments.py       Phase 2: extract_garments() -> list[GarmentCrop] (cutout on white + plain box_crop)
   embeddings.py     Phase 3: ClipEmbedder.embed_images()/embed_texts() -> normalized 512-d vectors; pad_to_square()
-  catalog.py        Phase 3: load_catalog(), embed_catalog(), build_index(); CatalogSearch.search(image, group)
-  describe.py       Phase 4 (todo): zero-shot description + Google Shopping link
+  catalog.py        Phase 3: load_catalog(), embed_catalog(), build_index(); CatalogSearch.search(query_embedding, group),
+                    best_image_score(); fuse_query(image, text, weight); is_good_match(best_image_score)
+  describe.py       Phase 4: GarmentDescriber.describe(image_embedding, group) -> Description (type/colour/pattern,
+                    text, shopping_url); embed_description(text) for the fused query
   api.py            Phase 5 (todo): FastAPI server
 frontend/           Phase 5 (todo)
 scripts/            download_assets.py, detect_image.py, extract_frames.py, crop_garments.py,
-                    download_catalog.py, build_index.py, search_similar.py (frames -> detect -> crop -> search)
+                    download_catalog.py, build_index.py,
+                    search_similar.py (frames -> detect -> crop -> describe -> search, figure + log),
+                    compare_text_weights.py (Phase 4 tuning on the tuning frames)
 data/index/         catalog.faiss, catalog_products.csv (row i = vector i), catalog_embeddings.npy  (git-ignored)
-eval/               Phase 6 (todo)
+eval/               tuning frames + labels + tuning results (small, committed); Phase 6 eval data later
 reports/figures/    Phase 6 (todo): small result PNGs, committed
 data/ models/ outputs/ .venv/   git-ignored
 ```
@@ -107,6 +111,17 @@ data/ models/ outputs/ .venv/   git-ignored
 - Phase 3 timings: index build 20.7 min (14 images/s, once). Search 75-260 ms per garment after the first.
   Cold start of a fresh Python process (imports + loading detector, person model, CLIP, index) ~12-30 s, once per server start.
 
+## Tuning frames vs evaluation frames (user rule)
+- The 19 frames in `eval/tuning_frames.txt` are **tuning frames**: they were used to pick thresholds and settings
+  (MIN_GARMENT_AREA, MAX_GARMENT_PIECES, NO_GOOD_MATCH_SCORE, and the Phase 4 text/image weight).
+- **Phase 6 evaluation must use a separate set of frames that were not used for tuning.** Never report numbers on
+  tuning frames as evaluation results.
+- Evidence behind the thresholds: `eval/tuning_judgments.csv` (one row per garment: frame, garment #, detector label,
+  size, pieces, image-only top-1 score, my good/bad judgment, note).
+- `eval/tuning_garment_labels.csv`: reference labels per garment (true type, outerwear yes/no/unsure, acceptable catalog
+  articleTypes, baseColours and patterns), read off the crop sheets. Used for automatic scoring in Phase 4.
+  `scripts/compare_text_weights.py` asserts that the garment order still matches these rows.
+
 ## Phase 3 fixes (user-requested, after the Phase 3 commit)
 Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30, 130, 170, 230, 270, 290, 310, 350,
 360, 410, 450, 510, 520, 550 s), 40 garments. I judged each top-5 list: "good" = at least 3 of 5 products plausible
@@ -135,16 +150,52 @@ Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30
    (same 5 frames, after), `outputs/similar_products_new_frames_part1/2.png` (14 new frames), each with a `_log.csv`.
 - `search_similar.py` log statuses: `shown`, `no_good_match`, `skipped` (+ reason); NO GOOD MATCH rows are red in the figure.
 
+## Phase 4: description, Google Shopping link, text+image search
+- **Description** (`describe.py`): CLIP zero-shot, three separate questions: type (only types of the detector's group;
+  for "top": t-shirt, shirt, polo shirt, blouse, tank top, sweater, sweatshirt, hoodie, jacket, leather jacket,
+  denim jacket, blazer, coat, raincoat), colour (16 words), pattern (plain/striped/plaid/floral/printed; "plain" left
+  out of the text). Each option is averaged over 3 prompt templates ("a photo of {}.", "a cropped photo of {}.",
+  "a product photo of {}."), compared with the garment's image embedding (reused from search), softmax with scale 100.
+  Text = "colour [pattern] type", e.g. "navy blue plaid shirt". Link = `https://www.google.com/search?tbm=shop&q=...`.
+- **Shirt vs jacket fix:** the detector only decides the group; CLIP decides the kind of top. On the 23 tuning tops with
+  a clear answer (20 jackets, 3 not): detector right 15/23 (jackets 13/20), CLIP right 20/23 (jackets 19/20, but only
+  1 of the 3 non-jackets). The tuning set is too jacket-heavy to rule out a jacket bias, so checked on labelled catalog
+  photos (adult tops, embeddings already on disk): CLIP calls 0.1% of 6,256 T-shirts, 1.2% of 2,848 shirts, 10-13% of
+  sweaters/sweatshirts and 72% of 249 jackets outerwear. So no general jacket bias; the 2 errors were R11 (plaid shirt
+  -> "denim jacket") and R32 (tee whose mask includes the jacket around it).
+- Colour right 28/38 (e.g. Zidane's black jacket -> "olive green"); pattern right 33/38.
+- **Vocabulary tuning:** "camouflage" was removed: CLIP picked it for 15/38 garments (patchy dark cut-outs); pattern
+  accuracy 19/38 -> 33/38. (It slightly helped the fused search, 0.44 vs 0.38 both@5, within noise; honest
+  descriptions won.) Removing "raincoat" was tried and rejected: jackets called outerwear 19/20 -> 17/20 and fused
+  search a bit worse. A pattern confidence threshold didn't help. One template instead of three: no better.
+- **Fusion** (switch `FUSE_TEXT_WITH_IMAGE`, `TEXT_WEIGHT`): `query = normalize((1-w)*image + w*text(description))`,
+  so products are ranked by (1-w)*image similarity + w*text similarity. The "no good match" cutoff is still checked on
+  the image-only best score (`CatalogSearch.best_image_score`), the score it was tuned on, so 24/14/2
+  shown/no-good-match/skipped is unchanged.
+- **Weight comparison** (`eval/text_weight_comparison.csv`, 38 garments = 40 minus 2 wrong detections; automatic
+  scoring vs reference labels, stricter than my Phase 3 judgments):
+  w=0 both@5 0.189 (type 0.40, colour 0.41), 4 lists with 3+/5 right, Hanes in 17 lists, Windrunner in 10;
+  w=0.3 0.353; **w=0.4 0.384 (type 0.64, colour 0.60), 15 lists 3+/5, Hanes 5, Windrunner 8** (all 8 are jackets,
+  incl. the navy jackets with yellow prints, so no longer a bad hub); w=0.5 0.363, Hanes 1; w=0.6 0.353;
+  w=0.75 0.358; text only 0.274. Picked **0.4** (top of a flat 0.3-0.6 plateau; also best on the 24 shown garments,
+  0.458 vs 0.267). Jacket type@5: 0.30 -> 0.63.
+- Visible wins (`outputs/similar_products_phase4_part1-3.png`, tuning frames): open leather jacket R23 and brown
+  military jacket R26 were T-shirts -> 5 dark jackets; red leather jacket R25 -> red/orange jackets; jeans R15 grey
+  yoga pants -> black trousers/jeans. Still weak: R21 red patterned shirt ("maroon floral raincoat") -> women's floral
+  kurtas; R19 dark trousers ("black leggings") -> yoga capris.
+- Latency: describe + description text embedding ~160-210 ms per garment (mostly the text encoder on 3 sentences).
+  Phase 5 could batch all garments of a frame in one CLIP call.
+
 ## Known issues and notes for later phases
 - Class confusion between shirt and outwear (bus.jpg fleece, Tears of Steel military jacket and patterned jacket all
-  labelled "long sleeved shirt"). The Phase 4 CLIP description can refine the garment type.
+  labelled "long sleeved shirt"). Handled in Phase 4: CLIP's type is used in the description.
 - In tight close-ups the person segmenter itself can assign a neighbour's arm to the wrong person (240 s frame: hand
   on shoulder stays in the plaid shirt's mask). Trimming can't fix that.
 - When one person's arm crosses in front of another's garment, trimming removes that band (correct, but leaves a gap in the cut-out).
 - Occluders such as bridge railings stay inside garment masks.
-- **Phase 4 plan (user approved the idea):** combine the image embedding with the CLIP text embedding of the
-  Phase 4 description (e.g. "a navy blue jacket") into one query vector, as a config on/off switch for the report.
-- `outputs/analysis/my_judgments.csv` is report-relevant but git-ignored; consider moving it to `reports/` in Phase 6.
+- `outputs/analysis/my_judgments.csv` is copied to `eval/tuning_judgments.csv` (committed with Phase 4).
+- Phase 6: the description quality (type/colour/pattern) and the fusion on/off comparison need checking on the
+  evaluation frames too; the tuning set is mostly dark jackets from one film.
 - Catalog photos are tiny (60x80) and blurry after upscaling, while query crops are sharp: a domain gap. Matching relies
   on colour/shape/garment type more than fine texture.
 - `kaggle==2.2.5` imports `six` without declaring it: `six` is pinned in requirements.txt.
@@ -164,6 +215,7 @@ Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30
   (committed 2e85d16, pushed)
 - [x] Phase 3 fixes: kidswear filter, skip small/fragmented garments, no-good-match cutoff, 14 more test frames
   (committed and pushed)
-- [ ] Phase 4: CLIP zero-shot descriptions + Google Shopping link
+- [x] Phase 4: CLIP zero-shot descriptions + Google Shopping link + text/image fusion (TEXT_WEIGHT 0.4)
+  (committed and pushed)
 - [ ] Phase 5: FastAPI backend + web player
 - [ ] Phase 6: evaluation scripts + figures

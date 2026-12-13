@@ -9,9 +9,11 @@ Offline, once (scripts/build_index.py):
     3. store the embeddings in a FAISS index; save it with the product table in data/index/
 
 Online, on every pause (CatalogSearch.search):
-    embed the garment crop with CLIP and ask FAISS for the 5 nearest product embeddings,
+    take the garment's CLIP embedding (optionally mixed with the text embedding of its
+    description, see fuse_query) and ask FAISS for the 5 nearest product embeddings,
     optionally only among products of the same garment group as the detection and
-    leaving out kidswear. is_good_match() then says whether the best one is close enough to show.
+    leaving out kidswear. is_good_match() says whether the closest product photo is close
+    enough to show anything at all.
 """
 import hashlib
 from pathlib import Path
@@ -124,18 +126,30 @@ def build_index(embeddings: np.ndarray) -> faiss.Index:
 # Online: search the index
 # ---------------------------------------------------------------------------
 
-class CatalogSearch:
-    """Loads the saved index and answers: which products look most like this garment?"""
+def fuse_query(image_embedding: np.ndarray, text_embedding: np.ndarray, text_weight: float) -> np.ndarray:
+    """
+    Mix a garment's image embedding with the text embedding of its description into one query.
 
-    def __init__(self, embedder: ClipEmbedder,
-                 filter_by_group: bool = config.FILTER_SEARCH_BY_GARMENT_GROUP,
+        query = (1 - w) * image + w * text, scaled back to length 1
+
+    The cosine similarity of this query with a product photo p is proportional to
+        (1 - w) * cos(image, p) + w * cos(text, p)
+    so products are ranked by a weighted sum of "looks like the crop" and "fits the description".
+    """
+    query = (1 - text_weight) * image_embedding + text_weight * text_embedding
+    return (query / np.linalg.norm(query, axis=1, keepdims=True)).astype(np.float32)
+
+
+class CatalogSearch:
+    """Loads the saved index and answers: which products are closest to this query embedding?"""
+
+    def __init__(self, filter_by_group: bool = config.FILTER_SEARCH_BY_GARMENT_GROUP,
                  exclude_kidswear: bool = config.EXCLUDE_KIDSWEAR):
         if not config.INDEX_FILE.exists():
             raise FileNotFoundError(
                 f"No catalog index at {config.INDEX_FILE}.\n"
                 "Build it first with:  python -m scripts.build_index"
             )
-        self.embedder = embedder
         self.filter_by_group = filter_by_group
         self.index = faiss.read_index(str(config.INDEX_FILE))
         self.products = pd.read_csv(config.INDEX_PRODUCTS_CSV)  # row i = vector i in the index
@@ -154,16 +168,16 @@ class CatalogSearch:
             rows = np.flatnonzero(allowed & (self.products["garment_group"] == group))
             self.selectors[group] = faiss.IDSelectorBatch(rows.astype("int64"))
 
-    def search(self, image: Image.Image, group: str | None = None,
+    def search(self, query: np.ndarray, group: str | None = None,
                k: int = config.SEARCH_TOP_K) -> list[dict]:
         """
-        Return the k most similar products, best first, each as a dict with a 'similarity' score.
+        Return the k products closest to the query, best first, each as a dict with a 'similarity' score.
 
+        query: a (1, 512) normalized embedding: the garment's image embedding, or its
+               mix with the description's text embedding (see fuse_query).
         group: the detected garment's coarse group ("top", "trousers", ...). When given and the
                group filter is on, only products of that group are searched.
         """
-        query = self.embedder.embed_images([image])  # shape (1, 512)
-
         selector_name = group if (group is not None and self.filter_by_group) else "all"
         params = faiss.SearchParameters(sel=self.selectors[selector_name])
         scores, rows = self.index.search(query, k, params=params)  # shapes (1, k): similarities, row numbers
@@ -176,15 +190,19 @@ class CatalogSearch:
             results.append(product)
         return results
 
+    def best_image_score(self, image_embedding: np.ndarray, group: str | None = None) -> float:
+        """
+        Similarity between the garment crop and the single closest product PHOTO (image only).
+        This is the score the "no good match" cutoff was tuned on, so is_good_match() uses it
+        even when the shown results come from a text+image query.
+        """
+        return self.search(image_embedding, group, k=1)[0]["similarity"]
 
-def is_good_match(results: list[dict], cutoff: float | None = config.NO_GOOD_MATCH_SCORE) -> bool:
+
+def is_good_match(best_image_score: float, cutoff: float | None = config.NO_GOOD_MATCH_SCORE) -> bool:
     """
-    True if the best product is similar enough to show (see config.NO_GOOD_MATCH_SCORE).
+    True if the closest product photo is similar enough to show (see config.NO_GOOD_MATCH_SCORE).
     Below the cutoff the results were almost always poor in our tests, so the UI should
     say "no close match" instead.
     """
-    if not results:
-        return False
-    if cutoff is None:
-        return True
-    return results[0]["similarity"] >= cutoff
+    return cutoff is None or best_image_score >= cutoff

@@ -1,0 +1,41 @@
+row,frame,garment,ref_type,is_outerwear,ok_article_types,ok_colours,ok_patterns,note
+R1,zidane,1,suit jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Black|Charcoal,plain,Zidane's black suit jacket
+R2,zidane,2,suit jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Black|Charcoal,plain,black suit jacket
+R3,tears_of_steel_720p_t0040.0s,1,jeans,-,Jeans|Trousers|Jeggings,Blue|Navy Blue|Black,plain,dark blue jeans
+R4,tears_of_steel_720p_t0040.0s,2,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Black|Navy Blue|Charcoal|Grey,plain,open dark jacket over a graphic tee
+R5,tears_of_steel_720p_t0040.0s,3,leggings,-,Leggings|Track Pants|Capris|Jeggings,Black,plain|striped,black leggings with pink stripes
+R6,tears_of_steel_720p_t0040.0s,4,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Black|Blue|Navy Blue,plain,black jacket with bright blue sleeves
+R7,tears_of_steel_720p_t0180.0s,1,military jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Olive|Brown|Green|Khaki,plain,olive-brown military jacket (detector: shirt)
+R8,tears_of_steel_720p_t0180.0s,2,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Black|Olive|Navy Blue|Charcoal|Brown|Green,plain|plaid,dark jacket over a blue plaid shirt
+R9,tears_of_steel_720p_t0240.0s,1,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Black|Brown|Grey|Charcoal|Olive,plain,two dark scraps of a jacket collar
+R10,tears_of_steel_720p_t0240.0s,2,patterned shirt,unsure,Shirts|Jackets|Blazers|Nehru Jackets|Rain Jacket,Red|Maroon|Multi,printed|floral,red patterned shirt with a brown leather collar
+R11,tears_of_steel_720p_t0240.0s,3,plaid shirt,no,Shirts,Blue|Grey|Navy Blue|Green|Multi,plaid,blue-grey plaid shirt (a vest piece in the box)
+R12,tears_of_steel_720p_t0280.0s,1,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Navy Blue|Blue|Grey|Yellow,printed,navy/grey jacket with a yellow print (detector: shirt)
+R13,tears_of_steel_720p_t0280.0s,2,wrong_detection,-,,,,'trousers' box is really the bottom of the jacket
+R14,tears_of_steel_720p_t0030.0s,1,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Black|Grey|Charcoal,plain,open dark grey jacket over a graphic tee
+R15,tears_of_steel_720p_t0030.0s,2,jeans,-,Jeans|Trousers|Jeggings,Blue|Navy Blue|Black,plain,dark blue jeans
+R16,tears_of_steel_720p_t0030.0s,3,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Black|Blue|Navy Blue,plain,black jacket with bright blue sleeves (detector: shirt)
+R17,tears_of_steel_720p_t0030.0s,4,leggings,-,Leggings|Track Pants|Capris|Jeggings,Black,plain|striped,black leggings with pink stripes
+R18,tears_of_steel_720p_t0130.0s,1,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Navy Blue|Black|Blue|Charcoal,plain|plaid,dark navy jacket in a dark scene
+R19,tears_of_steel_720p_t0170.0s,1,trousers,-,Jeans|Trousers|Jeggings,Navy Blue|Blue|Black|Charcoal|Grey,plain,dark trousers under a long coat
+R20,tears_of_steel_720p_t0170.0s,2,plaid shirt/coat,unsure,Shirts|Jackets|Blazers|Nehru Jackets|Rain Jacket,Blue|Navy Blue|Grey|Multi,plaid,blue-grey plaid layer over a long coat; seen from behind
+R21,tears_of_steel_720p_t0230.0s,1,patterned shirt,unsure,Shirts|Jackets|Blazers|Nehru Jackets|Rain Jacket,Red|Maroon|Multi,printed|floral,red patterned shirt (same character as R10)
+R22,tears_of_steel_720p_t0270.0s,1,jeans,-,Jeans|Trousers|Jeggings,Blue|Navy Blue|Black,plain,dark blue jeans
+R23,tears_of_steel_720p_t0270.0s,2,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Navy Blue|Black|Blue|Charcoal,plain,open dark navy leather jacket over a graphic tee
+R24,tears_of_steel_720p_t0290.0s,1,trousers,-,Trousers|Jeans,Black|Brown|Charcoal|Grey|Coffee Brown,plain,dark brown/black trousers
+R25,tears_of_steel_720p_t0290.0s,2,leather jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Red|Orange|Rust|Maroon|Brown,plain,red-orange leather jacket with straps (detector: shirt)
+R26,tears_of_steel_720p_t0290.0s,3,military jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Brown|Olive|Khaki|Green|Coffee Brown,plain,brown military jacket (detector: shirt)
+R27,tears_of_steel_720p_t0310.0s,1,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Black|Grey|Charcoal,plain,dark grey/black hooded jacket
+R28,tears_of_steel_720p_t0350.0s,1,jeans,-,Jeans|Trousers|Jeggings,Navy Blue|Blue|Black,plain,dark navy jeans
+R29,tears_of_steel_720p_t0350.0s,2,leggings,-,Leggings|Track Pants|Capris|Jeggings,Black,plain|striped,black leggings with pink stripe (small crop)
+R30,tears_of_steel_720p_t0350.0s,3,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Black|Blue|Navy Blue,plain,black jacket with bright blue sleeves
+R31,tears_of_steel_720p_t0350.0s,4,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Navy Blue|Black|Blue,printed|plain,navy jacket with a yellow print
+R32,tears_of_steel_720p_t0360.0s,1,t-shirt,no,Tshirts|Tops,White|Off White|Grey|Cream|Grey Melange|Multi,printed,light graphic tee under a dark jacket
+R33,tears_of_steel_720p_t0410.0s,1,military jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Brown|Olive|Khaki|Green,plain,olive-brown military jacket (detector: shirt)
+R34,tears_of_steel_720p_t0410.0s,2,patterned shirt,unsure,Shirts|Jackets|Blazers|Nehru Jackets|Rain Jacket,Red|Maroon|Multi,printed|floral,red patterned shirt/jacket in two small pieces
+R35,tears_of_steel_720p_t0450.0s,1,rain jacket,yes,Jackets|Rain Jacket|Sweatshirts,White|Off White|Cream|Beige|Grey,plain,white translucent hooded rain jacket (detector: shirt)
+R36,tears_of_steel_720p_t0510.0s,1,jeans,-,Jeans|Trousers|Jeggings,Blue|Grey|Navy Blue,plain,grey-blue denim trousers
+R37,tears_of_steel_720p_t0510.0s,2,jacket,yes,Jackets|Blazers|Nehru Jackets|Rain Jacket,Navy Blue|Blue|Grey|Black,printed|plain,navy jacket with a yellow print
+R38,tears_of_steel_720p_t0520.0s,1,t-shirt,no,Tshirts|Tops,White|Off White|Grey|Cream|Grey Melange|Multi,printed|plain,grey-white tee under a dark jacket
+R39,tears_of_steel_720p_t0550.0s,1,plaid shirt/coat,unsure,Shirts|Jackets|Blazers|Nehru Jackets|Rain Jacket,Brown|Multi|Navy Blue|Blue|Grey,plaid,brown plaid shirt or coat seen from behind
+R40,tears_of_steel_720p_t0550.0s,2,wrong_detection,-,,,,'skirt' is really the old man's coat
