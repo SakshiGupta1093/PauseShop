@@ -35,3 +35,25 @@ DETECTION_IOU = 0.5          # overlap threshold for non-maximum suppression (NM
 DETECTION_AGNOSTIC_NMS = True  # NMS across classes: one label per garment. Without this the same
                                # jacket can come back twice, as "long sleeved shirt" AND "outwear".
 DETECTION_IMAGE_SIZE = 640   # YOLO input size in pixels (the size it was trained at)
+
+# ---------------------------------------------------------------------------
+# Phase 2: person segmentation + garment cut-outs (background removal)
+# ---------------------------------------------------------------------------
+# ON/OFF switch for the report comparison:
+#   True  -> find the person wearing each garment and remove the parts of the
+#            garment mask that belong to someone else (e.g. a jacket mask that
+#            spills onto the person standing next to the wearer)
+#   False -> use the clothing detector's masks as they are
+TRIM_MASKS_TO_PERSON = True
+
+# Person segmentation model: YOLOv8-small seg, from the same HF repo as the clothing detector.
+PERSON_FILENAME = "person_yolov8s-seg.pt"
+PERSON_WEIGHTS = MODELS_DIR / PERSON_FILENAME
+PERSON_CONFIDENCE = 0.30     # minimum confidence for a person detection
+
+# A garment counts as "worn by" a person when at least this fraction of its mask
+# lies inside that person's mask. Below that we leave the garment mask untouched.
+MIN_PERSON_OVERLAP = 0.5
+
+CROP_PADDING = 0.05                      # margin around each crop, as a fraction of the box size
+CROP_BACKGROUND_BGR = (255, 255, 255)    # white, like the catalog's product photos

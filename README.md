@@ -24,33 +24,54 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# Download the detector weights and sample test images
+# Download the model weights (clothing detector + person segmenter) and sample test images
 python -m scripts.download_assets
 ```
 
-## Run
+### Demo video
 
-Run every command from the repo root with the venv active.
+Download *Tears of Steel* (720p, 372 MB) from the official Blender mirror into `data/videos/`:
 
 ```powershell
-# Phase 1: detect + segment clothing in an image (default: data/test_images/bus.jpg)
-python -m scripts.detect_image
-python -m scripts.detect_image --images path\to\frame.jpg
+curl.exe -L -o data\videos\tears_of_steel_720p.mov http://ftp.nluug.nl/pub/graphics/blender/demo/movies/ToS/tears_of_steel_720p.mov
 ```
 
-Results are saved to `outputs/`.
+Other clips (e.g. from Pexels) can go in `data/videos/` too.
+
+## Run
+
+Run every command from the repo root with the venv active. Results are saved to `outputs/`.
+
+```powershell
+# Grab still frames from a video: one every 20 s, plus a contact sheet to pick frames by eye
+python -m scripts.extract_frames --video data\videos\tears_of_steel_720p.mov --every 20
+python -m scripts.extract_frames --video data\videos\tears_of_steel_720p.mov --times 40 240
+
+# Phase 1: detect + segment clothing (default image: data/test_images/bus.jpg)
+python -m scripts.detect_image
+python -m scripts.detect_image --images path\to\frame.jpg
+
+# Phase 2: cut each garment out onto a white background (default image: data/test_images/zidane.jpg)
+# Saves a comparison figure: box crop | mask cut-out | mask trimmed to its person
+python -m scripts.crop_garments --images path\to\frame.jpg
+```
+
+Settings such as detection thresholds and the `TRIM_MASKS_TO_PERSON` switch are in
+[pauseshop/config.py](pauseshop/config.py).
 
 ## Project layout
 
 ```
-pauseshop/     pipeline code (config, detection, ...)
+pauseshop/     pipeline code (config, detection, garments, ...)
 scripts/       runnable entry points
-data/          datasets, videos, test images   (not in git)
-models/        model weights                   (not in git)
-outputs/       debug images from the scripts   (not in git)
+data/          datasets, videos, frames, test images   (not in git)
+models/        model weights                           (not in git)
+outputs/       debug images from the scripts           (not in git)
 ```
 
 ## Credits
 
 - Clothing detector weights: `deepfashion2_yolov8s-seg.pt` from [Bingsu/adetailer](https://huggingface.co/Bingsu/adetailer), trained on DeepFashion2.
+- Person segmenter weights: `person_yolov8s-seg.pt` from the same repo.
 - Detection framework: [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics).
+- Demo video: *Tears of Steel*, (CC) Blender Foundation | [mango.blender.org](https://mango.blender.org), licensed CC BY 3.0.

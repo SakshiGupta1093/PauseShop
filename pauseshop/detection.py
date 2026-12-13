@@ -10,6 +10,9 @@ For each garment the detector gives us:
     - a confidence    (0..1)
     - a binary mask   (True where a pixel belongs to the garment): used in Phase 2
                        to cut the garment out of its background
+
+This module also has a PersonSegmenter (Phase 2). Its whole-person masks let us
+trim a garment mask that spills onto someone standing next to the wearer.
 """
 from dataclasses import dataclass
 from pathlib import Path
@@ -107,6 +110,46 @@ class ClothingDetector:
 
         detections.sort(key=lambda d: d.confidence, reverse=True)
         return detections
+
+
+class PersonSegmenter:
+    """
+    Finds every person in the image and returns one mask per person.
+
+    Model: YOLOv8-small segmentation with a single class, "person" (also from
+    Bingsu/adetailer). Phase 2 uses these masks to keep each garment mask inside
+    the person who wears it.
+    """
+
+    def __init__(
+        self,
+        weights_path: Path = config.PERSON_WEIGHTS,
+        confidence: float = config.PERSON_CONFIDENCE,
+        image_size: int = config.DETECTION_IMAGE_SIZE,
+    ):
+        weights_path = Path(weights_path)
+        if not weights_path.exists():
+            raise FileNotFoundError(
+                f"Person model weights not found at {weights_path}.\n"
+                "Download them first with:  python -m scripts.download_assets"
+            )
+        self.model = YOLO(str(weights_path))
+        self.confidence = confidence
+        self.image_size = image_size
+
+    def segment(self, image_bgr: np.ndarray) -> list[np.ndarray]:
+        """Return a list of boolean masks (H x W), one per person found."""
+        result = self.model.predict(
+            image_bgr,
+            conf=self.confidence,
+            imgsz=self.image_size,
+            retina_masks=True,   # masks at the original image resolution
+            device="cpu",
+            verbose=False,
+        )[0]
+        if result.masks is None:
+            return []
+        return list(result.masks.data.cpu().numpy() > 0.5)
 
 
 # ---------------------------------------------------------------------------
