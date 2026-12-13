@@ -28,6 +28,19 @@ pip install -r requirements.txt
 python -m scripts.download_assets
 ```
 
+### Product catalog and search index
+
+Needs a Kaggle API key at `C:\Users\<you>\.kaggle\kaggle.json`
+(kaggle.com → Settings → API → Create New Token).
+
+```powershell
+# Download the catalog (~600 MB): data/catalog/styles.csv + data/catalog/images/
+python -m scripts.download_catalog
+
+# Embed ~17.6k clothing product photos with CLIP and build the FAISS index (~20-25 min on CPU, once)
+python -m scripts.build_index
+```
+
 ### Demo video
 
 Download *Tears of Steel* (720p, 372 MB) from the official Blender mirror into `data/videos/`:
@@ -54,9 +67,14 @@ python -m scripts.detect_image --images path\to\frame.jpg
 # Phase 2: cut each garment out onto a white background (default image: data/test_images/zidane.jpg)
 # Saves a comparison figure: box crop | mask cut-out | mask trimmed to its person
 python -m scripts.crop_garments --images path\to\frame.jpg
+
+# Phase 3: for every garment in a frame, find the 5 most similar catalog products
+# (default image: data/test_images/zidane.jpg)
+python -m scripts.search_similar --frames path\to\frame.jpg
 ```
 
-Settings such as detection thresholds and the `TRIM_MASKS_TO_PERSON` switch are in
+Settings such as detection thresholds and the on/off switches used for the report
+comparisons (`TRIM_MASKS_TO_PERSON`, `FILTER_SEARCH_BY_GARMENT_GROUP`) are in
 [pauseshop/config.py](pauseshop/config.py).
 
 ## Project layout
@@ -74,4 +92,6 @@ outputs/       debug images from the scripts           (not in git)
 - Clothing detector weights: `deepfashion2_yolov8s-seg.pt` from [Bingsu/adetailer](https://huggingface.co/Bingsu/adetailer), trained on DeepFashion2.
 - Person segmenter weights: `person_yolov8s-seg.pt` from the same repo.
 - Detection framework: [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics).
+- Product catalog: [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) by Param Aggarwal, Kaggle.
+- CLIP: [OpenAI CLIP](https://github.com/openai/CLIP) ViT-B/32 weights via [open_clip](https://github.com/mlfoundations/open_clip); search with [FAISS](https://github.com/facebookresearch/faiss).
 - Demo video: *Tears of Steel*, (CC) Blender Foundation | [mango.blender.org](https://mango.blender.org), licensed CC BY 3.0.

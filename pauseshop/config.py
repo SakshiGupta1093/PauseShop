@@ -57,3 +57,59 @@ MIN_PERSON_OVERLAP = 0.5
 
 CROP_PADDING = 0.05                      # margin around each crop, as a fraction of the box size
 CROP_BACKGROUND_BGR = (255, 255, 255)    # white, like the catalog's product photos
+
+# ---------------------------------------------------------------------------
+# Phase 3: product catalog, CLIP embeddings, FAISS index
+# ---------------------------------------------------------------------------
+CATALOG_KAGGLE_DATASET = "paramaggarwal/fashion-product-images-small"
+CATALOG_DIR = DATA_DIR / "catalog"
+CATALOG_CSV = CATALOG_DIR / "styles.csv"      # one row per product: name, type, colour, ...
+CATALOG_IMAGES_DIR = CATALOG_DIR / "images"   # <product id>.jpg (60x80 px photos on white)
+
+# Keep only the kinds of clothing the DeepFashion2 detector can find: tops, bottoms, dresses.
+# (The catalog also has shoes, bags, watches, innerwear, ... which we never detect.)
+CATALOG_SUBCATEGORIES = ["Topwear", "Bottomwear", "Dress"]
+# Items filed under those sub-categories that still aren't garments the detector finds.
+CATALOG_EXCLUDED_ARTICLE_TYPES = ["Dupatta", "Suspenders", "Belts", "Stockings", "Tights", "Swimwear"]
+
+# CLIP model (open_clip). ViT-B/32 with the original OpenAI weights: the classic CLIP,
+# small enough to run comfortably on a CPU. Weights are cached in models/clip/.
+# "-quickgelu": OpenAI trained CLIP with the QuickGELU activation, so the model
+# definition must use it too (plain "ViT-B-32" gives slightly wrong embeddings).
+CLIP_MODEL_NAME = "ViT-B-32-quickgelu"
+CLIP_PRETRAINED = "openai"
+CLIP_CACHE_DIR = MODELS_DIR / "clip"
+EMBED_BATCH_SIZE = 64          # catalog images embedded per CLIP forward pass
+
+# Saved search index (built once by scripts/build_index.py).
+INDEX_DIR = DATA_DIR / "index"
+INDEX_FILE = INDEX_DIR / "catalog.faiss"                  # FAISS index of product embeddings
+INDEX_PRODUCTS_CSV = INDEX_DIR / "catalog_products.csv"   # row i of this table = vector i of the index
+INDEX_EMBEDDINGS = INDEX_DIR / "catalog_embeddings.npy"   # raw embeddings (handy for evaluation)
+SEARCH_TOP_K = 5               # products shown per garment
+
+# Garment-group filter. ON/OFF switch for the report comparison:
+#   True  -> only return products of the same coarse group as the detected garment
+#            (a jacket can match any top, but never shorts or jeans)
+#   False -> search the whole catalog
+# Without it, 4 of 5 test queries returned products from the wrong group
+# (e.g. black shorts for a black jacket), because CLIP compares overall color/shape.
+FILTER_SEARCH_BY_GARMENT_GROUP = True
+
+# Detector class -> coarse group. All six upper-body classes form one "top" group,
+# because the detector often mixes up shirts and jackets (see Phase 1 notes).
+DETECTOR_CLASS_TO_GROUP = {
+    "short sleeved shirt": "top",
+    "long sleeved shirt": "top",
+    "short sleeved outwear": "top",
+    "long sleeved outwear": "top",
+    "vest": "top",
+    "sling": "top",
+    "shorts": "shorts",
+    "trousers": "trousers",
+    "skirt": "skirt",
+    "short sleeved dress": "dress",
+    "long sleeved dress": "dress",
+    "vest dress": "dress",
+    "sling dress": "dress",
+}

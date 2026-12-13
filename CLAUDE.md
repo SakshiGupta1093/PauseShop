@@ -18,7 +18,12 @@ and shows visually similar catalog products plus a Google Shopping link (like Pr
 3. Frontend draws clickable boxes on the paused frame; clicking opens a sidebar with description, top 5 products and the link.
 
 ## Data
-- Catalog: Kaggle `paramaggarwal/fashion-product-images-small` (small version only).
+- Catalog: Kaggle `paramaggarwal/fashion-product-images-small` (small version only), in `data/catalog/`
+  (`styles.csv` + `images/<id>.jpg`; `myntradataset/` is an identical duplicate copy from the zip, unused).
+  44,441 photos, all **60x80 px** on white. 22 malformed CSV rows are skipped.
+  After filtering (Topwear/Bottomwear/Dress, minus scarves/belts/stockings/swimwear etc.) and dropping 729 duplicate
+  photos (same file hash under different ids): **17,627 products**: top 14,652, trousers 1,908, shorts 498, dress 455, skirt 114.
+  Tops are dominated by T-shirts (~7k) and shirts (~3k); only ~300 jackets/blazers/outerwear.
 - Demo video: Tears of Steel 720p (CC BY 3.0, Blender Foundation | mango.blender.org) at `data/videos/tears_of_steel_720p.mov`.
   Downloaded from the Blender mirror `http://ftp.nluug.nl/pub/graphics/blender/demo/movies/ToS/tears_of_steel_720p.mov`
   (372 MB; download.blender.org returns 403 to curl). 734 s, 1280x534, 24 fps, H.264 video + MP3 audio.
@@ -41,11 +46,14 @@ pauseshop/          pipeline package
   detection.py      Phase 1: ClothingDetector.detect() -> list[Detection]; draw_detections()
                     Phase 2: PersonSegmenter.segment() -> list of person masks
   garments.py       Phase 2: extract_garments() -> list[GarmentCrop] (cutout on white + plain box_crop)
-  catalog.py        Phase 3 (todo): CLIP embeddings + FAISS index
+  embeddings.py     Phase 3: ClipEmbedder.embed_images()/embed_texts() -> normalized 512-d vectors; pad_to_square()
+  catalog.py        Phase 3: load_catalog(), embed_catalog(), build_index(); CatalogSearch.search(image, group)
   describe.py       Phase 4 (todo): zero-shot description + Google Shopping link
   api.py            Phase 5 (todo): FastAPI server
 frontend/           Phase 5 (todo)
-scripts/            download_assets.py, detect_image.py, extract_frames.py, crop_garments.py
+scripts/            download_assets.py, detect_image.py, extract_frames.py, crop_garments.py,
+                    download_catalog.py, build_index.py, search_similar.py (frames -> detect -> crop -> search)
+data/index/         catalog.faiss, catalog_products.csv (row i = vector i), catalog_embeddings.npy  (git-ignored)
 eval/               Phase 6 (todo)
 reports/figures/    Phase 6 (todo): small result PNGs, committed
 data/ models/ outputs/ .venv/   git-ignored
@@ -78,6 +86,26 @@ data/ models/ outputs/ .venv/   git-ignored
   keeps the un-removed version for the Phase 6 "with vs without background removal" comparison.
 - Measured latency (CPU, 4 torch threads, medians): detection 0.24 s (bus.jpg) / 0.42 s (zidane.jpg);
   detection + person segmentation + crops together 0.37 s (zidane.jpg). Occasional spikes to 1-2 s when the laptop is busy.
+- **Phase 3 search design:**
+  - CLIP = open_clip `ViT-B-32-quickgelu` + `openai` weights (plain `ViT-B-32` warns of a QuickGELU mismatch with the
+    OpenAI weights). Weights cached in `models/clip/`.
+  - Every image is padded to a white square before CLIP preprocessing (CLIP center-crops, which would cut tall images).
+  - FAISS `IndexFlatIP` on L2-normalized embeddings = exact cosine search (milliseconds for 17.6k vectors).
+  - **Garment-group filter** (switch `FILTER_SEARCH_BY_GARMENT_GROUP`): detector class -> coarse group
+    (`DETECTOR_CLASS_TO_GROUP`: top / trousers / shorts / skirt / dress; all 6 upper-body classes = "top" because the
+    detector confuses shirt vs outwear). Products get a `garment_group` column; search uses a FAISS `IDSelectorBatch`
+    per group (exact filtering). Without the filter, 4 of 5 test queries returned wrong-group items (black shorts for a black jacket).
+  - Dedupe catalog photos by md5 at load time (the same photo had filled 3 of 5 result slots).
+- **Phase 3 findings (13 garments from zidane + 4 Tears of Steel frames, filter on):** good matches for solid crops
+  (Zidane jacket -> black jackets; plaid shirts -> check shirts; jeans -> jeans; 280 s jacket -> jackets). Weak for
+  fragmented cut-outs (open jacket = two strips, occluded pieces): they drift to kids' printed T-shirts, and one "hub"
+  product (Levis Kids "Dean White Black" tee) appears in 7 of 13 top-5 lists.
+  - Tried and rejected: **mean-centering** the embeddings (standard hubness fix) didn't help: hub in 8/13 and the
+    plaid shirts lost their check-shirt matches.
+  - Early sign for Phase 6 (5 queries): cut-out beat the plain box crop on jeans and Zidane's jacket; the box crop of the
+    bus fleece picked up the blue bus and returned navy shirts.
+- Phase 3 timings: index build 20.7 min (14 images/s, once). Search 75-260 ms per garment after the first.
+  Cold start of a fresh Python process (imports + loading detector, person model, CLIP, index) ~25-30 s, once per server start.
 
 ## Known issues and notes for later phases
 - Class confusion between shirt and outwear (bus.jpg fleece, Tears of Steel military jacket and patterned jacket all
@@ -86,12 +114,15 @@ data/ models/ outputs/ .venv/   git-ignored
   on shoulder stays in the plaid shirt's mask). Trimming can't fix that.
 - When one person's arm crosses in front of another's garment, trimming removes that band (correct, but leaves a gap in the cut-out).
 - Occluders such as bridge railings stay inside garment masks.
-- **Phase 3 note:** CLIP's preprocessing center-crops to a square, which would chop the top/bottom of tall crops
-  (trousers) and catalog photos. Pad images to a square (white) before embedding, for both catalog and queries.
+- **Phase 4 idea (not decided, ask the user):** for weak, fragmented cut-outs, combine the image embedding with the
+  CLIP text embedding of the Phase 4 description (e.g. "a navy blue jacket") into one query vector.
+- Catalog photos are tiny (60x80) and blurry after upscaling, while query crops are sharp: a domain gap. Matching relies
+  on colour/shape/garment type more than fine texture.
+- `kaggle==2.2.5` imports `six` without declaring it: `six` is pinned in requirements.txt.
+- Hugging Face prints a symlink warning on Windows (no Developer Mode); harmless. `HF_HUB_DISABLE_SYMLINKS_WARNING=1` hides it.
 - **Phase 5 note:** the .mov is H.264 + MP3; if a browser won't play it, remux without re-encoding:
   `ffmpeg -i tears_of_steel_720p.mov -c copy -movflags +faststart tears_of_steel_720p.mp4`.
-- **Kaggle key missing**: `C:\Users\saksh\.kaggle\kaggle.json` does not exist. The user said they'll add it before Phase 3.
-- DeepFashion2 covers garments only (no shoes, bags or accessories). Phase 3: filter the catalog to clothing (`masterCategory == "Apparel"`).
+- **Phase 5 note:** load all models once at server startup (~25-30 s cold), then each pause is fast.
 - Fashionpedia's categories differ from DeepFashion2's (sleeve length is an attribute there, not a class). Phase 6 needs a mapping to coarse groups (top / outerwear / bottoms / dress ...).
 - Fashionpedia val links (checked live): `https://s3.amazonaws.com/ifashionist-dataset/annotations/instances_attributes_val2020.json` (14 MB), `https://s3.amazonaws.com/ifashionist-dataset/images/val_test2020.zip` (236 MB).
 - Phase 6 idea: `scripts/extract_frames.py --every N` + the contact sheet is a quick way to pick the ~50 evaluation frames.
@@ -100,7 +131,8 @@ data/ models/ outputs/ .venv/   git-ignored
 - [x] Phase 1: setup + detection/segmentation on test images (committed 8088bc1, pushed)
 - [x] Tears of Steel downloaded, frames extracted, Phase 1 checked on 4 movie frames
 - [x] Phase 2: person segmentation, mask trimming (switchable), background removal + garment crops (committed and pushed)
-- [ ] Phase 3: catalog download, CLIP embeddings, FAISS index, search test
+- [x] Phase 3: catalog download, dedupe + garment groups, CLIP embeddings, FAISS index, search test with group filter
+  (committed and pushed)
 - [ ] Phase 4: CLIP zero-shot descriptions + Google Shopping link
 - [ ] Phase 5: FastAPI backend + web player
 - [ ] Phase 6: evaluation scripts + figures

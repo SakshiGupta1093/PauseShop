@@ -6,4 +6,6 @@ This package holds the computer-vision pipeline. Each module is one stage:
     detection.py  - Phase 1: find and segment clothing items (YOLOv8 + DeepFashion2),
                     plus whole-person masks (used in Phase 2)
     garments.py   - Phase 2: background removal, giving one clean crop per garment
+    embeddings.py - Phase 3: CLIP model that turns images (and text) into vectors
+    catalog.py    - Phase 3: product catalog, FAISS index, similar-product search
 """

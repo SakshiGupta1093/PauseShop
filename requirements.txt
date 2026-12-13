@@ -23,6 +23,7 @@ tqdm==4.70.1
 open_clip_torch==4.3.0
 faiss-cpu==1.16.1
 kaggle==2.2.5              # downloads the product catalog
+six==1.17.0                # needed by kaggle 2.2.5, which forgets to declare it
 
 # --- Phase 5: web backend ---
 fastapi==0.168.0
