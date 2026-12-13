@@ -7,7 +7,8 @@ with CLIP, and searches the catalog with several text weights:
     w = 0 is the Phase 3 search (image only), w = 1 searches with the text alone.
 
 Each top-5 list is scored automatically against hand-made reference labels
-(eval/tuning_garment_labels.csv: the garment's true type, acceptable catalog colours and patterns):
+(eval/tuning_garment_labels.csv: the garment's true type, acceptable type words, catalog
+article types, colours and patterns):
     type@5     share of the 5 products whose catalog articleType fits (e.g. Jackets for a jacket)
     colour@5   share of the 5 products whose catalog baseColour fits
     both@5     share that fit on both
@@ -21,7 +22,8 @@ These are tuning frames: the numbers pick TEXT_WEIGHT; they are not evaluation r
 Saves:
     eval/text_weight_comparison.csv   one row per weight (the table behind config.TEXT_WEIGHT)
     eval/tuning_descriptions.csv      one row per garment: detector label vs CLIP description
-    outputs/phase4/weight_results.csv one row per garment and weight: the 5 products (for checking)
+    outputs/phase4/weight_results.csv one row per garment and weight: the 5 products (for checking;
+                                      a taken name gets _2, _3, ...)
 
 Usage (from the repo root):
     python -m scripts.compare_text_weights
@@ -37,6 +39,7 @@ from pauseshop.catalog import CatalogSearch, fuse_query, is_good_match, is_kidsw
 from pauseshop.describe import GARMENT_TYPES, GarmentDescriber
 from pauseshop.detection import ClothingDetector, PersonSegmenter
 from pauseshop.embeddings import ClipEmbedder, bgr_to_pil
+from pauseshop.files import free_path
 from pauseshop.garments import extract_garments
 
 EVAL_DIR = config.ROOT_DIR / "eval"
@@ -123,6 +126,7 @@ def main() -> None:
                 "ref_outerwear": label["is_outerwear"],
                 "detector_outerwear": "yes" if "outwear" in garment.detection.label else "no",
                 "clip_type": description.garment_type, "clip_type_score": round(description.type_score, 3),
+                "type_ok": description.garment_type in split(label["ok_clip_types"]),
                 "clip_outerwear": "yes" if description.is_outerwear else "no",
                 "clip_colour": description.colour, "clip_colour_score": round(description.colour_score, 3),
                 "colour_ok": bool(COLOUR_TO_CATALOG[description.colour] & split(label["ok_colours"])),
@@ -189,9 +193,14 @@ def main() -> None:
         print(f"  {source:<8} correct {correct.sum()}/{len(judged)}   "
               f"jackets called jackets {(correct & jackets).sum()}/{jackets.sum()}   "
               f"non-jackets correct {(correct & ~jackets).sum()}/{(~jackets).sum()}")
+    print(f"CLIP type word fits the garment: {real['type_ok'].sum()}/{len(real)}   per word (right/used): "
+          + ", ".join(f"{word} {right}/{used}" for word, (right, used)
+                      in real.groupby("clip_type")["type_ok"].agg(["sum", "size"]).iterrows()))
     print(f"CLIP colour fits the reference colours: {real['colour_ok'].sum()}/{len(real)}")
     print(f"CLIP pattern fits the reference pattern: {real['pattern_ok'].sum()}/{len(real)}  "
           f"{real['clip_pattern'].value_counts().to_dict()}")
+    whole = real["type_ok"] & real["colour_ok"] & real["pattern_ok"]
+    print(f"Whole description right (type, colour and pattern): {whole.sum()}/{len(real)}")
     print(f"Describe + text embedding: median {1000 * np.median(describe_times):.0f} ms per garment")
     print("\nCatalog photos of adult tops: share CLIP calls outerwear, per catalog article type")
     print(catalog_outerwear_check(describer, searcher).to_string())
@@ -200,12 +209,15 @@ def main() -> None:
     pd.set_option("display.max_columns", 30)
     print("\n" + summary.to_string(index=False))
 
+    # The two eval/ tables are tracked in git and meant to be refreshed (git shows what changed).
     summary.to_csv(EVAL_DIR / "text_weight_comparison.csv", index=False)
     garments.to_csv(EVAL_DIR / "tuning_descriptions.csv", index=False)
+    print("\n-> updated eval/text_weight_comparison.csv and eval/tuning_descriptions.csv (see git diff)")
     out_dir = config.OUTPUTS_DIR / "phase4"
     out_dir.mkdir(parents=True, exist_ok=True)
-    results.drop(columns="product_ids").to_csv(out_dir / "weight_results.csv", index=False)
-    print(f"\n-> saved eval/text_weight_comparison.csv, eval/tuning_descriptions.csv, {out_dir / 'weight_results.csv'}")
+    results_path = free_path(out_dir / "weight_results.csv")  # never overwrite an earlier run
+    results.drop(columns="product_ids").to_csv(results_path, index=False)
+    print(f"-> saved {results_path}")
 
 
 if __name__ == "__main__":

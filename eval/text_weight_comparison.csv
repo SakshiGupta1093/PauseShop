@@ -1,9 +1,9 @@
 text_weight,garments,type_at_5,colour_at_5,both_at_5,lists_with_3plus_both,jacket_type_at_5,shown_both_at_5,distinct_products,most_common_product,lists_with_hanes,lists_with_windrunner
 0.0,38,0.395,0.411,0.189,4,0.3,0.267,79,Hanes Men Black Pack of 3 T-shirt (17 lists),17,10
-0.2,38,0.495,0.484,0.263,7,0.44,0.35,77,Hanes Men Black Pack of 3 T-shirt (15 lists),15,10
-0.3,38,0.579,0.579,0.353,12,0.54,0.45,83,Hanes Men Black Pack of 3 T-shirt (12 lists),12,9
-0.4,38,0.637,0.595,0.384,15,0.63,0.458,91,Nike Men Windrunner Yellow Jacket (8 lists),5,8
-0.5,38,0.642,0.6,0.363,14,0.67,0.433,97,Nike Men Solid Navy Blue Jackets (10 lists),1,8
-0.6,38,0.626,0.616,0.353,12,0.66,0.392,108,Nike Men Solid Navy Blue Jackets (10 lists),1,4
-0.75,38,0.611,0.637,0.358,12,0.68,0.358,116,Nike Men Football Soccer Navy Blue Jacket (6 lists),0,2
-1.0,38,0.526,0.632,0.274,8,0.57,0.283,125,ADIDAS Men Solid Blue Jackets (6 lists),0,0
+0.2,38,0.505,0.484,0.274,8,0.46,0.358,75,Hanes Men Black Pack of 3 T-shirt (14 lists),14,8
+0.3,38,0.568,0.558,0.332,12,0.52,0.417,80,Hanes Men Black Pack of 3 T-shirt (12 lists),12,8
+0.4,38,0.621,0.558,0.353,14,0.61,0.392,83,Nike Men Football Soccer Navy Blue Jacket (9 lists),6,7
+0.5,38,0.632,0.547,0.321,10,0.63,0.358,91,Nike Men Solid Navy Blue Jackets (10 lists),2,7
+0.6,38,0.611,0.574,0.316,10,0.62,0.317,105,Nike Men Solid Navy Blue Jackets (10 lists),1,5
+0.75,38,0.605,0.616,0.321,11,0.63,0.283,104,Nike Men Football Soccer Navy Blue Jacket (7 lists),0,3
+1.0,38,0.563,0.605,0.284,8,0.58,0.267,110,ADIDAS Men Solid Blue Jackets (6 lists),0,0

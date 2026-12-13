@@ -26,14 +26,17 @@ from pauseshop.embeddings import ClipEmbedder
 
 # Garment types CLIP chooses from, for each coarse group (see config.DETECTOR_CLASS_TO_GROUP).
 # The value says whether the type is an outer layer (jacket, coat, ...).
+# Removed after checking how often each word was right on the 38 tuning garments:
+#   "raincoat" (right 1 of 8 times), "denim jacket" (0 of 6), "tank top" (0 of 3), and
+#   "leggings" (2 of 3; those two now come out as "track pants", which also fits).
+# "coat" was kept (2 of 6) because real coats are common in adult scenes.
 GARMENT_TYPES = {
     "top": {
-        "t-shirt": False, "shirt": False, "polo shirt": False, "blouse": False, "tank top": False,
+        "t-shirt": False, "shirt": False, "polo shirt": False, "blouse": False,
         "sweater": False, "sweatshirt": False, "hoodie": False,
-        "jacket": True, "leather jacket": True, "denim jacket": True, "blazer": True,
-        "coat": True, "raincoat": True,
+        "jacket": True, "leather jacket": True, "blazer": True, "coat": True,
     },
-    "trousers": {"jeans": False, "trousers": False, "track pants": False, "leggings": False, "cargo pants": False},
+    "trousers": {"jeans": False, "trousers": False, "track pants": False, "cargo pants": False},
     "shorts": {"shorts": False, "denim shorts": False},
     "skirt": {"skirt": False, "denim skirt": False},
     "dress": {"dress": False, "jumpsuit": False},

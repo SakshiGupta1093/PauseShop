@@ -12,7 +12,8 @@ CS 5330 (Computer Vision) final project, Northeastern University.
 2. **Detection + segmentation**: YOLOv8-seg pretrained on DeepFashion2 (13 clothing classes).
 3. **Background removal**: each garment's mask cuts it out of the frame.
 4. **Description**: CLIP zero-shot matching for type, color and pattern.
-5. **Visual search**: CLIP embeddings of the product catalog, searched with FAISS (top 5).
+5. **Visual search**: CLIP embeddings of the product catalog, searched with FAISS (top 5),
+   using the garment's image embedding mixed with the text embedding of its description.
 6. **Shopping link**: a Google Shopping search URL built from the description.
 
 ## Setup (Windows, PowerShell, CPU only)
@@ -47,13 +48,37 @@ Download *Tears of Steel* (720p, 372 MB) from the official Blender mirror into `
 
 ```powershell
 curl.exe -L -o data\videos\tears_of_steel_720p.mov http://ftp.nluug.nl/pub/graphics/blender/demo/movies/ToS/tears_of_steel_720p.mov
+
+# Make a copy Chrome can play (.mp4, H.264 + AAC; the .mov is kept). Needs ffmpeg.
+python -m scripts.convert_video --video data\videos\tears_of_steel_720p.mov
 ```
 
-Other clips (e.g. from Pexels) can go in `data/videos/` too.
+Other clips (e.g. from Pexels) can go in `data/videos/` too. `.mp4`/`.webm` files play directly;
+other formats show up in the player as "needs conversion" until converted the same way.
 
-## Run
+## Web demo
 
-Run every command from the repo root with the venv active. Results are saved to `outputs/`.
+```powershell
+python -m scripts.run_demo
+```
+
+This loads all models (30-50 s on a laptop CPU), warms them up, and opens
+http://127.0.0.1:8000 in the browser. Pick a video, play it, and pause:
+
+- every garment found in the paused frame gets a clickable outline (dashed = no close match);
+- clicking one shows its description, the 5 most similar catalog products, and a Google Shopping link;
+- garments with no close match say so and offer the Shopping link instead;
+- *Shop this scene* lists every garment in the frame;
+- pressing play clears everything.
+
+Everything runs locally and works offline (models, catalog, index and videos are on disk);
+only the Google Shopping links need internet. `--no-browser` skips opening a tab, `--port` changes the port.
+A pause takes about 0.3 s (no clothing) to 1.5 s (four garments) on a 4-core laptop CPU.
+
+## Scripts
+
+Run every command from the repo root with the venv active. Results are saved to `outputs/`;
+a script never overwrites an earlier figure (a taken name gets `_2`, `_3`, ...).
 
 ```powershell
 # Grab still frames from a video: one every 20 s, plus a contact sheet to pick frames by eye
@@ -97,7 +122,9 @@ the CLIP descriptions (`tuning_descriptions.csv`). The final evaluation uses dif
 ## Project layout
 
 ```
-pauseshop/     pipeline code (config, detection, garments, embeddings, catalog, describe)
+pauseshop/     pipeline code (config, detection, garments, embeddings, catalog, describe,
+               pipeline = all steps together, api = web server)
+frontend/      the web player (plain HTML/CSS/JS)
 scripts/       runnable entry points
 eval/          tuning frame list, labels and results (small CSV/text files)
 data/          datasets, videos, frames, test images   (not in git)

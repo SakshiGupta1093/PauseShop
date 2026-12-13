@@ -10,4 +10,7 @@ This package holds the computer-vision pipeline. Each module is one stage:
     catalog.py    - Phase 3: product catalog, FAISS index, similar-product search
                     (Phase 4: optionally mixed with the description's text embedding)
     describe.py   - Phase 4: zero-shot description ("navy blue jacket") + Google Shopping link
+    pipeline.py   - Phase 5: all steps together: frame in, one result per garment out
+    api.py        - Phase 5: the web server (FastAPI) behind the web player in frontend/
+    files.py      - helper so scripts never overwrite an earlier figure
 """

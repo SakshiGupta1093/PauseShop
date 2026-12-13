@@ -1,7 +1,7 @@
 """
 Phase 3 + 4 test: for every garment in a frame, describe it and find similar catalog products.
 
-Runs the pipeline so far on each frame:
+Runs the full pipeline (pauseshop/pipeline.py, the same code the web server uses) on each frame:
     detect garments -> segment people -> cut out each garment -> CLIP description
     -> search the catalog (image embedding, mixed with the description's text embedding
        when FUSE_TEXT_WITH_IMAGE is on)
@@ -14,6 +14,7 @@ and saves:
     <out>_log.csv   one line per garment: size, pieces, description, Google Shopping link,
                     status (shown / no_good_match / skipped, with the reason), scores.
                     Use it to count cases for the report.
+If <out> (or its _part1/_log files) already exists, a free name like <out>_2 is used instead.
 
 Usage (from the repo root, with the venv active):
     python -m scripts.search_similar                                  # uses data/test_images/zidane.jpg
@@ -36,11 +37,9 @@ import pandas as pd
 from PIL import Image
 
 from pauseshop import config
-from pauseshop.catalog import CatalogSearch, fuse_query, is_good_match
-from pauseshop.describe import GarmentDescriber
-from pauseshop.detection import ClothingDetector, PersonSegmenter
-from pauseshop.embeddings import ClipEmbedder, bgr_to_pil
-from pauseshop.garments import extract_garments
+from pauseshop.embeddings import bgr_to_pil
+from pauseshop.files import free_path
+from pauseshop.pipeline import PauseShopPipeline
 
 
 def save_figures(rows: list[dict], out: Path, max_rows: int) -> list[Path]:
@@ -88,11 +87,8 @@ def main() -> None:
     args = parser.parse_args()
 
     start = time.perf_counter()
-    detector, person_segmenter = ClothingDetector(), PersonSegmenter()
-    embedder = ClipEmbedder()
-    describer = GarmentDescriber(embedder)
-    searcher = CatalogSearch()
-    print(f"Models + index loaded in {time.perf_counter() - start:.1f} s ({searcher.index.ntotal} products)")
+    pipeline = PauseShopPipeline()
+    print(f"Models + index loaded in {time.perf_counter() - start:.1f} s ({pipeline.searcher.index.ntotal} products)")
     print(f"TRIM_MASKS_TO_PERSON={config.TRIM_MASKS_TO_PERSON}  "
           f"FILTER_SEARCH_BY_GARMENT_GROUP={config.FILTER_SEARCH_BY_GARMENT_GROUP}  "
           f"EXCLUDE_KIDSWEAR={config.EXCLUDE_KIDSWEAR}\n"
@@ -107,36 +103,22 @@ def main() -> None:
             print(f"[error] could not read image: {frame_path}")
             continue
 
-        person_masks = person_segmenter.segment(frame) if config.TRIM_MASKS_TO_PERSON else None
-        garments = extract_garments(frame, detector.detect(frame), person_masks)
+        garment_results, timings = pipeline.analyze(frame)
+        print(f"== {frame_path.name}: {len(garment_results)} garments in {timings['total']:.2f} s\n")
 
-        for i, garment in enumerate(garments, start=1):
-            label = garment.detection.label
-            group = config.DETECTOR_CLASS_TO_GROUP[label]
+        for i, result in enumerate(garment_results, start=1):
+            garment, description, status = result.garment, result.description, result.status
+            label, group, best_image = garment.detection.label, result.group, result.best_image_score
+            results = result.products if status != "skipped" else None
             row_id = len(log_rows) + 1
             header = (f"R{row_id} {frame_path.stem} #{i} {label} "
                       f"({100 * garment.area_fraction:.1f}% of frame, {garment.pieces} piece(s))")
             crop = bgr_to_pil(garment.cutout)
 
-            results, description, best_image = None, None, None
-            if garment.skip_reason:
-                status = "skipped"
+            if status == "skipped":
                 print(f"{header}\n  SKIPPED: {garment.skip_reason}\n")
             else:
-                start = time.perf_counter()
-                image_embedding = embedder.embed_images([crop])
-                description = describer.describe(image_embedding, group)
-                if config.FUSE_TEXT_WITH_IMAGE:
-                    text_embedding = describer.embed_description(description.text)
-                    query = fuse_query(image_embedding, text_embedding, config.TEXT_WEIGHT)
-                else:
-                    query = image_embedding
-                results = searcher.search(query, group=group)
-                # The cutoff is checked on the image-only score it was tuned on.
-                best_image = searcher.best_image_score(image_embedding, group)
-                elapsed = time.perf_counter() - start
-                status = "shown" if is_good_match(best_image) else "no_good_match"
-                print(f"{header}  [group '{group}', describe + search {elapsed * 1000:.0f} ms]")
+                print(f"{header}  [group '{group}']")
                 print(f"  description: {description.text}  (type {description.type_score:.2f}, "
                       f"colour {description.colour_score:.2f}, pattern {description.pattern_score:.2f})")
                 print(f"  {description.shopping_url}")
@@ -166,12 +148,14 @@ def main() -> None:
                 "no_good_match": status == "no_good_match",
             })
 
+    # Never overwrite an earlier run: if the name is taken, free_path() adds _2, _3, ...
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    for path in save_figures(figure_rows, args.out, args.max_rows):
+    out = free_path(args.out)
+    for path in save_figures(figure_rows, out, args.max_rows):
         print(f"-> saved {path}")
 
     log = pd.DataFrame(log_rows)
-    log_path = args.out.with_name(f"{args.out.stem}_log.csv")
+    log_path = out.with_name(f"{out.stem}_log.csv")
     log.to_csv(log_path, index=False)
     counts = log["status"].value_counts()
     print(f"-> saved {log_path}  ({counts.get('shown', 0)} shown, "

@@ -151,8 +151,23 @@ DETECTOR_CLASS_TO_GROUP = {
 FUSE_TEXT_WITH_IMAGE = True
 # 0 = image only, 1 = text only. Chosen on the 38 tuning garments (scripts/compare_text_weights.py,
 # eval/text_weight_comparison.csv): share of top-5 products with the right type AND colour
-# went 0.19 (image only) -> 0.38 at 0.4, the best weight (0.3-0.6 are all close; text only: 0.27).
-# The image-only "hub" T-shirt (Hanes black 3-pack) dropped from 17 of 38 lists to 5.
+# went 0.19 (image only) -> 0.35 at 0.4, the best weight (0.3: 0.33, 0.5: 0.32; text only: 0.28).
+# The image-only "hub" T-shirt (Hanes black 3-pack) dropped from 17 of 38 lists to 6.
 TEXT_WEIGHT = 0.4
 
 GOOGLE_SHOPPING_URL = "https://www.google.com/search?tbm=shop&q="   # + the description, URL-encoded
+
+# ---------------------------------------------------------------------------
+# Phase 5: web demo (FastAPI backend + plain HTML/JS frontend)
+# ---------------------------------------------------------------------------
+FRONTEND_DIR = ROOT_DIR / "frontend"
+SERVER_HOST = "127.0.0.1"      # local only
+SERVER_PORT = 8000
+# Video files the browser can play. Others (e.g. .mov with MP3 audio) are listed as
+# "needs conversion": run scripts/convert_video.py to make an .mp4.
+BROWSER_VIDEO_EXTENSIONS = [".mp4", ".webm"]
+OTHER_VIDEO_EXTENSIONS = [".mov", ".mkv", ".avi", ".m4v"]
+# Image used to warm up every model at startup, so the first real pause is not slow.
+WARMUP_IMAGE = TEST_IMAGES_DIR / "zidane.jpg"
+OUTLINE_SIMPLIFY = 0.004       # garment outlines sent to the browser are simplified to within
+                               # 0.4% of their perimeter (fewer points, same shape on screen)

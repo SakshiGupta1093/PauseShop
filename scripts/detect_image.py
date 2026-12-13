@@ -6,7 +6,7 @@ Usage (from the repo root, with the venv active):
     python -m scripts.detect_image                          # uses data/test_images/bus.jpg
     python -m scripts.detect_image --images a.jpg b.png     # your own images / video frames
 
-Output images go to outputs/<image name>_detections.jpg
+Output images go to outputs/<image name>_detections.jpg (or _2, _3, ... if that name is taken)
 """
 import argparse
 import time
@@ -16,6 +16,7 @@ import cv2
 
 from pauseshop import config
 from pauseshop.detection import ClothingDetector, draw_detections
+from pauseshop.files import free_path
 
 
 def main() -> None:
@@ -55,7 +56,7 @@ def main() -> None:
             print(f"  {i}. {det.label:<24} conf={det.confidence:.2f}  box={det.box}  mask={mask_pixels} px")
 
         output = draw_detections(image, detections)
-        output_path = config.OUTPUTS_DIR / f"{image_path.stem}_detections.jpg"
+        output_path = free_path(config.OUTPUTS_DIR / f"{image_path.stem}_detections.jpg")  # never overwrite
         cv2.imwrite(str(output_path), output)
         print(f"  -> saved {output_path}\n")
 

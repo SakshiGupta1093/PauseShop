@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PauseShop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Pause<span>Shop</span></div>
+    <label class="video-picker">
+      Video
+      <select id="video-select"></select>
+    </label>
+    <div id="status" class="status">Pause the video to shop the scene.</div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-column">
+      <!-- The video, with an SVG layer on top for the clickable garment outlines. -->
+      <div id="stage" class="stage">
+        <video id="video" controls preload="auto" playsinline></video>
+        <svg id="overlay" class="overlay" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+        <div id="loading" class="loading" hidden>
+          <div class="spinner"></div>
+          <span>Finding clothes&hellip;</span>
+        </div>
+      </div>
+
+      <!-- Every garment found in the paused frame. -->
+      <section class="scene-panel">
+        <h2>Shop this scene</h2>
+        <p id="scene-empty" class="muted">Pause the video and the clothes in the frame will show up here.</p>
+        <ul id="scene-list" class="scene-list"></ul>
+      </section>
+    </section>
+
+    <!-- Details of the garment that was clicked. -->
+    <aside class="sidebar">
+      <div id="sidebar-empty" class="sidebar-empty">
+        <h2>How it works</h2>
+        <ol>
+          <li>Play a video and pause it on a scene with people.</li>
+          <li>Click a garment outlined in the frame (or in <em>Shop this scene</em>).</li>
+          <li>See what it is, similar products from the catalog, and a shopping link.</li>
+        </ol>
+      </div>
+      <div id="garment-details" hidden></div>
+    </aside>
+  </main>
+
+  <!-- Hidden canvas used to grab the paused frame. -->
+  <canvas id="capture" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>

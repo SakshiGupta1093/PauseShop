@@ -11,6 +11,7 @@ Usage (from the repo root, with the venv active):
     python -m scripts.extract_frames --video data/videos/tears_of_steel_720p.mov --times 45 92.5
 
 Frames are saved to data/frames/<video name>/<video name>_t<seconds>s.jpg
+(frames that already exist are kept), the contact sheet to contact_sheet_every<N>s.jpg.
 """
 import argparse
 from pathlib import Path
@@ -19,6 +20,7 @@ import cv2
 import numpy as np
 
 from pauseshop import config
+from pauseshop.files import free_path
 
 FRAMES_DIR = config.DATA_DIR / "frames"
 
@@ -77,15 +79,18 @@ def main() -> None:
             print(f"[skip] no frame at {seconds:.1f} s")
             continue
         out_path = out_dir / f"{args.video.stem}_t{seconds:06.1f}s.jpg"
-        cv2.imwrite(str(out_path), frame)
+        # A frame at the same timestamp is the same picture: keep the existing file, don't rewrite it.
+        if not out_path.exists():
+            cv2.imwrite(str(out_path), frame)
         saved_frames.append(frame)
         labels.append(f"{seconds:.1f}s")
     capture.release()
-    print(f"Saved {len(saved_frames)} frames to {out_dir}")
+    print(f"{len(saved_frames)} frames in {out_dir}")
 
     # With --every, also build a contact sheet to choose frames at a glance.
+    # free_path(): an earlier sheet with the same name is kept, the new one gets _2, _3, ...
     if args.every and saved_frames:
-        sheet_path = out_dir / "contact_sheet.jpg"
+        sheet_path = free_path(out_dir / f"contact_sheet_every{args.every:g}s.jpg")
         cv2.imwrite(str(sheet_path), make_contact_sheet(saved_frames, labels))
         print(f"Contact sheet: {sheet_path}")
 

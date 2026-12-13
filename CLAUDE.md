@@ -24,7 +24,8 @@ and shows visually similar catalog products plus a Google Shopping link (like Pr
   After filtering (Topwear/Bottomwear/Dress, minus scarves/belts/stockings/swimwear etc.) and dropping 729 duplicate
   photos (same file hash under different ids): **17,627 products**: top 14,652, trousers 1,908, shorts 498, dress 455, skirt 114.
   Tops are dominated by T-shirts (~7k) and shirts (~3k); only ~300 jackets/blazers/outerwear.
-- Demo video: Tears of Steel 720p (CC BY 3.0, Blender Foundation | mango.blender.org) at `data/videos/tears_of_steel_720p.mov`.
+- Demo video: Tears of Steel 720p (CC BY 3.0, Blender Foundation | mango.blender.org) at `data/videos/tears_of_steel_720p.mov`,
+  plus the browser copy `tears_of_steel_720p.mp4` (H.264 + AAC, made by `scripts/convert_video.py`).
   Downloaded from the Blender mirror `http://ftp.nluug.nl/pub/graphics/blender/demo/movies/ToS/tears_of_steel_720p.mov`
   (372 MB; download.blender.org returns 403 to curl). 734 s, 1280x534, 24 fps, H.264 video + MP3 audio.
   The user may add Pexels clips by hand.
@@ -50,13 +51,18 @@ pauseshop/          pipeline package
   catalog.py        Phase 3: load_catalog(), embed_catalog(), build_index(); CatalogSearch.search(query_embedding, group),
                     best_image_score(); fuse_query(image, text, weight); is_good_match(best_image_score)
   describe.py       Phase 4: GarmentDescriber.describe(image_embedding, group) -> Description (type/colour/pattern,
-                    text, shopping_url); embed_description(text) for the fused query
-  api.py            Phase 5 (todo): FastAPI server
-frontend/           Phase 5 (todo)
+                    text, shopping_url); embed_phrases(texts) / embed_description(text) for the fused query
+  pipeline.py       Phase 5: PauseShopPipeline (loads all models once).analyze(frame) -> (list[GarmentResult], timings);
+                    CLIP batched over all garments of a frame. Used by api.py and search_similar.py.
+  api.py            Phase 5: FastAPI app: GET /api/videos, POST /api/analyze, POST /api/warmup; static /videos,
+                    /catalog-images, / (frontend). Models loaded + warmed up in the lifespan handler.
+  files.py          free_path(): never overwrite a figure (adds _2, _3, ...; also checks _part1 / _log.csv)
+frontend/           Phase 5: index.html, style.css, app.js (plain JS, no libraries; SVG overlay for outlines)
 scripts/            download_assets.py, detect_image.py, extract_frames.py, crop_garments.py,
                     download_catalog.py, build_index.py,
-                    search_similar.py (frames -> detect -> crop -> describe -> search, figure + log),
-                    compare_text_weights.py (Phase 4 tuning on the tuning frames)
+                    search_similar.py (frames -> pipeline -> figure + log),
+                    compare_text_weights.py (Phase 4 tuning on the tuning frames),
+                    convert_video.py (.mov -> browser .mp4), run_demo.py (one command: server + browser)
 data/index/         catalog.faiss, catalog_products.csv (row i = vector i), catalog_embeddings.npy  (git-ignored)
 eval/               tuning frames + labels + tuning results (small, committed); Phase 6 eval data later
 reports/figures/    Phase 6 (todo): small result PNGs, committed
@@ -152,8 +158,9 @@ Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30
 
 ## Phase 4: description, Google Shopping link, text+image search
 - **Description** (`describe.py`): CLIP zero-shot, three separate questions: type (only types of the detector's group;
-  for "top": t-shirt, shirt, polo shirt, blouse, tank top, sweater, sweatshirt, hoodie, jacket, leather jacket,
-  denim jacket, blazer, coat, raincoat), colour (16 words), pattern (plain/striped/plaid/floral/printed; "plain" left
+  for "top" now: t-shirt, shirt, polo shirt, blouse, sweater, sweatshirt, hoodie, jacket, leather jacket, blazer, coat;
+  trousers: jeans, trousers, track pants, cargo pants; see the vocabulary cleanup below), colour (16 words),
+  pattern (plain/striped/plaid/floral/printed; "plain" left
   out of the text). Each option is averaged over 3 prompt templates ("a photo of {}.", "a cropped photo of {}.",
   "a product photo of {}."), compared with the garment's image embedding (reused from search), softmax with scale 100.
   Text = "colour [pattern] type", e.g. "navy blue plaid shirt". Link = `https://www.google.com/search?tbm=shop&q=...`.
@@ -184,7 +191,54 @@ Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30
   yoga pants -> black trousers/jeans. Still weak: R21 red patterned shirt ("maroon floral raincoat") -> women's floral
   kurtas; R19 dark trousers ("black leggings") -> yoga capris.
 - Latency: describe + description text embedding ~160-210 ms per garment (mostly the text encoder on 3 sentences).
-  Phase 5 could batch all garments of a frame in one CLIP call.
+  Phase 5 batches all garments of a frame in one CLIP call (pipeline.py).
+- **Vocabulary cleanup (user-requested after the Phase 4 commit, goes into the Phase 5 commit).** New label column
+  `ok_clip_types` (acceptable type words per garment) gives type-word accuracy. Per word before (right/used): raincoat
+  1/8, denim jacket 0/6, tank top 0/3, leggings 2/3, coat 1/1, cargo pants 0/1. Removed raincoat, denim jacket, tank top
+  and leggings (the user asked for leggings + raincoat; leggings was actually right 2/3, those two now say "track pants",
+  also acceptable). Kept coat (2/6 after the change; common in adult scenes; removing it too would give type 29/38 but
+  outerwear 18/23). Before -> after: type word right 19/38 -> 26/38, whole description (type+colour+pattern) 12/38 ->
+  19/38, jacket/not-jacket 20/23 -> 19/23, catalog T-shirts/shirts called outerwear unchanged (0.1% / 1.0%).
+  Cost: fused search both@5 at w=0.4 0.384 -> 0.353 (within noise; 0.4 still the best weight), Hanes hub 5 -> 6 lists.
+
+## Phase 5: web demo
+- **Video:** `scripts/convert_video.py` makes `<name>.mp4` next to the original (never overwrites). The ToS .mov is
+  H.264 Main yuv420p + MP3, so video is stream-copied and audio converted to AAC 192k, `+faststart` (48 s, 372 MB).
+  ffmpeg is found on PATH or in `C:\msys64\ucrt64\bin`. The player lists .mp4/.webm; a .mov/.mkv/... without an .mp4
+  twin is listed disabled as "needs conversion".
+- **Backend** (`api.py`): POST `/api/analyze` (multipart field `frame`) returns `frame_size`, `timings_ms`
+  (detection, people_and_cutouts, clip, search, total, server_total), `no_good_match_cutoff` and per garment: id,
+  status (shown / no_good_match / skipped + skip_reason), detector label + confidence, group, box, outline (polygons
+  from cv2.findContours + approxPolyDP at 0.4% of the perimeter, specks < 5% left out), description, shopping_url,
+  details (type/colour/pattern + scores), best_image_score, thumbnail (cut-out JPEG data URL, 200 px), 5 products
+  (name, article_type, colour, gender, score, image_url `/catalog-images/<id>.jpg`, Google Shopping URL for the name).
+  Skipped garments have no description/products and are not drawn. One lock: frames are analyzed one at a time.
+  Static: `/videos` (Starlette FileResponse supports Range -> 206, so seeking works), `/catalog-images`, `/` frontend.
+- **Frontend:** pause -> canvas grab (scaled to <= 1280 px wide) -> JPEG -> POST; spinner while waiting; SVG overlay
+  with viewBox = frame size (preserveAspectRatio meet = same as the video's letterboxing), one polygon per mask piece,
+  number badge, dashed outline for no_good_match; only shapes take clicks (pointer-events), so the rest of the video
+  still toggles play. Sidebar: thumbnail, description, type/colour/pattern chips, detector label, Shopping button, 5
+  products (each links to a Shopping search for its name) or "No close match found" + Shopping link + a collapsed
+  "show the closest catalog items anyway". "Shop this scene" cards under the video. Play/seek clears everything;
+  seeking while paused analyzes the new frame; stale answers are ignored (request counter + AbortController).
+  DOM built with an `el()` helper (no innerHTML).
+- **Run:** `python -m scripts.run_demo [--no-browser] [--port N]`: checks the setup files exist, sets
+  `HF_HUB_OFFLINE=1` and `YOLO_OFFLINE=1` before importing the libraries, starts uvicorn on 127.0.0.1:8000, loads +
+  warms up the models (22-49 s), opens the browser. Tested with HTTP(S)_PROXY pointing at a dead port: loads and runs,
+  so nothing needs the internet. Hides the harmless Windows asyncio ConnectionResetError tracebacks.
+- **Per-pause time** (server, 1280x534 ToS frames, machine otherwise quiet): ~0.2-0.35 s with no clothing, 0.4-0.6 s
+  for 1 garment, 0.8-1.0 s for 3, 1.2-1.8 s for 4 (CLIP step largest). In the browser add ~0.1-0.3 s (canvas JPEG +
+  upload); measured 0.6-1.7 s for typical frames. While headless Chrome was decoding video on the same CPU: up to 2.4-3.7 s.
+- **Slow first pause after idle = RAM paging (found while testing):** laptop has 7.8 GB RAM, ~0.9 GB free; the server
+  has 3.7 GB private memory but Windows trimmed its working set to ~217 MB while idle (Memory Compression 1.4 GB). The
+  next pause then took 7-20 s (every step slow: CLIP 16 s, search 1 s, detection 4.5 s). Fix: POST `/api/warmup`
+  (runs the pipeline on the warm-up image) called by the player on page load and on every play (at most every 30 s),
+  so the models are paged back in while the video plays. For the live demo: close heavy apps.
+  Controlled re-test (headless Chrome, 150 s idle, play 5 s, pause): without warm-up 1.30 s, with warm-up 0.81 s;
+  the 7-20 s paging did not recur in that test (it depends on memory pressure), so warm-up is a safeguard.
+- **False positives on frames without people:** the end credits (robot at 612 s, 720/730 s "jumpsuit", 80 s
+  "skirt") get garment detections; nearly all come out as "no good match", but they are still drawn.
+- Screenshots: `outputs/phase5/*.png` (headless Chrome via the DevTools protocol, scratch script; not committed).
 
 ## Known issues and notes for later phases
 - Class confusion between shirt and outwear (bus.jpg fleece, Tears of Steel military jacket and patterned jacket all
@@ -200,9 +254,6 @@ Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30
   on colour/shape/garment type more than fine texture.
 - `kaggle==2.2.5` imports `six` without declaring it: `six` is pinned in requirements.txt.
 - Hugging Face prints a symlink warning on Windows (no Developer Mode); harmless. `HF_HUB_DISABLE_SYMLINKS_WARNING=1` hides it.
-- **Phase 5 note:** the .mov is H.264 + MP3; if a browser won't play it, remux without re-encoding:
-  `ffmpeg -i tears_of_steel_720p.mov -c copy -movflags +faststart tears_of_steel_720p.mp4`.
-- **Phase 5 note:** load all models once at server startup (~25-30 s cold), then each pause is fast.
 - Fashionpedia's categories differ from DeepFashion2's (sleeve length is an attribute there, not a class). Phase 6 needs a mapping to coarse groups (top / outerwear / bottoms / dress ...).
 - Fashionpedia val links (checked live): `https://s3.amazonaws.com/ifashionist-dataset/annotations/instances_attributes_val2020.json` (14 MB), `https://s3.amazonaws.com/ifashionist-dataset/images/val_test2020.zip` (236 MB).
 - Phase 6 idea: `scripts/extract_frames.py --every N` + the contact sheet is a quick way to pick the ~50 evaluation frames.
@@ -216,6 +267,7 @@ Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30
 - [x] Phase 3 fixes: kidswear filter, skip small/fragmented garments, no-good-match cutoff, 14 more test frames
   (committed and pushed)
 - [x] Phase 4: CLIP zero-shot descriptions + Google Shopping link + text/image fusion (TEXT_WEIGHT 0.4)
-  (committed and pushed)
-- [ ] Phase 5: FastAPI backend + web player
+  (committed 817c8b4, pushed)
+- [x] Vocabulary cleanup + never-overwrite figures (user-requested; in the Phase 5 commit)
+- [x] Phase 5: video conversion, pipeline.py, FastAPI backend, web player, run_demo (committed and pushed)
 - [ ] Phase 6: evaluation scripts + figures

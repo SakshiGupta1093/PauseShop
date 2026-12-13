@@ -10,6 +10,7 @@ For each input image this writes:
                                     the cut-outs the pipeline will use (trimmed or not,
                                     following config.TRIM_MASKS_TO_PERSON)
 
+Existing results are never overwritten: a taken name gets _2, _3, ... added.
 The comparison figure always shows both versions (with and without trimming),
 whatever the config switch says, so it can go straight into the report.
 
@@ -28,6 +29,7 @@ import matplotlib.pyplot as plt
 
 from pauseshop import config
 from pauseshop.detection import ClothingDetector, PersonSegmenter, draw_detections
+from pauseshop.files import free_path
 from pauseshop.garments import GarmentCrop, extract_garments
 
 
@@ -107,19 +109,20 @@ def main() -> None:
             print(f"  {i}. {plain.detection.label:<22} worn by {wearer:<16} "
                   f"mask {before} -> {after} px ({100 * (before - after) / before:.0f}% trimmed)")
 
+        # free_path(): if a file or folder of that name exists, add _2, _3, ... (never overwrite).
         # 1) Comparison figure for the report.
-        figure_path = config.OUTPUTS_DIR / f"{image_path.stem}_garments.png"
+        figure_path = free_path(config.OUTPUTS_DIR / f"{image_path.stem}_garments.png")
         save_comparison_figure(untrimmed, trimmed, figure_path)
 
         # 2) Overview: the final detections plus the person outlines.
         final = trimmed if config.TRIM_MASKS_TO_PERSON else untrimmed
         overview = draw_people(draw_detections(image, [g.detection for g in final]), person_masks)
-        overview_path = config.OUTPUTS_DIR / f"{image_path.stem}_people.jpg"
+        overview_path = free_path(config.OUTPUTS_DIR / f"{image_path.stem}_people.jpg")
         cv2.imwrite(str(overview_path), overview)
 
         # 3) The individual cut-outs, as the pipeline will use them (input to Phase 3).
-        crops_dir = config.OUTPUTS_DIR / "crops" / image_path.stem
-        crops_dir.mkdir(parents=True, exist_ok=True)
+        crops_dir = free_path(config.OUTPUTS_DIR / "crops" / image_path.stem)
+        crops_dir.mkdir(parents=True)
         for i, garment in enumerate(final, start=1):
             name = garment.detection.label.replace(" ", "_")
             cv2.imwrite(str(crops_dir / f"{i}_{name}.png"), garment.cutout)

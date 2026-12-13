@@ -1,0 +1,164 @@
+/* PauseShop web player. Plain CSS, no external fonts or libraries (works offline). */
+
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --text: #1d2330;
+  --muted: #6b7280;
+  --line: #e4e7ec;
+  --accent: #e63962;
+  --warn: #b45309;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+.brand span { color: var(--accent); }
+.video-picker { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.video-picker select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.status { margin-left: auto; color: var(--muted); }
+
+/* ---------- main layout: video column + sidebar ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 20px;
+  padding: 20px 24px;
+  align-items: start;
+}
+
+/* ---------- video stage ---------- */
+.stage {
+  position: relative;
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.stage video { display: block; width: 100%; max-height: 72vh; }
+
+/* The SVG layer covers the video exactly; only the garment shapes catch clicks,
+   so clicking anywhere else still reaches the video (play/pause, controls). */
+.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.garment { pointer-events: visiblePainted; cursor: pointer; }
+.garment .shape { fill-opacity: 0.18; stroke-width: 3; vector-effect: non-scaling-stroke; transition: fill-opacity 0.15s; }
+.garment:hover .shape { fill-opacity: 0.38; }
+.garment.selected .shape { fill-opacity: 0.45; stroke-width: 5; }
+.garment.weak .shape { stroke-dasharray: 8 6; }
+.garment .badge-text { fill: #fff; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+
+/* Loading indicator, centered on the video. Lets clicks through (you can press play). */
+.loading {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff; font-weight: 600;
+  pointer-events: none;
+}
+.loading[hidden] { display: none; }
+.spinner {
+  width: 42px; height: 42px;
+  border: 4px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- "Shop this scene" ---------- */
+.scene-panel { margin-top: 16px; }
+.scene-panel h2, .sidebar h2 { font-size: 17px; margin: 0 0 10px; }
+.muted { color: var(--muted); }
+.scene-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.scene-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 250px; padding: 8px 10px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.scene-item:hover { border-color: #c5cad3; }
+.scene-item.selected { border-color: var(--item-colour); }
+.scene-item img { width: 52px; height: 52px; object-fit: contain; background: #fff; border-radius: 6px; }
+.scene-item .number {
+  flex: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--item-colour); color: #fff; font-weight: 700; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+}
+.scene-item .text { min-width: 0; }
+.scene-item .title { font-weight: 600; line-height: 1.2; }
+.scene-item .subtitle { font-size: 13px; color: var(--muted); }
+.scene-item .subtitle.weak { color: var(--warn); }
+
+/* ---------- sidebar ---------- */
+.sidebar {
+  position: sticky; top: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+.sidebar-empty ol { padding-left: 20px; line-height: 1.6; color: var(--muted); }
+
+.details-header { display: flex; gap: 14px; align-items: flex-start; }
+.details-thumb {
+  width: 96px; height: 96px; object-fit: contain;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px;
+}
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+.description { font-size: 22px; margin: 2px 0 6px; line-height: 1.15; text-transform: capitalize; }
+.small { font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #f0f2f5; color: #374151; }
+
+.shop-button {
+  display: block; margin: 16px 0;
+  padding: 11px 14px;
+  background: var(--accent); color: #fff;
+  text-align: center; font-weight: 600; text-decoration: none;
+  border-radius: 10px;
+}
+.shop-button:hover { filter: brightness(1.08); }
+
+.no-match {
+  padding: 12px 14px; margin-bottom: 12px;
+  background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px;
+}
+.no-match strong { color: var(--warn); }
+.no-match p { margin: 6px 0 0; font-size: 14px; color: #6b4a2b; }
+details summary { cursor: pointer; color: var(--muted); margin-bottom: 8px; }
+
+.products { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.product {
+  display: flex; gap: 12px; align-items: center;
+  padding: 8px; border: 1px solid var(--line); border-radius: 10px;
+  color: inherit; text-decoration: none;
+}
+.product:hover { border-color: #c5cad3; background: #fafbfc; }
+.product img { width: 60px; height: 80px; object-fit: contain; background: #fff; flex: none; }
+.product .name { font-weight: 600; font-size: 14px; line-height: 1.25; }
+.product .meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.score { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.score-bar { width: 70px; height: 5px; border-radius: 3px; background: #e5e7eb; overflow: hidden; }
+.score-bar div { height: 100%; background: #22a06b; }
+.timing { margin-top: 14px; font-size: 12px; color: var(--muted); }
