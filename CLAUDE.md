@@ -269,5 +269,53 @@ Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30
 - [x] Phase 4: CLIP zero-shot descriptions + Google Shopping link + text/image fusion (TEXT_WEIGHT 0.4)
   (committed 817c8b4, pushed)
 - [x] Vocabulary cleanup + never-overwrite figures (user-requested; in the Phase 5 commit)
-- [x] Phase 5: video conversion, pipeline.py, FastAPI backend, web player, run_demo (committed and pushed)
+- [x] Phase 5: video conversion, pipeline.py, FastAPI backend, web player, run_demo (committed 39714f6, pushed)
+- [ ] Two demo fixes (see Next steps)
 - [ ] Phase 6: evaluation scripts + figures
+
+## Next steps (start here in a new session)
+State at the end of 2026-12-13: Phases 1-5 and this plan committed and pushed, working tree clean.
+Same rules as always: one step at a time, show results, wait for the user's yes before committing.
+To see the demo: `.\.venv\Scripts\python.exe -m scripts.run_demo` (port 8000 must be free).
+
+### 1. Two demo fixes (before Phase 6)
+"The two demo fixes" (confirmed by the user on 2026-12-13; start here):
+a) **Garments drawn on frames without people.** The end credits get garment outlines (robot at 612 s as "shorts",
+   720/730 s "jumpsuit", 80 s "skirt"). Plan: a config switch (e.g. `REQUIRE_WEARER = True`) that skips garments no
+   person wears (`GarmentCrop.person_index is None`, i.e. < 50% of the mask inside any person mask), with skip_reason
+   "not worn by a person". Needs the person masks, which are computed already when TRIM_MASKS_TO_PERSON is on.
+   Check first on the 40 tuning garments how many real garments have no wearer (they would be lost), then on the
+   non-tuning 10 s frames that the credits false positives disappear.
+b) **The video's own controls bar covers outlines at the bottom of the frame** (trousers, badges). Options: hide the
+   native controls while results are shown and add a small play button / bar under the video, or show controls only
+   on hover. Keep it simple for the live demo; take screenshots again (headless Chrome over the DevTools protocol,
+   see the Phase 5 notes; the scratch script is gone after a reboot, rewrite it if needed).
+Other demo issues noted but not planned as fixes: weak results that pass the cutoff (190 s blurry back view -> green
+T-shirt + Hanes hub; 570 s cargo pants -> grey yoga pants); RAM paging on the 7.8 GB laptop (warm-up added; close
+heavy apps before presenting).
+
+### 2. Phase 6: evaluation (after the user's go-ahead)
+Rule: report numbers only on **evaluation frames that were not used for tuning** (never `eval/tuning_frames.txt`).
+1. **Pick and freeze the evaluation frames (~50)** before looking at any results: `eval/eval_frames.txt`.
+   Candidates: Tears of Steel frames with people at non-tuning times (from the Phase 5 sweep: 160, 190, 220, 250,
+   320, 380, 400, 430, 500, 540, 560, 570 s), more from `extract_frames --every 5` + contact sheet (skip tuning times
+   and near-duplicates of them), and Pexels clips if the user adds some (brighter scenes, casual tops: the tuning set
+   is mostly dark jackets). Label every garment like `eval/tuning_garment_labels.csv` (type, outerwear, ok type words,
+   ok article types, colours, patterns).
+2. **Detection on Fashionpedia val** (links under Known issues; 14 MB annotations + 236 MB images, into data/):
+   map Fashionpedia categories to our coarse groups (top / outerwear / trousers / shorts / skirt / dress), run the
+   detector on a sample (e.g. 500-1,000 images, ~0.3 s each on CPU), report per-group precision / recall / AP@0.5
+   (boxes, masks if time allows). Script e.g. `scripts/eval_detection.py`.
+3. **Retrieval relevance on the evaluation frames** (the proposal's main experiment): manual top-5 judgment, same
+   criterion as tuning ("good" = at least 3 of 5 plausible: same kind of garment, similar main colour), comparing
+   - background removal: mask cut-out vs plain box crop (`GarmentCrop.box_crop`), the key comparison;
+   - text+image fusion on vs off (`FUSE_TEXT_WITH_IMAGE`);
+   - optionally person trimming, group filter, kidswear filter.
+   Judge blind: figures with the configuration hidden/shuffled, key kept separately. Also the automatic both@5 score
+   against the reference labels. Script e.g. `scripts/eval_retrieval.py` (makes judgment sheets, reads the judgments
+   CSV, computes the tables).
+4. **Description quality** on the evaluation frames: type / colour / pattern / whole-description accuracy; detector
+   vs CLIP on shirt vs jacket.
+5. **Re-check the "no good match" cutoff** (tuned margin was thin: 0.707 vs 0.70) and the skip thresholds.
+6. **Latency**: per-pause time by number of garments (server log lines `Pause: ...`), cold start time.
+7. Small result PNGs to `reports/figures/` (committed); tables (CSV) to `eval/` or `reports/`.
