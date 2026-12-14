@@ -46,7 +46,8 @@ pauseshop/          pipeline package
   config.py         all paths, model names, thresholds and on/off switches
   detection.py      Phase 1: ClothingDetector.detect() -> list[Detection]; draw_detections()
                     Phase 2: PersonSegmenter.segment() -> list of person masks
-  garments.py       Phase 2: extract_garments() -> list[GarmentCrop] (cutout on white + plain box_crop)
+  garments.py       Phase 2: extract_garments() -> list[GarmentCrop] (cutout on white + plain box_crop,
+                    wearer + worn_share, skip_reason incl. "not worn by a person")
   embeddings.py     Phase 3: ClipEmbedder.embed_images()/embed_texts() -> normalized 512-d vectors; pad_to_square()
   catalog.py        Phase 3: load_catalog(), embed_catalog(), build_index(); CatalogSearch.search(query_embedding, group),
                     best_image_score(); fuse_query(image, text, weight); is_good_match(best_image_score)
@@ -57,7 +58,8 @@ pauseshop/          pipeline package
   api.py            Phase 5: FastAPI app: GET /api/videos, POST /api/analyze, POST /api/warmup; static /videos,
                     /catalog-images, / (frontend). Models loaded + warmed up in the lifespan handler.
   files.py          free_path(): never overwrite a figure (adds _2, _3, ...; also checks _part1 / _log.csv)
-frontend/           Phase 5: index.html, style.css, app.js (plain JS, no libraries; SVG overlay for outlines)
+frontend/           Phase 5: index.html, style.css, app.js (plain JS, no libraries; SVG overlay for outlines;
+                    own control bar under the video)
 scripts/            download_assets.py, detect_image.py, extract_frames.py, crop_garments.py,
                     download_catalog.py, build_index.py,
                     search_similar.py (frames -> pipeline -> figure + log),
@@ -236,9 +238,44 @@ Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30
   so the models are paged back in while the video plays. For the live demo: close heavy apps.
   Controlled re-test (headless Chrome, 150 s idle, play 5 s, pause): without warm-up 1.30 s, with warm-up 0.81 s;
   the 7-20 s paging did not recur in that test (it depends on memory pressure), so warm-up is a safeguard.
-- **False positives on frames without people:** the end credits (robot at 612 s, 720/730 s "jumpsuit", 80 s
-  "skirt") get garment detections; nearly all come out as "no good match", but they are still drawn.
+- **False positives on things nobody wears** (robot at 612 s in the credits, robots at 300/500 s, newspaper at 80 s
+  as "skirt") were drawn as garments. Fixed by `REQUIRE_WEARER` (see "Demo fixes" below). Correction of an earlier
+  note: 720/730 s are NOT empty credits but the last scene, a man sitting on a robot pile; the "long sleeved dress"
+  there is his real jacket + trousers read as one garment (57% / 92% inside his person mask), so it stays.
 - Screenshots: `outputs/phase5/*.png` (headless Chrome via the DevTools protocol, scratch script; not committed).
+
+## Demo fixes (after Phase 5, before Phase 6)
+a) **`REQUIRE_WEARER`** (config switch, default True): a garment must lie >= `MIN_PERSON_OVERLAP` (50%, unchanged
+   from Phase 2) inside one person mask, else skip_reason "not worn by a person (N% inside a person < 50%)"; skipped
+   garments are not drawn. `extract_garments` now finds the wearer whenever person masks are given (not only when
+   trimming); `GarmentCrop.worn_share` = share inside the best person (logged as `worn_pct` by search_similar).
+   The pipeline segments people if TRIM_MASKS_TO_PERSON or REQUIRE_WEARER is on.
+   - Tuning frames: all 40 garments lie >= 76% inside a person, so none is lost. Regression run
+     (`outputs/demo_fixes/tuning_check_*`): 24 shown / 14 no good match / 2 skipped, same statuses, and the 38
+     searched garments have exactly the descriptions in `eval/tuning_descriptions.csv`.
+   - Other 10 s frames (detection + person overlap only, no retrieval looked at): 5 of 23 detections skipped:
+     robots 300 s (dress, 0 people), 500 s (trousers, 2%), 612 s (shorts, 0 people), newspaper 80 s (skirt, 9%),
+     540 s "shirt" mask that was mostly holographic background (61% of the frame, 21% on the man; skipping is right,
+     the cut-out would be mostly background). Lowest worn share of a real garment elsewhere: 57% (720 s outfit).
+     No threshold was tuned on these frames. 500 s and 540 s are Phase 6 candidates: at 500 s the only detection is
+     robots, so the frame has no garments to evaluate.
+   - In the player: 80 / 300 / 612 s now say "0 garments found (1 skipped: not worn by a person)"; hovering the status
+     line shows the full reasons and server timings.
+b) **Own control bar under the video** (native `controls` removed): play/pause, time, seek bar (accent colour), mute.
+   Clicking the picture (not a garment) and Space also play/pause. The overlay sits in `.stage` with only the video,
+   so it covers the video exactly (checked: same rect) and never the bar. Before, the native bar covered the bottom
+   ~50 px (trousers) and the overlay sat on top of the bar (clicking the seek bar over a garment selected it).
+   Seeking while paused waits 250 ms after the last "seeked" before analyzing: one 12-step drag sent 1 request.
+c) **Warm-up on page load never fired** (found while testing): `lastWarmUp = 0` and `performance.now()` starts at 0
+   on page load, so every warm-up in the first 30 s was skipped (incl. the first play of a fresh page). Now
+   `-Infinity`. Checked: page load now logs a warm-up (it took 7.7 s after ~2 min idle = the paging it exists for).
+- Checked in headless Chrome (scratch script `demo_check.py`, DevTools protocol over `websockets`): real mouse
+  clicks 5 px above the bottom of the video select the trousers at 40 s and the cargo pants at 30 s; play button,
+  Space, click-on-video all toggle. Screenshots: `outputs/demo_fixes/*.png` (not committed). Before/after of the
+  bar: `outputs/phase5/03_bridge_garment4.png` vs `outputs/demo_fixes/02_t040_lowest_garment_clicked.png`.
+- Latency during this session was higher than in Phase 5: 4 garments 2.4-2.8 s server-side even with headless Chrome
+  closed (one 8 s outlier, CLIP 6.9 s), with 0.8 GB of 7.8 GB RAM free and the user's Chrome open. Nothing in these
+  fixes adds per-pause work (people were already segmented for trimming). Close heavy apps before presenting.
 
 ## Known issues and notes for later phases
 - Class confusion between shirt and outwear (bus.jpg fleece, Tears of Steel military jacket and patterned jacket all
@@ -270,29 +307,19 @@ Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30
   (committed 817c8b4, pushed)
 - [x] Vocabulary cleanup + never-overwrite figures (user-requested; in the Phase 5 commit)
 - [x] Phase 5: video conversion, pipeline.py, FastAPI backend, web player, run_demo (committed 39714f6, pushed)
-- [ ] Two demo fixes (see Next steps)
+- [x] Demo fixes: REQUIRE_WEARER, own control bar under the video, page-load warm-up bug (see "Demo fixes")
 - [ ] Phase 6: evaluation scripts + figures
 
 ## Next steps (start here in a new session)
-State at the end of 2026-12-13: Phases 1-5 and this plan committed and pushed, working tree clean.
+State on 2026-12-13 (later): Phases 1-5 committed and pushed; the demo fixes (REQUIRE_WEARER, own control bar,
+page-load warm-up) are done, see "Demo fixes" above. Next: Phase 6, after the user's go-ahead.
 Same rules as always: one step at a time, show results, wait for the user's yes before committing.
 To see the demo: `.\.venv\Scripts\python.exe -m scripts.run_demo` (port 8000 must be free).
 
-### 1. Two demo fixes (before Phase 6)
-"The two demo fixes" (confirmed by the user on 2026-12-13; start here):
-a) **Garments drawn on frames without people.** The end credits get garment outlines (robot at 612 s as "shorts",
-   720/730 s "jumpsuit", 80 s "skirt"). Plan: a config switch (e.g. `REQUIRE_WEARER = True`) that skips garments no
-   person wears (`GarmentCrop.person_index is None`, i.e. < 50% of the mask inside any person mask), with skip_reason
-   "not worn by a person". Needs the person masks, which are computed already when TRIM_MASKS_TO_PERSON is on.
-   Check first on the 40 tuning garments how many real garments have no wearer (they would be lost), then on the
-   non-tuning 10 s frames that the credits false positives disappear.
-b) **The video's own controls bar covers outlines at the bottom of the frame** (trousers, badges). Options: hide the
-   native controls while results are shown and add a small play button / bar under the video, or show controls only
-   on hover. Keep it simple for the live demo; take screenshots again (headless Chrome over the DevTools protocol,
-   see the Phase 5 notes; the scratch script is gone after a reboot, rewrite it if needed).
-Other demo issues noted but not planned as fixes: weak results that pass the cutoff (190 s blurry back view -> green
-T-shirt + Hanes hub; 570 s cargo pants -> grey yoga pants); RAM paging on the 7.8 GB laptop (warm-up added; close
-heavy apps before presenting).
+### 1. Demo issues still open (not planned as fixes)
+Weak results that pass the cutoff (190 s blurry back view -> green T-shirt + Hanes hub; 570 s cargo pants -> grey
+yoga pants); RAM paging on the 7.8 GB laptop (warm-up on page load + play; close heavy apps before presenting);
+720/730 s outfit labelled "long sleeved dress" (jacket + trousers as one garment).
 
 ### 2. Phase 6: evaluation (after the user's go-ahead)
 Rule: report numbers only on **evaluation frames that were not used for tuning** (never `eval/tuning_frames.txt`).

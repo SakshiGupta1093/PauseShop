@@ -58,7 +58,9 @@ class PauseShopPipeline:
         timings["detection"] = time.perf_counter() - start
 
         step = time.perf_counter()
-        person_masks = self.person_segmenter.segment(frame_bgr) if config.TRIM_MASKS_TO_PERSON else None
+        # Person masks are needed to trim garment masks and to check that someone wears each garment.
+        needs_people = config.TRIM_MASKS_TO_PERSON or config.REQUIRE_WEARER
+        person_masks = self.person_segmenter.segment(frame_bgr) if needs_people else None
         garments = extract_garments(frame_bgr, detections, person_masks)
         timings["people_and_cutouts"] = time.perf_counter() - step
 

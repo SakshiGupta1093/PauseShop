@@ -45,17 +45,19 @@ body {
   align-items: start;
 }
 
-/* ---------- video stage ---------- */
-.stage {
-  position: relative;
+/* ---------- player: video stage + control bar ---------- */
+.player {
   background: #000;
   border-radius: var(--radius);
   overflow: hidden;
 }
-.stage video { display: block; width: 100%; max-height: 72vh; }
+/* The stage holds only the video and the layers drawn on it, so the SVG overlay
+   (inset: 0) covers exactly the video and never the control bar below it. */
+.stage { position: relative; }
+.stage video { display: block; width: 100%; max-height: 72vh; cursor: pointer; }
 
 /* The SVG layer covers the video exactly; only the garment shapes catch clicks,
-   so clicking anywhere else still reaches the video (play/pause, controls). */
+   so clicking anywhere else still reaches the video (click = play/pause). */
 .overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .garment { pointer-events: visiblePainted; cursor: pointer; }
 .garment .shape { fill-opacity: 0.18; stroke-width: 3; vector-effect: non-scaling-stroke; transition: fill-opacity 0.15s; }
@@ -81,6 +83,29 @@ body {
   animation: spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Control bar under the video: play/pause, time, seek bar, mute. */
+.controls {
+  display: flex; align-items: center; gap: 12px;
+  padding: 6px 12px;
+  background: #15181e;
+  color: #fff;
+}
+.control-button {
+  flex: none; width: 34px; height: 34px; padding: 6px;
+  border: 0; border-radius: 8px;
+  background: transparent; color: inherit;
+  cursor: pointer;
+}
+.control-button:hover { background: rgba(255, 255, 255, 0.14); }
+.control-button .icon { display: block; width: 100%; height: 100%; fill: currentColor; }
+/* Each button holds two icons; a class on the button (set in app.js) picks the one shown. */
+#play-button .icon-pause, #play-button.playing .icon-play { display: none; }
+#play-button.playing .icon-pause { display: block; }
+#mute-button .icon-muted, #mute-button.muted .icon-sound { display: none; }
+#mute-button.muted .icon-muted { display: block; }
+.time { flex: none; min-width: 92px; font-size: 13px; color: #c9ced6; font-variant-numeric: tabular-nums; }
+.seek-bar { flex: 1; min-width: 0; accent-color: var(--accent); cursor: pointer; }
 
 /* ---------- "Shop this scene" ---------- */
 .scene-panel { margin-top: 16px; }

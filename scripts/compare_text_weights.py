@@ -102,7 +102,8 @@ def main() -> None:
     describe_times = []
     for frame_path in read_frame_list():
         frame = cv2.imread(str(frame_path))
-        person_masks = person_segmenter.segment(frame) if config.TRIM_MASKS_TO_PERSON else None
+        needs_people = config.TRIM_MASKS_TO_PERSON or config.REQUIRE_WEARER
+        person_masks = person_segmenter.segment(frame) if needs_people else None
         for i, garment in enumerate(extract_garments(frame, detector.detect(frame), person_masks), start=1):
             row_id = f"R{len(garment_rows) + 1}"
             label = labels.iloc[len(garment_rows)]

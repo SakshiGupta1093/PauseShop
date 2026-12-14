@@ -68,8 +68,12 @@ http://127.0.0.1:8000 in the browser. Pick a video, play it, and pause:
 - every garment found in the paused frame gets a clickable outline (dashed = no close match);
 - clicking one shows its description, the 5 most similar catalog products, and a Google Shopping link;
 - garments with no close match say so and offer the Shopping link instead;
+- detections nobody is wearing (robots, a newspaper) are skipped, and the status line says so;
 - *Shop this scene* lists every garment in the frame;
 - pressing play clears everything.
+
+The control bar sits under the video (play/pause, seek bar, mute), so it never covers outlines
+at the bottom of the frame. Clicking the picture or pressing Space also plays and pauses.
 
 Everything runs locally and works offline (models, catalog, index and videos are on disk);
 only the Google Shopping links need internet. `--no-browser` skips opening a tab, `--port` changes the port.
@@ -103,11 +107,11 @@ python -m scripts.compare_text_weights
 ```
 
 `search_similar` also writes a `_log.csv` next to the figure: one line per garment with its
-size, number of mask pieces, description, Google Shopping link and status (`shown`,
-`no_good_match`, or `skipped` with the reason).
+size, number of mask pieces, share inside its wearer's mask, description, Google Shopping link
+and status (`shown`, `no_good_match`, or `skipped` with the reason).
 
 Settings are in [pauseshop/config.py](pauseshop/config.py), including the on/off switches used
-for the report comparisons (`TRIM_MASKS_TO_PERSON`, `FILTER_SEARCH_BY_GARMENT_GROUP`,
+for the report comparisons (`TRIM_MASKS_TO_PERSON`, `REQUIRE_WEARER`, `FILTER_SEARCH_BY_GARMENT_GROUP`,
 `EXCLUDE_KIDSWEAR`, `FUSE_TEXT_WITH_IMAGE`) and the tuned values (`MIN_GARMENT_AREA`,
 `MAX_GARMENT_PIECES`, `NO_GOOD_MATCH_SCORE`, `TEXT_WEIGHT`).
 

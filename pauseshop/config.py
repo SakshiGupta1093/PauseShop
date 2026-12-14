@@ -52,8 +52,19 @@ PERSON_WEIGHTS = MODELS_DIR / PERSON_FILENAME
 PERSON_CONFIDENCE = 0.30     # minimum confidence for a person detection
 
 # A garment counts as "worn by" a person when at least this fraction of its mask
-# lies inside that person's mask. Below that we leave the garment mask untouched.
+# lies inside that person's mask. Below that we leave the garment mask untouched
+# (and skip the garment if REQUIRE_WEARER is on).
 MIN_PERSON_OVERLAP = 0.5
+
+# ON/OFF switch: skip garments that nobody wears.
+#   True  -> a garment must lie mostly inside one person's mask (MIN_PERSON_OVERLAP), otherwise
+#            it is skipped as "not worn by a person" and not drawn in the player. This removes
+#            detections on things that only look like clothes: robots, a newspaper on a lap.
+#   False -> keep every detection (Phase 1-5 behaviour)
+# Checked on the 40 tuning garments: every one lies at least 76% inside a person, so none is lost.
+# On the other 10 s Tears of Steel frames it skipped 5 of 23 detections: robots at 300, 500 and
+# 612 s, a newspaper at 80 s, and a "shirt" mask at 540 s that was mostly background (21% on the man).
+REQUIRE_WEARER = True
 
 CROP_PADDING = 0.05                      # margin around each crop, as a fraction of the box size
 CROP_BACKGROUND_BGR = (255, 255, 255)    # white, like the catalog's product photos

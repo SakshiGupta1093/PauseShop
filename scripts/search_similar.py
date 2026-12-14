@@ -21,7 +21,7 @@ Usage (from the repo root, with the venv active):
     python -m scripts.search_similar --frames a.jpg b.jpg --out outputs/my_results.png
 
 Switches in pauseshop/config.py change what it does:
-    TRIM_MASKS_TO_PERSON, FILTER_SEARCH_BY_GARMENT_GROUP, EXCLUDE_KIDSWEAR,
+    TRIM_MASKS_TO_PERSON, REQUIRE_WEARER, FILTER_SEARCH_BY_GARMENT_GROUP, EXCLUDE_KIDSWEAR,
     MIN_GARMENT_AREA, MAX_GARMENT_PIECES, NO_GOOD_MATCH_SCORE, FUSE_TEXT_WITH_IMAGE, TEXT_WEIGHT
 """
 import argparse
@@ -89,7 +89,7 @@ def main() -> None:
     start = time.perf_counter()
     pipeline = PauseShopPipeline()
     print(f"Models + index loaded in {time.perf_counter() - start:.1f} s ({pipeline.searcher.index.ntotal} products)")
-    print(f"TRIM_MASKS_TO_PERSON={config.TRIM_MASKS_TO_PERSON}  "
+    print(f"TRIM_MASKS_TO_PERSON={config.TRIM_MASKS_TO_PERSON}  REQUIRE_WEARER={config.REQUIRE_WEARER}  "
           f"FILTER_SEARCH_BY_GARMENT_GROUP={config.FILTER_SEARCH_BY_GARMENT_GROUP}  "
           f"EXCLUDE_KIDSWEAR={config.EXCLUDE_KIDSWEAR}\n"
           f"MIN_GARMENT_AREA={config.MIN_GARMENT_AREA}  MAX_GARMENT_PIECES={config.MAX_GARMENT_PIECES}  "
@@ -131,6 +131,7 @@ def main() -> None:
             log_rows.append({
                 "row": f"R{row_id}", "frame": frame_path.stem, "garment": i, "label": label, "group": group,
                 "area_pct": round(100 * garment.area_fraction, 2), "pieces": garment.pieces,
+                "worn_pct": round(100 * garment.worn_share, 1) if garment.worn_share is not None else None,
                 "description": description.text if description else "",
                 "status": status,
                 "skip_reason": garment.skip_reason or "",

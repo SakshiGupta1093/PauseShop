@@ -8,13 +8,14 @@ Output: one GarmentCrop per garment, holding
                 (the baseline we compare against in Phase 6)
 
 For each garment:
-    1. (optional, config.TRIM_MASKS_TO_PERSON) find the person wearing it and remove
-       the parts of the garment mask that belong to other people, so a mask cannot
-       spill onto a neighbor
+    1. find the person wearing it (the person whose mask contains most of the garment), then
+       (optional, config.TRIM_MASKS_TO_PERSON) remove the parts of the garment mask that
+       belong to other people, so a mask cannot spill onto a neighbor
     2. paint every pixel outside the mask white
     3. crop to the garment's box, plus a small margin
-    4. check the mask is big enough and not too fragmented to search well; if not,
-       the garment gets a skip_reason (it is kept, so it can be logged and counted)
+    4. check the garment is worth searching: worn by a person (optional, config.REQUIRE_WEARER),
+       big enough and not too fragmented. If not, it gets a skip_reason (it is kept, so it
+       can be logged and counted)
 
 Why white? The catalog photos show each product on a plain white background.
 Making our query crops look the same should help CLIP compare the garment itself,
@@ -33,7 +34,9 @@ from pauseshop.detection import Detection
 class GarmentCrop:
     """One garment, ready for description and visual search."""
     detection: Detection        # label, confidence, box and mask (after trimming, if on)
-    person_index: int | None    # which person wears it (index into person masks), None if unknown
+    person_index: int | None    # which person wears it (index into person masks), None if nobody / unknown
+    worn_share: float | None    # share of the garment mask inside the best-matching person's mask
+                                # (0.9 = 90%); None if people were not segmented
     cutout: np.ndarray          # garment on a white background, cropped (BGR)
     box_crop: np.ndarray        # same rectangle with the original background (BGR)
     area_fraction: float        # mask area / frame area (0.05 = the garment covers 5% of the frame)
@@ -42,23 +45,26 @@ class GarmentCrop:
 
 
 # ---------------------------------------------------------------------------
-# Step 1 (optional): trim each garment mask to the person wearing it
+# Step 1: find the person wearing each garment, and (optionally) trim the mask to them
 # ---------------------------------------------------------------------------
 
 def find_wearer(garment_mask: np.ndarray, person_masks: list[np.ndarray],
-                min_overlap: float = config.MIN_PERSON_OVERLAP) -> int | None:
+                min_overlap: float = config.MIN_PERSON_OVERLAP) -> tuple[int | None, float]:
     """
-    Return the index of the person whose mask contains most of this garment,
-    or None if no person contains at least `min_overlap` of it.
+    Find the person wearing this garment. Returns two values:
+        - the index of the person whose mask contains most of the garment, or None if
+          even that person contains less than `min_overlap` of it (nobody wears it)
+        - the share of the garment inside that person's mask (0.0 if there are no people)
     """
     garment_area = garment_mask.sum()
     if garment_area == 0 or len(person_masks) == 0:
-        return None
+        return None, 0.0
 
     # For each person: what fraction of the garment's pixels lie inside their mask?
     overlaps = [np.logical_and(garment_mask, person).sum() / garment_area for person in person_masks]
     best = int(np.argmax(overlaps))
-    return best if overlaps[best] >= min_overlap else None
+    share = float(overlaps[best])
+    return (best if share >= min_overlap else None), share
 
 
 def box_from_mask(mask: np.ndarray) -> tuple[int, int, int, int]:
@@ -67,23 +73,17 @@ def box_from_mask(mask: np.ndarray) -> tuple[int, int, int, int]:
     return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
 
 
-def trim_to_wearer(detection: Detection, person_masks: list[np.ndarray]) -> tuple[Detection, int | None]:
+def trim_to_wearer(detection: Detection, wearer: int, person_masks: list[np.ndarray]) -> Detection:
     """
-    Remove the parts of a garment mask that belong to someone other than its wearer.
+    Remove the parts of a garment mask that belong to someone other than its wearer
+    (`wearer` = index of the wearer's mask in person_masks, from find_wearer).
 
     We only remove pixels that clearly belong to ANOTHER person (inside another
     person's mask and not the wearer's). We do NOT simply keep "garment AND wearer",
     because person masks are imperfect: where the wearer's mask falls short (e.g.
     behind a railing) that would cut real garment pixels away. In tests it removed
     14% of a correctly segmented jacket.
-
-    Returns the updated detection and the wearer's index. If we can't tell who
-    wears the garment, the detection is returned unchanged with index None.
     """
-    wearer = find_wearer(detection.mask, person_masks)
-    if wearer is None:
-        return detection, None
-
     # Pixels covered by any other person...
     other_people = np.zeros_like(detection.mask)
     for i, person in enumerate(person_masks):
@@ -94,8 +94,7 @@ def trim_to_wearer(detection: Detection, person_masks: list[np.ndarray]) -> tupl
 
     trimmed_mask = detection.mask & ~belongs_to_someone_else
     # Shrink the box to the trimmed mask, so the clickable box in the UI matches the garment.
-    trimmed = replace(detection, mask=trimmed_mask, box=box_from_mask(trimmed_mask))
-    return trimmed, wearer
+    return replace(detection, mask=trimmed_mask, box=box_from_mask(trimmed_mask))
 
 
 # ---------------------------------------------------------------------------
@@ -142,8 +141,15 @@ def count_pieces(mask: np.ndarray, min_share: float = config.MIN_PIECE_SHARE) ->
     return int((piece_sizes >= min_share * piece_sizes.sum()).sum())
 
 
-def find_skip_reason(area_fraction: float, pieces: int) -> str | None:
-    """Return why a garment is too small or too fragmented to search, or None if it is fine."""
+def find_skip_reason(area_fraction: float, pieces: int, worn_share: float | None = None) -> str | None:
+    """
+    Return why a garment should not be searched, or None if it is fine.
+    worn_share: share of the garment inside a person (from find_wearer); None = don't check.
+    """
+    if worn_share is not None and worn_share < config.MIN_PERSON_OVERLAP:
+        # Probably not clothing at all: a robot, a newspaper, a pattern on a wall.
+        return (f"not worn by a person ({100 * worn_share:.0f}% inside a person "
+                f"< {100 * config.MIN_PERSON_OVERLAP:.0f}%)")
     if area_fraction < config.MIN_GARMENT_AREA:
         return f"too small ({100 * area_fraction:.1f}% of frame < {100 * config.MIN_GARMENT_AREA:.1f}%)"
     if config.MAX_GARMENT_PIECES is not None and pieces > config.MAX_GARMENT_PIECES:
@@ -153,28 +159,35 @@ def find_skip_reason(area_fraction: float, pieces: int) -> str | None:
 
 def extract_garments(image_bgr: np.ndarray, detections: list[Detection],
                      person_masks: list[np.ndarray] | None = None,
-                     trim_to_person: bool = config.TRIM_MASKS_TO_PERSON) -> list[GarmentCrop]:
+                     trim_to_person: bool = config.TRIM_MASKS_TO_PERSON,
+                     require_wearer: bool = config.REQUIRE_WEARER) -> list[GarmentCrop]:
     """
     Phase 2 entry point: turn the detector's output into clean garment crops.
 
-    person_masks (from PersonSegmenter) is only used when trim_to_person is True.
+    person_masks (from PersonSegmenter) are needed by both person switches:
+        trim_to_person - remove the parts of each garment mask that belong to someone else
+        require_wearer - skip garments that no person wears
+    Without person masks (None), neither happens.
     Every detection comes back as a GarmentCrop; check `skip_reason` before searching it.
     """
     frame_area = image_bgr.shape[0] * image_bgr.shape[1]
     garments = []
     for detection in detections:
-        wearer = None
-        if trim_to_person and person_masks:
-            detection, wearer = trim_to_wearer(detection, person_masks)
+        wearer, worn_share = None, None
+        if person_masks is not None:
+            wearer, worn_share = find_wearer(detection.mask, person_masks)
+            if trim_to_person and wearer is not None:
+                detection = trim_to_wearer(detection, wearer, person_masks)
         cutout, box_crop = cut_out(image_bgr, detection)
 
         # Judge the final (trimmed) mask.
         area_fraction = float(detection.mask.sum()) / frame_area
         pieces = count_pieces(detection.mask)
+        skip_reason = find_skip_reason(area_fraction, pieces, worn_share if require_wearer else None)
 
         garments.append(GarmentCrop(
-            detection=detection, person_index=wearer, cutout=cutout, box_crop=box_crop,
-            area_fraction=area_fraction, pieces=pieces,
-            skip_reason=find_skip_reason(area_fraction, pieces),
+            detection=detection, person_index=wearer, worn_share=worn_share,
+            cutout=cutout, box_crop=box_crop,
+            area_fraction=area_fraction, pieces=pieces, skip_reason=skip_reason,
         ))
     return garments

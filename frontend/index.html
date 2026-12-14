@@ -18,13 +18,34 @@
 
   <main class="layout">
     <section class="stage-column">
-      <!-- The video, with an SVG layer on top for the clickable garment outlines. -->
-      <div id="stage" class="stage">
-        <video id="video" controls preload="auto" playsinline></video>
-        <svg id="overlay" class="overlay" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
-        <div id="loading" class="loading" hidden>
-          <div class="spinner"></div>
-          <span>Finding clothes&hellip;</span>
+      <div class="player">
+        <!-- The video, with an SVG layer on top for the clickable garment outlines. -->
+        <div class="stage">
+          <video id="video" preload="auto" playsinline></video>
+          <svg id="overlay" class="overlay" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="loading" class="loading" hidden>
+            <div class="spinner"></div>
+            <span>Finding clothes&hellip;</span>
+          </div>
+        </div>
+
+        <!-- Our own control bar, BELOW the picture. The browser's built-in controls are drawn
+             on top of the video, where they covered the outlines at the bottom of the frame. -->
+        <div class="controls">
+          <button id="play-button" class="control-button" type="button" title="Play (space)">
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <span id="time" class="time">0:00 / 0:00</span>
+          <input id="seek-bar" class="seek-bar" type="range" min="0" max="0" step="any" value="0" aria-label="Position in the video">
+          <button id="mute-button" class="control-button" type="button" title="Mute">
+            <svg class="icon icon-sound" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9v6h4l5 5V4L7 9z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9v6h4l5 5V4L7 9z"/><path d="M15 9l6 6M21 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
         </div>
       </div>
 

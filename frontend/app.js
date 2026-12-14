@@ -4,6 +4,7 @@
 // (POST /api/analyze), and draw a clickable outline around every garment it finds.
 // Clicking a garment shows its description, similar products and a Google Shopping link.
 // Pressing play (or seeking) clears everything; playing also asks the server to warm up.
+// The control bar under the video is our own (the browser's controls covered the outlines).
 
 const MAX_FRAME_WIDTH = 1280;  // bigger frames are scaled down before upload (faster, same detections)
 const COLOURS = ["#ff4d6d", "#3fa7ff", "#ffb703", "#2ec4b6", "#b388ff", "#ff8c42", "#06d6a0", "#f15bb5"];
@@ -18,11 +19,16 @@ const sceneEmpty = document.getElementById("scene-empty");
 const sidebarEmpty = document.getElementById("sidebar-empty");
 const details = document.getElementById("garment-details");
 const canvas = document.getElementById("capture");
+const playButton = document.getElementById("play-button");
+const muteButton = document.getElementById("mute-button");
+const seekBar = document.getElementById("seek-bar");
+const timeText = document.getElementById("time");
 
 let garments = [];          // garments of the current paused frame (skipped ones left out)
 let noGoodMatchCutoff = null;
 let requestNumber = 0;      // increases on every pause/play, so late answers for old frames are ignored
 let abortController = null; // lets us cancel an analysis when the user presses play
+let seekTimer = null;       // pending "analyze after seeking" (see the "seeked" listener)
 
 // ---------------------------------------------------------------------------
 // Small helper: create an element with attributes and children (text is never parsed as HTML).
@@ -67,16 +73,57 @@ videoSelect.addEventListener("change", () => {
 });
 
 // ---------------------------------------------------------------------------
+// Control bar (under the video, so it never covers the garment outlines)
+// ---------------------------------------------------------------------------
+function togglePlay() {
+  if (video.paused) video.play().catch(() => {});  // fails only if no video is loaded
+  else video.pause();
+}
+
+playButton.addEventListener("click", togglePlay);
+video.addEventListener("click", togglePlay);        // clicking the picture (not a garment) also plays/pauses
+muteButton.addEventListener("click", () => { video.muted = !video.muted; });
+seekBar.addEventListener("input", () => { video.currentTime = Number(seekBar.value); });
+
+// Space bar = play/pause, unless a button, the seek bar or the video menu has the keyboard focus
+// (those already react to the space bar themselves).
+document.addEventListener("keydown", (event) => {
+  if (event.code !== "Space" || event.target.closest("button, input, select, a")) return;
+  event.preventDefault();  // don't scroll the page
+  togglePlay();
+});
+
+// Keep the bar in step with the video.
+function updateControls() {
+  playButton.classList.toggle("playing", !video.paused);
+  playButton.title = video.paused ? "Play (space)" : "Pause (space)";
+  muteButton.classList.toggle("muted", video.muted);
+  muteButton.title = video.muted ? "Unmute" : "Mute";
+  seekBar.max = video.duration || 0;
+  seekBar.value = video.currentTime;
+  timeText.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+}
+for (const name of ["play", "pause", "timeupdate", "seeking", "loadedmetadata", "volumechange", "emptied"]) {
+  video.addEventListener(name, updateControls);
+}
+
+// ---------------------------------------------------------------------------
 // Pause -> analyze, play -> clear
 // ---------------------------------------------------------------------------
 video.addEventListener("pause", () => { if (!video.seeking) analyzeFrame(); });
-video.addEventListener("seeked", () => { if (video.paused) analyzeFrame(); });  // scrubbing while paused
+// Moving through the video while it is paused analyzes the new frame. Dragging the seek bar
+// fires many "seeked" events, so wait until the picture has stayed put for a moment (one request, not ten).
+video.addEventListener("seeked", () => {
+  clearTimeout(seekTimer);
+  if (video.paused) seekTimer = setTimeout(analyzeFrame, 250);
+});
 video.addEventListener("seeking", clearResults);
 video.addEventListener("play", () => { clearResults(); warmUpServer(); });
 
 // While the video plays, ask the server to bring its models back into memory (at most every
 // 30 s). On a laptop short of RAM, the first pause after an idle spell is otherwise slow.
-let lastWarmUp = 0;
+let lastWarmUp = -Infinity;  // not 0: performance.now() starts at 0 when the page opens, so 0 would
+                             // block every warm-up during the first 30 s (including the one on page load)
 function warmUpServer() {
   if (performance.now() - lastWarmUp < 30000) return;
   lastWarmUp = performance.now();
@@ -86,6 +133,7 @@ function warmUpServer() {
 function clearResults() {
   requestNumber += 1;                       // any answer still on its way is now out of date
   if (abortController) abortController.abort();
+  clearTimeout(seekTimer);                  // and a pending "analyze after seeking" is no longer wanted
   garments = [];
   overlay.replaceChildren();
   sceneList.replaceChildren();
@@ -106,7 +154,7 @@ function captureFrame() {
 }
 
 async function analyzeFrame() {
-  if (!video.videoWidth) return;            // no video loaded yet
+  if (!video.videoWidth || !video.paused) return;  // no video loaded yet, or it is playing again
   clearResults();
   const myRequest = requestNumber;
   abortController = new AbortController();
@@ -139,7 +187,9 @@ function showResults(result, seconds) {
   overlay.setAttribute("viewBox", `0 0 ${width} ${height}`);  // draw in frame pixel coordinates
   noGoodMatchCutoff = result.no_good_match_cutoff;
 
-  const skipped = result.garments.filter((g) => g.status === "skipped").length;
+  // Skipped garments (not worn by a person, too small, too fragmented) are not drawn;
+  // the status line counts them and says why.
+  const skipped = result.garments.filter((g) => g.status === "skipped");
   garments = result.garments.filter((g) => g.status !== "skipped");
   garments.forEach((g, i) => { g.colour = COLOURS[i % COLOURS.length]; g.number = i + 1; });
 
@@ -151,9 +201,13 @@ function showResults(result, seconds) {
   if (garments.length === 0) sceneEmpty.textContent = "No clothing found in this frame.";
 
   const found = garments.length === 1 ? "1 garment" : `${garments.length} garments`;
-  const skippedNote = skipped ? ` (+${skipped} too small to search)` : "";
+  // Short reasons for the status line: "not worn by a person (21% inside ...)" -> "not worn by a person".
+  const reasons = [...new Set(skipped.map((g) => g.skip_reason.split(" (")[0]))];
+  const skippedNote = skipped.length ? ` (${skipped.length} skipped: ${reasons.join(", ")})` : "";
   setStatus(`${found} found${skippedNote} in ${seconds.toFixed(2)} s`);
-  statusText.title = `server: ${JSON.stringify(result.timings_ms)} ms`;
+  // Hovering the status line shows the server's timings and the full skip reasons.
+  statusText.title = [`server: ${JSON.stringify(result.timings_ms)} ms`,
+    ...skipped.map((g) => `skipped: ${g.detector_label}, ${g.skip_reason}`)].join("\n");
 }
 
 function drawGarment(garment, frameWidth) {
@@ -254,6 +308,12 @@ function showLoading(on) { loading.hidden = !on; }
 function setStatus(text) { statusText.textContent = text; statusText.title = ""; }
 function percent(x) { return `${Math.round(x * 100)}%`; }
 function capitalize(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
+function formatTime(seconds) {  // 754.3 -> "12:34"
+  if (!Number.isFinite(seconds)) return "0:00";
+  const whole = Math.floor(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+}
 
 loadVideoList();
+updateControls();
 warmUpServer();
