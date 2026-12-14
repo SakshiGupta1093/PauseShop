@@ -54,7 +54,8 @@ pauseshop/          pipeline package
   describe.py       Phase 4: GarmentDescriber.describe(image_embedding, group) -> Description (type/colour/pattern,
                     text, shopping_url); embed_phrases(texts) / embed_description(text) for the fused query
   pipeline.py       Phase 5: PauseShopPipeline (loads all models once).analyze(frame) -> (list[GarmentResult], timings);
-                    CLIP batched over all garments of a frame. Used by api.py and search_similar.py.
+                    CLIP batched over all garments of a frame. Used by api.py, search_similar.py, eval_speed.py.
+                    timings keys: detection, person_segmentation, cutouts, clip_embedding, description, search, total
   api.py            Phase 5: FastAPI app: GET /api/videos, POST /api/analyze, POST /api/warmup; static /videos,
                     /catalog-images, / (frontend). Models loaded + warmed up in the lifespan handler.
   files.py          free_path(): never overwrite a figure (adds _2, _3, ...; also checks _part1 / _log.csv)
@@ -65,9 +66,12 @@ scripts/            download_assets.py, detect_image.py, extract_frames.py, crop
                     search_similar.py (frames -> pipeline -> figure + log),
                     compare_text_weights.py (Phase 4 tuning on the tuning frames),
                     convert_video.py (.mov -> browser .mp4), run_demo.py (one command: server + browser)
+                    Phase 6: pick_eval_frames.py (candidate test frames, --mark, --freeze N),
+                    eval_detection.py (Fashionpedia val COCO AP), eval_speed.py (latency per step + cold start),
+                    eval_retrieval.py (prepare / labels-sheet / score / synthetic-judgments; blind judge.html)
 data/index/         catalog.faiss, catalog_products.csv (row i = vector i), catalog_embeddings.npy  (git-ignored)
 eval/               tuning frames + labels + tuning results (small, committed); Phase 6 eval data later
-reports/figures/    Phase 6 (todo): small result PNGs, committed
+reports/figures/    Phase 6: result CSVs + small PNGs (detection, latency; retrieval after judging), committed
 data/ models/ outputs/ .venv/   git-ignored
 ```
 
@@ -209,7 +213,8 @@ Test set: 19 frames (zidane.jpg + Tears of Steel at 40, 180, 240, 280 s + new 30
   ffmpeg is found on PATH or in `C:\msys64\ucrt64\bin`. The player lists .mp4/.webm; a .mov/.mkv/... without an .mp4
   twin is listed disabled as "needs conversion".
 - **Backend** (`api.py`): POST `/api/analyze` (multipart field `frame`) returns `frame_size`, `timings_ms`
-  (detection, people_and_cutouts, clip, search, total, server_total), `no_good_match_cutoff` and per garment: id,
+  (detection, person_segmentation, cutouts, clip_embedding, description, search, total, server_total; split into
+  these steps in Phase 6, before that people_and_cutouts + clip), `no_good_match_cutoff` and per garment: id,
   status (shown / no_good_match / skipped + skip_reason), detector label + confidence, group, box, outline (polygons
   from cv2.findContours + approxPolyDP at 0.4% of the perimeter, specks < 5% left out), description, shopping_url,
   details (type/colour/pattern + scores), best_image_score, thumbnail (cut-out JPEG data URL, 200 px), 5 products
@@ -277,6 +282,122 @@ c) **Warm-up on page load never fired** (found while testing): `lastWarmUp = 0` 
   closed (one 8 s outlier, CLIP 6.9 s), with 0.8 GB of 7.8 GB RAM free and the user's Chrome open. Nothing in these
   fixes adds per-pause work (people were already segmented for trimming). Close heavy apps before presenting.
 
+## Phase 6 (overnight 2026-12-13/14, user away; part 1 committed 2026-12-14; test frames NOT frozen)
+User decisions (2026-12-13): test frames from Tears of Steel only (no Pexels); I draft the reference labels from
+crops and the user reviews them; keep the ~10 candidate shots that contain a Phase 5 sweep frame; pycocotools==2.0.11
+added; stats simple (P@5, good-list rate, hit@5 per setting; bootstrap CIs/tests only if quick).
+**Limitations to state in the report:**
+- Small cast, repeated outfits: test frames are held-out *frames*, not held-out *garments*; the same characters'
+  clothes appear in tuning and test frames (from other shots/angles).
+- About 10 candidate shots contain a frame from the Phase 5 sweep (160-570 s) whose pipeline results I saw. Nothing
+  was tuned on them and frames are chosen by a fixed rule, so they are kept (user decision).
+Decisions made overnight (my calls, review them):
+- End credits = 588.0-709.5 s (exact shot cuts); the scene after the credits (man on the robot pile, 709.5-734 s) is a
+  film scene and may supply candidates. (The plan's count of 72 shots wrongly cut everything after 612 s and
+  included a credits frame at 611 s.)
+- scipy is not installed and was not added: stats use numpy only (bootstrap) + an exact sign test (math.comb).
+
+### Step 1 done: test-frame candidates (NOT frozen; the user approves tomorrow)
+`scripts/pick_eval_frames.py` (person model only; no clothing detector or search ran on these frames):
+137 shots (ffmpeg scene > 0.3, cuts cached in data/frames/tears_of_steel_720p/shot_cuts.txt); samples every 2 s
+at odd seconds from the .mov (same OpenCV seeking as the tuning frames); one frame per allowed shot (sample closest
+to the shot middle; shots too short for a sample use their middle frame: that fix added 6 short shots).
+-> **78 candidate shots** in `eval/eval_frame_candidates.csv` (frames saved to data/frames/tears_of_steel_720p/);
+`eval/eval_frame_candidates_first_pass.csv` = the first run (72 shots, before the short-shot fix), kept.
+**Torso rule marked by me: only 32 of 78 pass** (column torso_visible + note). Most failures are face close-ups
+(the film is full of them); C01/C02 (11 s, 15 s) are rocket engines the person model took for people. 7 of the 32
+contain a frame seen in Phase 5. Marked sheets: `outputs/phase6/eval_candidates_sheet{1..3}_4.jpg` + `sheet4_2.jpg`
+(green = yes, red = no; earlier numbered sheets are older drafts).
+**32 < the ~50 planned.** Options for the user: (a) accept 32 frames (expect ~65 garments, ~1,050 judgments,
+~45 min judging) [my recommendation]; (b) narrow the tuning window from +-5 s to +-3 s: ~8 more shots, but they are
+neighbouring shots of tuning scenes (same people, reverse angles); (c) a 2nd frame from long shots: only C77/C78
+are >= 8 s. Loosening the torso rule (close-ups with a collar) would add frames with almost no garment to judge.
+Freeze with `python -m scripts.pick_eval_frames --freeze 50` after review (refuses to overwrite eval_frames.txt).
+
+### Step 2 done: detection on Fashionpedia val (`scripts/eval_detection.py`)
+Downloaded val_test2020.zip (236 MB; there is no val-only archive), extracted only the 1,158 validation images to
+`data/fashionpedia/val_images/` (`--prepare`), deleted the zip. Detector with the app's settings except
+confidence 0.001 and max 100 detections (COCO standard); 0.33 s per image; detections cached in
+`data/fashionpedia/detections_val.json` (4.6 MB). pycocotools COCO AP. Results `reports/figures/detection_fashionpedia.csv`
++ `detection_fashionpedia_pr.png`:
+| group | GT | box AP | box AP50 | mask AP | mask AP50 | P / R at conf 0.25 |
+|---|---|---|---|---|---|---|
+| trousers (pants) | 314 | 0.624 | 0.841 | 0.459 | 0.781 | 0.61 / 0.90 |
+| shorts | 106 | 0.483 | 0.733 | 0.309 | 0.584 | 0.64 / 0.78 |
+| skirt | 162 | 0.407 | 0.519 | 0.314 | 0.490 | 0.58 / 0.61 |
+| dress | 508 | 0.655 | 0.794 | 0.527 | 0.771 | 0.77 / 0.83 |
+| **mean of 4 clean** | 1090 | **0.542** | **0.722** | **0.402** | **0.656** | 0.65 / 0.78 |
+| top (approximate) | 921 | 0.546 | 0.667 | 0.323 | 0.592 | 0.74 / 0.68 |
+| split: outerwear (jacket, coat) | 287 | 0.480 | 0.561 | 0.292 | 0.528 | 0.80 / 0.60 |
+| split: shirt (shirt, top, sweater) | 600 | 0.426 | 0.528 | 0.254 | 0.451 | 0.58 / 0.59 |
+"top" recall stops at ~0.77 (layers: Fashionpedia outlines jacket AND inner top). Masks score well below boxes
+(DeepFashion2 vs Fashionpedia mask style + 640 px input). Split: cardigan/vest = ignore regions (iscrowd).
+Domain: Fashionpedia is fashion photography (mostly full-body), not film frames.
+
+### Step 3 done: speed benchmark (`scripts/eval_speed.py`)
+`pipeline.py` timings are now split per step (keys: detection, person_segmentation, cutouts, clip_embedding,
+description = zero-shot + description text embedding, search, total); api.py passes all keys through unchanged.
+Frames: data/test_images/*.jpg + the 10 s video frames that lie in no candidate shot (47 frames, some of them tuning
+frames: fine for speed, nothing is tuned on latency; candidate test shots left out so I see no pipeline output on
+them). 3 runs per frame, round-robin, after a warm-up. **Clean conditions** (user closed Chrome and other apps; only
+VS Code + Claude Code running): 7.8 GB RAM, free 1.21 GB at start, 0.68 GB after loading the models. torch 4 threads.
+Results `reports/figures/latency_summary.csv`, `latency_runs.csv`, `latency_cold_start.csv`, `latency_by_step.png`,
+`latency_conditions.txt`:
+| garments searched | frames | runs | median total | IQR | max |
+|---|---|---|---|---|---|
+| 0 | 25 | 75 | 0.24 s | 0.21-0.29 | 0.54 |
+| 1 | 8 | 24 | 0.59 s | 0.43-0.65 | 1.18 |
+| 2 | 7 | 21 | 0.78 s | 0.65-0.90 | 2.45 |
+| 3 | 4 | 12 | 0.87 s | 0.79-0.95 | 1.30 |
+| 4 | 3 | 9 | 1.12 s | 1.03-1.35 | 1.70 |
+141 runs: 2 over 1.5 s, none over 3 s. Share of time on frames with garments: description 34% (text encoder),
+detection 19%, person segmentation 19%, CLIP image embedding 19%, cut-outs 7%, FAISS search 2%.
+Cold start (fresh process to first answer, 3 runs): 41-57 s wall (imports 6-13 s, model + index loading 30-38 s,
+warm-up 1.5-2.7 s). Slower than the 22-49 s seen in Phase 5 (memory-tight laptop; loading is mostly disk/paging).
+
+### Step 4 done: blind judging tool + analysis, tested end to end on the TUNING frames (`scripts/eval_retrieval.py`)
+Nothing here is a result: tuning frames, and the judgments were synthetic or random clicks.
+- `prepare` on eval/tuning_frames.txt -> `outputs/phase6/retrieval_tuning_dryrun_2/` (use this one; `..._dryrun/`
+  has the old judge.html with the keyboard bug below). 40 garments (2 skipped by the app, still judged), 651 unique
+  garment+product pairs to judge (+164 in the 10 repeats) instead of 1,200; ~3 min. Checks passed: same 24/14/2
+  statuses and the same 40 descriptions as `eval/tuning_descriptions.csv`; the `full` lists are identical to the live
+  pipeline's (9/9 garments checked); kids' products only in `no_kids_filter` (89 of its 200 slots!), other-group
+  products only in `no_group_filter` (77 of 200); a second prepare run gave byte-identical lists and judging order.
+- judge.html (6.7 MB, self-contained) tested in headless Chrome (scratch `judge_check.py`): real mouse clicks on
+  cards toggle, flag dims the grid, Next/Previous/arrow keys/Enter, progress survives a reload (localStorage), a
+  simulated judge went through all 50 items, the real "Export CSV" download == buildCsv(), 815 rows = every product
+  of every item, relevant count matches the page state, 0 JS errors; the page text shows no setting names/scores.
+  **Bug found and fixed:** after ticking the flag checkbox the arrow keys stopped working (focus stayed on the
+  checkbox and the key handler ignored inputs). Now the checkbox gives focus back; held-down keys are ignored;
+  Enter on a focused Next button moves exactly one garment (tested).
+- `score` tested with synthetic judgments (made from the labels) and with the random-click browser export: all tables,
+  CIs, sign tests, trim subset, cutoff sweep + figure, skipped/flagged checks, self-agreement (5% flipped repeats ->
+  0.94 agreement, kappa 0.84; random clicks -> kappa 0.09, as it should be), description accuracy, automatic both@5.
+  Consistency with Phase 4: automatic both@5 of `full` 0.351 (Phase 4: 0.353), shirt vs jacket detector 15/23,
+  CLIP 19/23 (same as Phase 4). Fixed a pandas 3 deprecation (join suffixes).
+- Safety: judgment files with SYNTHETIC in the name get a "SYNTHETIC TEST DATA" watermark and header, and `score`
+  refuses to write them to reports/figures. `score` refuses labels that fail the label check (next step).
+- Added a "Suggested guide" (collapsed) to the judging page: type families (T-shirt/polo/top; shirt/blouse;
+  sweater/sweatshirt/hoodie/cardigan; jacket/coat/blazer; jeans/trousers; track pants; shorts; skirt; dress/jumpsuit)
+  and colour families. **The user should check it matches how they want to judge** (it is in JUDGE_HTML).
+- Blinding limit (for the report): the judge never sees which setting found a product, but some products can only
+  come from one setting (kids' names "Boys/Girls/Kids" -> no_kids_filter; another garment group -> no_group_filter).
+
+### Step 5 done: reference labels for the tuning frames, as a format check only
+`outputs/phase6/retrieval_tuning_dryrun_2/labels_draft_tuning.csv` (G001-G040, same columns as
+`eval/tuning_garment_labels.csv`, which was NOT changed). Drafted from the label sheets with the *current* CLIP
+vocabulary. New `check_labels()`: columns, one row per garment of the run, frame/garment match, is_outerwear yes/no/
+unsure for tops and "-" otherwise, every word must be a CLIP type word of the garment's group, a catalog article type,
+a catalog colour or a pattern word. `labels-sheet` prints the check and draws the review sheet (now with catalog types
++ note; label_review_*_3.jpg); `score --labels` stops if the check fails. The draft passes; the old tuning labels fail
+on 4 words removed from the vocabulary ("leggings" x3, "raincoat"), which are harmless dead words there.
+Draft vs old labels (not independent: I wrote both): types/outerwear/patterns identical; differences = those vocabulary
+words, 1 hoodie dropped (G014), coat added (G035), Sweatshirts added (G027), 6 colour lists slightly wider
+(Rust for the red shirts, Multi, Grey/Black).
+Open questions for the user's judging/labels: (1) do kids' products count as relevant when type + colour fit? (decides
+what no_kids_filter measures); (2) outlines covering two garments (tee + the jacket around it, e.g. G032/G038): judge
+as the inner garment or flag as "outline wrong"?
+
 ## Known issues and notes for later phases
 - Class confusion between shirt and outwear (bus.jpg fleece, Tears of Steel military jacket and patterned jacket all
   labelled "long sleeved shirt"). Handled in Phase 4: CLIP's type is used in the description.
@@ -308,41 +429,42 @@ c) **Warm-up on page load never fired** (found while testing): `lastWarmUp = 0` 
 - [x] Vocabulary cleanup + never-overwrite figures (user-requested; in the Phase 5 commit)
 - [x] Phase 5: video conversion, pipeline.py, FastAPI backend, web player, run_demo (committed 39714f6, pushed)
 - [x] Demo fixes: REQUIRE_WEARER, own control bar under the video, page-load warm-up bug (see "Demo fixes")
-- [ ] Phase 6: evaluation scripts + figures
+  (committed f4ed3da, pushed)
+- [ ] Phase 6: evaluation scripts + figures. Part 1 (committed + pushed 2026-12-14): test-frame candidates (not frozen),
+  Fashionpedia detection eval, latency benchmark, judging tool + scoring tested on tuning frames, label check.
+  Left: user review + freeze, prepare on test frames, labels, judging, scoring, write-up.
 
 ## Next steps (start here in a new session)
-State on 2026-12-13 (later): Phases 1-5 committed and pushed; the demo fixes (REQUIRE_WEARER, own control bar,
-page-load warm-up) are done, see "Demo fixes" above. Next: Phase 6, after the user's go-ahead.
+State on 2026-12-14 (morning, after the overnight run): Phases 1-5 + demo fixes committed and pushed (f4ed3da).
+Phase 6 steps 1-5 of the overnight list are done and committed as "Phase 6 (part 1)" (see "Phase 6" above).
+The test frames are NOT frozen yet: that needs the user's review first.
 Same rules as always: one step at a time, show results, wait for the user's yes before committing.
 To see the demo: `.\.venv\Scripts\python.exe -m scripts.run_demo` (port 8000 must be free).
 
-### 1. Demo issues still open (not planned as fixes)
+### 1. User review (needs the user)
+1. **Test frames:** look at `outputs/phase6/eval_candidates_sheet{1..3}_4.jpg` + `sheet4_2.jpg` (green = passes the
+   torso rule) and `eval/eval_frame_candidates.csv` (torso_visible + note); change any yes/no; pick option (a) 32
+   frames [recommended], (b) +-3 s window, or (c) 2nd frames from long shots. Then freeze:
+   `python -m scripts.pick_eval_frames --freeze 50` (writes eval/eval_frames.txt; refuses to overwrite).
+2. **Judging guide:** check the rule + "Suggested guide" on the judging page (JUDGE_HTML in eval_retrieval.py), and
+   decide the two open questions (kids' products relevant if type + colour fit? two-garment outlines: judge or flag?).
+3. If the user changes yes/no marks in `eval/eval_frame_candidates.csv` or the judging guide, commit that with the
+   frozen `eval/eval_frames.txt`.
+
+### 2. After the freeze (in this order)
+1. `python -m scripts.eval_retrieval prepare --frames eval/eval_frames.txt --out eval/retrieval_test` (~5 min).
+2. I draft the reference labels from `eval/retrieval_test/label_sheet_*.jpg` (copy labels_template.csv, fill it in,
+   blind to the pipeline output), run `labels-sheet` (format check + review sheet), the user reviews/corrects.
+3. The user judges in `eval/retrieval_test/judge.html` (~1,050 products for ~65 garments + repeats, ~45-60 min,
+   can stop and continue: progress is kept in the browser), then Export CSV into eval/retrieval_test/.
+4. `python -m scripts.eval_retrieval score --run eval/retrieval_test --judgments <csv> --labels <labels csv>`
+   -> reports/figures/ (retrieval_settings, cutoff_check, description_accuracy, ...). Commit garments.csv,
+   lists.csv, judging_items.csv, the judgments and labels; not judge.html (6+ MB, embeds images).
+5. Report: write up detection (step 2 table), latency (step 3 table), retrieval/description/cutoff results, plus the
+   limitations listed in "Phase 6" (small cast / repeated outfits, Phase 5-seen shots, blinding limit, Fashionpedia
+   domain gap, 4-group mAP + approximate "top").
+
+### 3. Demo issues still open (not planned as fixes)
 Weak results that pass the cutoff (190 s blurry back view -> green T-shirt + Hanes hub; 570 s cargo pants -> grey
 yoga pants); RAM paging on the 7.8 GB laptop (warm-up on page load + play; close heavy apps before presenting);
 720/730 s outfit labelled "long sleeved dress" (jacket + trousers as one garment).
-
-### 2. Phase 6: evaluation (after the user's go-ahead)
-Rule: report numbers only on **evaluation frames that were not used for tuning** (never `eval/tuning_frames.txt`).
-1. **Pick and freeze the evaluation frames (~50)** before looking at any results: `eval/eval_frames.txt`.
-   Candidates: Tears of Steel frames with people at non-tuning times (from the Phase 5 sweep: 160, 190, 220, 250,
-   320, 380, 400, 430, 500, 540, 560, 570 s), more from `extract_frames --every 5` + contact sheet (skip tuning times
-   and near-duplicates of them), and Pexels clips if the user adds some (brighter scenes, casual tops: the tuning set
-   is mostly dark jackets). Label every garment like `eval/tuning_garment_labels.csv` (type, outerwear, ok type words,
-   ok article types, colours, patterns).
-2. **Detection on Fashionpedia val** (links under Known issues; 14 MB annotations + 236 MB images, into data/):
-   map Fashionpedia categories to our coarse groups (top / outerwear / trousers / shorts / skirt / dress), run the
-   detector on a sample (e.g. 500-1,000 images, ~0.3 s each on CPU), report per-group precision / recall / AP@0.5
-   (boxes, masks if time allows). Script e.g. `scripts/eval_detection.py`.
-3. **Retrieval relevance on the evaluation frames** (the proposal's main experiment): manual top-5 judgment, same
-   criterion as tuning ("good" = at least 3 of 5 plausible: same kind of garment, similar main colour), comparing
-   - background removal: mask cut-out vs plain box crop (`GarmentCrop.box_crop`), the key comparison;
-   - text+image fusion on vs off (`FUSE_TEXT_WITH_IMAGE`);
-   - optionally person trimming, group filter, kidswear filter.
-   Judge blind: figures with the configuration hidden/shuffled, key kept separately. Also the automatic both@5 score
-   against the reference labels. Script e.g. `scripts/eval_retrieval.py` (makes judgment sheets, reads the judgments
-   CSV, computes the tables).
-4. **Description quality** on the evaluation frames: type / colour / pattern / whole-description accuracy; detector
-   vs CLIP on shirt vs jacket.
-5. **Re-check the "no good match" cutoff** (tuned margin was thin: 0.707 vs 0.70) and the skip thresholds.
-6. **Latency**: per-pause time by number of garments (server log lines `Pause: ...`), cold start time.
-7. Small result PNGs to `reports/figures/` (committed); tables (CSV) to `eval/` or `reports/`.

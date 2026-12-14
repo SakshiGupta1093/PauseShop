@@ -48,21 +48,28 @@ class PauseShopPipeline:
     def analyze(self, frame_bgr: np.ndarray) -> tuple[list[GarmentResult], dict]:
         """
         Run the pipeline on one frame (BGR image).
-        Returns one GarmentResult per detected garment, and the time each step took (seconds).
+        Returns one GarmentResult per detected garment, and the time each step took (seconds):
+            detection, person_segmentation, cutouts, clip_embedding (CLIP image embeddings),
+            description (zero-shot type/colour/pattern + text embedding of the description),
+            search, total
         """
         timings = {}
         start = time.perf_counter()
 
-        # (a) + (b): find the garments and cut each one out.
+        # (a): find the garments.
         detections = self.detector.detect(frame_bgr)
         timings["detection"] = time.perf_counter() - start
 
+        # (b): segment the people (needed to trim garment masks and to check that someone
+        # wears each garment), then cut each garment out.
         step = time.perf_counter()
-        # Person masks are needed to trim garment masks and to check that someone wears each garment.
         needs_people = config.TRIM_MASKS_TO_PERSON or config.REQUIRE_WEARER
         person_masks = self.person_segmenter.segment(frame_bgr) if needs_people else None
+        timings["person_segmentation"] = time.perf_counter() - step
+
+        step = time.perf_counter()
         garments = extract_garments(frame_bgr, detections, person_masks)
-        timings["people_and_cutouts"] = time.perf_counter() - step
+        timings["cutouts"] = time.perf_counter() - step
 
         results = [GarmentResult(garment=g, group=config.DETECTOR_CLASS_TO_GROUP[g.detection.label],
                                  status="skipped") for g in garments]
@@ -73,11 +80,15 @@ class PauseShopPipeline:
         step = time.perf_counter()
         if to_search:
             image_embeddings = self.embedder.embed_images([bgr_to_pil(r.garment.cutout) for r in to_search])
+        timings["clip_embedding"] = time.perf_counter() - step
+
+        step = time.perf_counter()
+        if to_search:
             for result, embedding in zip(to_search, image_embeddings):
                 result.description = self.describer.describe(embedding[None, :], result.group)
             if config.FUSE_TEXT_WITH_IMAGE:
                 text_embeddings = self.describer.embed_phrases([r.description.text for r in to_search])
-        timings["clip"] = time.perf_counter() - step
+        timings["description"] = time.perf_counter() - step
 
         # (d): search the catalog for each garment.
         step = time.perf_counter()

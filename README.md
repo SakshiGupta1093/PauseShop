@@ -123,6 +123,31 @@ of the image-only results (`tuning_judgments.csv`), reference labels per garment
 (`tuning_garment_labels.csv`), the text-weight comparison (`text_weight_comparison.csv`) and
 the CLIP descriptions (`tuning_descriptions.csv`). The final evaluation uses different frames.
 
+## Evaluation (Phase 6, in progress)
+
+```powershell
+# Test-frame candidates: one frame per film shot with a large enough person, away from the tuning
+# frames and the end credits. Writes eval/eval_frame_candidates.csv + contact sheets to mark by hand.
+python -m scripts.pick_eval_frames
+python -m scripts.pick_eval_frames --mark          # redraw the sheets after marking torso_visible
+python -m scripts.pick_eval_frames --freeze 50     # write eval/eval_frames.txt (refuses to overwrite)
+
+# Detection on the Fashionpedia validation set (COCO box/mask AP per garment group)
+python -m scripts.eval_detection --prepare         # download + extract the 1,158 val images (once)
+python -m scripts.eval_detection
+
+# Speed: time per pipeline step by number of garments, plus cold start
+python -m scripts.eval_speed
+
+# Retrieval, judged blind by hand: six settings (full system, no background removal, no person
+# trimming, no group filter, no kidswear filter, image only), products pooled per garment
+python -m scripts.eval_retrieval prepare --frames eval/eval_frames.txt --out eval/retrieval_test
+#   -> open eval/retrieval_test/judge.html, judge, Export CSV
+python -m scripts.eval_retrieval score --run eval/retrieval_test --judgments path\to\judgments.csv --labels path\to\labels.csv
+```
+
+Results (CSV + PNG) are written to `reports/figures/`, never overwriting earlier files.
+
 ## Project layout
 
 ```
@@ -130,7 +155,8 @@ pauseshop/     pipeline code (config, detection, garments, embeddings, catalog, 
                pipeline = all steps together, api = web server)
 frontend/      the web player (plain HTML/CSS/JS)
 scripts/       runnable entry points
-eval/          tuning frame list, labels and results (small CSV/text files)
+eval/          tuning frame list, labels and results; Phase 6 test-frame candidates (small CSV/text files)
+reports/       Phase 6 result tables and figures
 data/          datasets, videos, frames, test images   (not in git)
 models/        model weights                           (not in git)
 outputs/       debug images from the scripts           (not in git)
@@ -143,4 +169,5 @@ outputs/       debug images from the scripts           (not in git)
 - Detection framework: [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics).
 - Product catalog: [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) by Param Aggarwal, Kaggle.
 - CLIP: [OpenAI CLIP](https://github.com/openai/CLIP) ViT-B/32 weights via [open_clip](https://github.com/mlfoundations/open_clip); search with [FAISS](https://github.com/facebookresearch/faiss).
+- Detection evaluation: [Fashionpedia](https://fashionpedia.github.io/home/) validation set (Jia et al., ECCV 2020), scored with [pycocotools](https://github.com/cocodataset/cocoapi).
 - Demo video: *Tears of Steel*, (CC) Blender Foundation | [mango.blender.org](https://mango.blender.org), licensed CC BY 3.0.

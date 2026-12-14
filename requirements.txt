@@ -29,3 +29,6 @@ six==1.17.0                # needed by kaggle 2.2.5, which forgets to declare it
 fastapi==0.168.0
 uvicorn[standard]==0.56.0
 python-multipart==0.0.34   # lets FastAPI receive uploaded frame images
+
+# --- Phase 6: evaluation ---
+pycocotools==2.0.11        # COCO-style mAP for the detection evaluation on Fashionpedia

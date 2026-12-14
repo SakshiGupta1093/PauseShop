@@ -1,0 +1,10 @@
+date: 2026-12-13 23:08
+machine: Windows-10-10.0.26300-SP0, Intel64 Family 6 Model 140 Stepping 1, GenuineIntel, 8 logical CPUs
+torch 2.15.0+cpu, 4 threads, CPU only
+free RAM at start: 1.21 GB
+free RAM after loading the models: 0.68 GB
+free RAM at the end: 0.66 GB
+frames: 47, runs per frame: 3
+total RAM: 7.8 GB
+conditions: clean run. The user closed Chrome and other apps before leaving; still running: VS Code + Claude Code (this session), Windows Defender, Memory Compression (~1.5 GB). No other heavy work ran during the benchmark.
+note: the bars in latency_by_step.png are per-step medians, so they need not add up exactly to the median total.

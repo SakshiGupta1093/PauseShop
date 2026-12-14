@@ -1,0 +1,73 @@
+candidate,shot,shot_start,shot_end,time,people,largest_person_pct,phase5_seen,frame,torso_visible,note
+C01,1,8.92,13.46,11.0,1,40.7,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0011.0s.jpg,no,"rocket engines, no person (person-model false positive)"
+C02,2,13.46,18.42,15.0,1,32.6,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0015.0s.jpg,no,"rocket engines, no person (person-model false positive)"
+C03,8,49.79,51.12,51.0,1,13.0,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0051.0s.jpg,no,only a hand and sleeve on a control panel
+C04,9,51.12,53.67,53.0,3,16.0,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0053.0s.jpg,yes,"scientist from the chest up, hoodie visible; holographic overlay"
+C05,10,53.67,56.67,55.0,2,11.9,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0055.0s.jpg,yes,woman in white coat at a desk; man in pink behind
+C06,11,56.67,64.46,61.0,2,36.7,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0061.0s.jpg,no,face close-up behind a brain; only the fur collar visible
+C07,14,74.08,79.38,77.0,2,35.4,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0077.0s.jpg,no,"dark wide shot, person tiny"
+C08,16,82.12,84.83,83.0,1,32.9,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0083.0s.jpg,yes,"soldier with rifle, quilted jacket"
+C09,17,84.83,92.42,87.0,3,9.2,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0087.0s.jpg,no,"dark, no visible person"
+C10,18,92.42,95.42,93.0,2,64.4,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0093.0s.jpg,no,"face close-up, rifle covers the jacket"
+C11,20,98.21,102.42,101.0,2,9.1,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0101.0s.jpg,yes,man lying in a jacket; soldier behind
+C12,22,116.71,119.88,119.0,1,30.8,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0119.0s.jpg,yes,"soldier with rifle, quilted jacket"
+C13,24,134.92,139.92,137.0,2,3.6,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0137.0s.jpg,no,"dark wide shot, person small"
+C14,25,139.92,143.29,141.0,1,29.9,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0141.0s.jpg,yes,"soldier with rifle, quilted jacket"
+C15,26,143.29,145.79,145.0,2,25.9,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0145.0s.jpg,yes,"old man leaning on a rope, jacket"
+C16,27,145.79,152.88,149.0,3,43.0,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0149.0s.jpg,no,"hand with a milk carton, no torso"
+C17,31,183.25,189.5,187.0,2,3.6,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0187.0s.jpg,no,"wide shot of a room, person small"
+C18,32,189.5,193.08,191.0,1,19.9,yes,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0191.0s.jpg,yes,"old man from behind, plaid shirt (back view, slightly soft)"
+C19,33,193.08,198.5,195.0,3,15.8,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0195.0s.jpg,yes,"three people, red leather jacket, plaid shirt, military jacket"
+C20,34,198.5,201.17,199.0,2,35.2,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0199.0s.jpg,no,face close-up with rifle
+C21,35,201.17,206.67,203.0,3,17.4,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0203.0s.jpg,yes,"three people, jackets and shirt"
+C22,36,206.67,208.67,207.0,1,36.9,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0207.0s.jpg,no,only an arm in a pink sleeve
+C23,38,212.46,213.92,213.0,3,12.5,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0213.0s.jpg,yes,woman in white coat + person in pink at a desk; heavy holographic overlay
+C24,39,213.92,215.54,215.0,3,23.5,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0215.0s.jpg,yes,red leather jacket in close-up + old man behind
+C25,40,215.54,222.42,219.0,1,8.3,yes,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0219.0s.jpg,yes,"person from behind in a VR dome, jacket; bright overlay"
+C26,45,253.42,257.92,255.0,3,6.8,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0255.0s.jpg,yes,"three people from behind on a street, small but whole bodies"
+C27,49,296.5,297.5,297.0,3,16.4,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0297.0s.jpg,no,face behind monitors; hoodie only at the shoulders
+C28,52,300.88,302.71,301.0,1,7.7,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0301.0s.jpg,yes,"young man on a bridge, side view, jacket"
+C29,53,302.71,307.71,303.0,1,18.7,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0303.0s.jpg,no,face and raised hand behind holograms
+C30,57,315.38,319.96,317.0,1,33.4,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0317.0s.jpg,no,face close-up
+C31,58,319.96,322.21,321.0,1,27.4,yes,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0321.0s.jpg,no,face close-up
+C32,59,322.21,324.08,323.0,5,31.8,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0323.0s.jpg,no,back of a head
+C33,60,324.08,328.46,327.0,1,33.3,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0327.0s.jpg,no,face close-up
+C34,61,328.46,330.29,329.0,3,6.5,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0329.0s.jpg,no,"cityscape, no person"
+C35,63,338.92,341.21,341.0,2,30.0,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0341.0s.jpg,no,face close-up with rifle
+C36,64,341.21,346.46,343.0,1,51.8,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0343.0s.jpg,no,face close-up with eyepiece
+C37,71,364.5,367.67,367.0,2,22.2,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0367.0s.jpg,yes,woman in a military jacket (right); face close-up on the left
+C38,73,368.96,369.58,369.0,2,15.4,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0369.0s.jpg,no,"robot hand, blurry background"
+C39,74,369.58,371.62,371.0,2,34.4,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0371.0s.jpg,no,face close-up with robot hand
+C40,75,371.62,373.88,373.0,2,20.7,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0373.0s.jpg,yes,red leather jacket + woman in military jacket
+C41,76,373.88,376.0,375.0,2,28.0,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0375.0s.jpg,no,face close-up
+C42,77,376.0,377.21,377.0,1,13.4,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0377.0s.jpg,no,hand on a panel
+C43,79,378.0,380.0,379.0,1,10.0,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0379.0s.jpg,no,"panel, no person"
+C44,80,380.0,383.12,381.0,1,40.1,yes,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0381.0s.jpg,no,"face close-up, hoodie only at the bottom edge"
+C45,81,383.12,385.42,385.0,2,35.0,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0385.0s.jpg,no,face close-up
+C46,83,386.96,388.96,387.0,2,46.9,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0387.0s.jpg,no,face close-up
+C47,84,388.96,390.17,389.0,1,45.7,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0389.0s.jpg,no,face close-up with robot hand
+C48,85,390.17,392.5,391.0,2,32.4,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0391.0s.jpg,no,face close-up
+C49,86,392.5,399.0,395.0,1,51.8,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0395.0s.jpg,no,face close-up with robot hand
+C50,87,399.0,400.42,399.0,2,30.6,yes,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0399.0s.jpg,no,"face close-up, hoodie only at the bottom edge"
+C51,88,400.42,404.04,403.0,2,29.1,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0403.0s.jpg,yes,red leather jacket + woman in military jacket
+C52,92,415.0,418.79,417.0,1,8.9,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0417.0s.jpg,no,young man covered by a blue hologram effect
+C53,93,418.79,425.5,423.0,2,24.5,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0423.0s.jpg,yes,"scientist from the chest up, hoodie; lamp in front"
+C54,95,427.79,431.46,429.0,1,28.5,yes,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0429.0s.jpg,yes,"red leather jacket, man with microphone"
+C55,96,431.46,434.17,433.0,1,26.9,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0433.0s.jpg,yes,"soldier from behind with camera, jacket and backpack"
+C56,97,434.17,438.58,437.0,1,6.8,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0437.0s.jpg,no,small figure behind a railing among robots
+C57,99,441.21,444.88,443.0,2,17.6,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0443.0s.jpg,no,"machinery, no person"
+C58,102,464.83,468.33,467.0,1,7.5,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0467.0s.jpg,no,"robot, no person"
+C59,103,468.33,469.54,469.0,3,28.9,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0469.0s.jpg,yes,young man in a white coat with a gun
+C60,104,469.54,478.96,475.0,6,3.4,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0475.0s.jpg,no,"wide shot, people small"
+C61,105,478.96,480.21,479.0,1,29.3,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0479.0s.jpg,yes,"soldier lying down, jacket"
+C62,107,482.12,483.42,483.0,1,22.4,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0483.0s.jpg,yes,soldier in a jacket with fur collar
+C63,109,483.92,485.5,485.0,2,69.8,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0485.0s.jpg,no,face close-up with fur collar
+C64,111,488.04,489.42,489.0,1,28.6,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0489.0s.jpg,no,"soldier on a rope, motion blur"
+C65,113,491.58,499.42,493.0,1,17.9,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0493.0s.jpg,yes,"soldier from behind, jacket and backpack"
+C66,115,502.38,503.71,503.0,1,27.6,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0503.0s.jpg,yes,"soldier on a rope, jacket"
+C67,122,531.21,537.71,535.0,1,26.0,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0535.0s.jpg,yes,"old man, plaid shirt + jacket"
+C68,123,537.71,539.21,539.0,1,29.0,,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0539.0s.jpg,no,screen + blurry shoulder
+C69,124,539.21,543.17,541.0,1,22.5,yes,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0541.0s.jpg,yes,"scientist at a desk, hoodie"
+C70,127,556.83,564.29,561.0,1,32.3,yes,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0561.0s.jpg,yes,"red leather jacket, face + chest"
+C71,128,564.29,588.0,577.0,2,6.6,yes,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0577.0s.jpg,yes,"old man in a long coat, small but whole body"
+C72,135,709.5,730.33,719.0,1,9.8,yes,data/frames/tears_of_steel_720p/tears_of_steel_720p_t0719.0s.jpg,yes,"man sitting on the robot pile, jacket (scene after the credits)"
