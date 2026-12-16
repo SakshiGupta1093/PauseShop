@@ -1,0 +1,1261 @@
+garment_id,setting,rank,product_id,similarity,name,article_type,base_colour,product_group,gender,kidswear
+G001,full,1,7583,0.6058,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G001,full,2,12591,0.604,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G001,full,3,2135,0.6036,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G001,full,4,12585,0.6031,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G001,full,5,17906,0.5986,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G001,no_bg_removal,1,2135,0.5965,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G001,no_bg_removal,2,2131,0.5847,Basics Men Blue Slim Fit Checked Shirt,Shirts,Blue,top,Men,False
+G001,no_bg_removal,3,2134,0.5839,Basics Men Purple Slim Fit Checked Shirt,Shirts,Purple,top,Men,False
+G001,no_bg_removal,4,12121,0.5825,Aurelia Women Printed Green Kurtas,Kurtas,Green,top,Women,False
+G001,no_bg_removal,5,2127,0.5735,Basics Men Red Slim FitChecked Shirt,Shirts,Red,top,Men,False
+G001,no_trimming,1,12591,0.6453,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G001,no_trimming,2,12585,0.642,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G001,no_trimming,3,7596,0.6233,Nike Men's As Nike Rpeat T-Shirt,Tshirts,Yellow,top,Men,False
+G001,no_trimming,4,7583,0.6225,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G001,no_trimming,5,31604,0.6217,Nike Men Football Blue Jersey,Tshirts,Blue,top,Men,False
+G001,no_group_filter,1,7583,0.6058,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G001,no_group_filter,2,56852,0.6051,John Players Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G001,no_group_filter,3,12591,0.604,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G001,no_group_filter,4,2135,0.6036,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G001,no_group_filter,5,12585,0.6031,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G001,no_kids_filter,1,4877,0.6267,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G001,no_kids_filter,2,5414,0.6265,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G001,no_kids_filter,3,7583,0.6058,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G001,no_kids_filter,4,12591,0.604,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G001,no_kids_filter,5,2135,0.6036,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G001,image_only,1,12585,0.6757,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G001,image_only,2,7583,0.6734,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G001,image_only,3,12591,0.6729,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G001,image_only,4,12595,0.6714,Tantra Unisex Printed Black Tshirts,Tshirts,Black,top,Unisex,False
+G001,image_only,5,2620,0.6681,Nike Men's Colors Team India T-shirt,Tshirts,Blue,top,Men,False
+G002,full,1,9992,0.6706,Nike Men As Squad Flc Navy Blue Sweatshirts,Sweatshirts,Navy Blue,top,Men,False
+G002,full,2,25020,0.664,Nike Men Poly Fleece Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G002,full,3,7583,0.6527,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G002,full,4,12592,0.6511,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G002,full,5,12809,0.6485,Nike Men Hood Black Jacket,Jackets,Black,top,Men,False
+G002,no_bg_removal,1,2135,0.5824,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G002,no_bg_removal,2,2131,0.5696,Basics Men Blue Slim Fit Checked Shirt,Shirts,Blue,top,Men,False
+G002,no_bg_removal,3,22801,0.567,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G002,no_bg_removal,4,2134,0.5652,Basics Men Purple Slim Fit Checked Shirt,Shirts,Purple,top,Men,False
+G002,no_bg_removal,5,2137,0.5627,Basics Men White & Green Slim Fit Shirt,Shirts,Green,top,Men,False
+G002,no_trimming,1,9992,0.6706,Nike Men As Squad Flc Navy Blue Sweatshirts,Sweatshirts,Navy Blue,top,Men,False
+G002,no_trimming,2,25020,0.664,Nike Men Poly Fleece Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G002,no_trimming,3,7583,0.6527,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G002,no_trimming,4,12592,0.6511,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G002,no_trimming,5,12809,0.6485,Nike Men Hood Black Jacket,Jackets,Black,top,Men,False
+G002,no_group_filter,1,9992,0.6706,Nike Men As Squad Flc Navy Blue Sweatshirts,Sweatshirts,Navy Blue,top,Men,False
+G002,no_group_filter,2,25020,0.664,Nike Men Poly Fleece Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G002,no_group_filter,3,7583,0.6527,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G002,no_group_filter,4,12592,0.6511,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G002,no_group_filter,5,12809,0.6485,Nike Men Hood Black Jacket,Jackets,Black,top,Men,False
+G002,no_kids_filter,1,4877,0.6855,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G002,no_kids_filter,2,8330,0.6769,Doodle Boy's Car Print White Green Blue Kidswear,Tshirts,White,top,Boys,True
+G002,no_kids_filter,3,18176,0.6726,Doodle Kids-Boys Flap 02 Green Sweatshirt,Sweatshirts,Green,top,Boys,True
+G002,no_kids_filter,4,9992,0.6706,Nike Men As Squad Flc Navy Blue Sweatshirts,Sweatshirts,Navy Blue,top,Men,False
+G002,no_kids_filter,5,18170,0.6702,Doodle Kids-Boys Be Born Green Sweatshirt,Sweatshirts,Green,top,Boys,True
+G002,image_only,1,7583,0.7378,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G002,image_only,2,49963,0.7338,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G002,image_only,3,12585,0.7296,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G002,image_only,4,14027,0.7238,Nike Men Printed Yellow Tshirts,Tshirts,Yellow,top,Men,False
+G002,image_only,5,12591,0.72,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G003,full,1,10777,0.6525,Nike Women Hooded Purple Jacket,Jackets,Purple,top,Women,False
+G003,full,2,12807,0.6426,Nike Women Hood Pink Jackets,Jackets,Pink,top,Women,False
+G003,full,3,39405,0.64,U.S. Polo Assn. Men Lavender & White Striped Linen Tailored Fit Smart Casual Shirt,Shirts,Lavender,top,Men,False
+G003,full,4,7480,0.6358,Nike Women's Class Purple T-shirt,Tshirts,Purple,top,Women,False
+G003,full,5,10017,0.6307,Nike Women As The Windru Blue Jackets,Jackets,Blue,top,Women,False
+G003,no_bg_removal,1,2135,0.5811,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G003,no_bg_removal,2,22365,0.5811,ADIDAS Men Hooded  Purple SweatShirt,Sweatshirts,Purple,top,Men,False
+G003,no_bg_removal,3,10017,0.5808,Nike Women As The Windru Blue Jackets,Jackets,Blue,top,Women,False
+G003,no_bg_removal,4,17913,0.5802,Nike Men Casual Grey Sweatshirt,Sweatshirts,Grey,top,Men,False
+G003,no_bg_removal,5,7583,0.5788,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G003,no_trimming,1,10777,0.6522,Nike Women Hooded Purple Jacket,Jackets,Purple,top,Women,False
+G003,no_trimming,2,12807,0.6404,Nike Women Hood Pink Jackets,Jackets,Pink,top,Women,False
+G003,no_trimming,3,39405,0.6388,U.S. Polo Assn. Men Lavender & White Striped Linen Tailored Fit Smart Casual Shirt,Shirts,Lavender,top,Men,False
+G003,no_trimming,4,7480,0.6325,Nike Women's Class Purple T-shirt,Tshirts,Purple,top,Women,False
+G003,no_trimming,5,10017,0.6302,Nike Women As The Windru Blue Jackets,Jackets,Blue,top,Women,False
+G003,no_group_filter,1,3908,0.6681,Urban Yoga Women's Fitted Yoga Blue Track Pant,Track Pants,Blue,trousers,Women,False
+G003,no_group_filter,2,3909,0.6635,Urban Yoga Women Yoga Red Capri,Capris,Red,trousers,Women,False
+G003,no_group_filter,3,3912,0.6609,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G003,no_group_filter,4,27939,0.6533,Jealous 21 Women Purple Magic Colour Jeans,Jeans,Purple,trousers,Women,False
+G003,no_group_filter,5,3910,0.6532,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G003,no_kids_filter,1,5414,0.6945,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G003,no_kids_filter,2,27221,0.677,Doodle Kids Girl Striped Pink Top,Tops,Pink,top,Women,True
+G003,no_kids_filter,3,57980,0.6719,Doodle Girls White and Purple Printed Top,Tops,White,top,Girls,True
+G003,no_kids_filter,4,8380,0.669,Doodle Girls Purple Printed Top,Tops,Purple,top,Girls,True
+G003,no_kids_filter,5,8381,0.6681,Doodle Girl's Raw Edges Purple Teen Kidswear,Tshirts,Purple,top,Girls,True
+G003,image_only,1,49963,0.7467,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G003,image_only,2,49962,0.7461,Hanes Men White Pack of 3 T-shirts,Tshirts,White,top,Men,False
+G003,image_only,3,12585,0.7431,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G003,image_only,4,12586,0.7427,Tantra Unisex Printed Pink Tshirts,Tshirts,Pink,top,Unisex,False
+G003,image_only,5,12807,0.7381,Nike Women Hood Pink Jackets,Jackets,Pink,top,Women,False
+G004,full,1,54937,0.6546,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G004,full,2,7583,0.6416,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G004,full,3,12601,0.6356,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G004,full,4,30626,0.6312,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G004,full,5,49962,0.6272,Hanes Men White Pack of 3 T-shirts,Tshirts,White,top,Men,False
+G004,no_bg_removal,1,12586,0.5799,Tantra Unisex Printed Pink Tshirts,Tshirts,Pink,top,Unisex,False
+G004,no_bg_removal,2,2135,0.5684,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G004,no_bg_removal,3,57066,0.5675,Elle Women Pink Jacket,Jackets,Pink,top,Women,False
+G004,no_bg_removal,4,9560,0.5669,Nike Men Tmtsc White T-Shirts,Tshirts,White,top,Men,False
+G004,no_bg_removal,5,7583,0.564,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G004,no_trimming,1,12601,0.6535,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G004,no_trimming,2,24841,0.652,Wildcraft Women Yellow Printed T-shirt,Tshirts,Yellow,top,Women,False
+G004,no_trimming,3,12594,0.6505,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G004,no_trimming,4,30626,0.6473,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G004,no_trimming,5,54937,0.6463,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G004,no_group_filter,1,23303,0.6627,W Women Solid Maroon Leggings,Leggings,Maroon,trousers,Women,False
+G004,no_group_filter,2,54937,0.6546,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G004,no_group_filter,3,23301,0.6456,W Women Solid Beige Leggings,Leggings,Beige,trousers,Women,False
+G004,no_group_filter,4,7583,0.6416,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G004,no_group_filter,5,57216,0.6386,Kraus Jeans Women Brown Shorts,Shorts,Brown,shorts,Women,False
+G004,no_kids_filter,1,4877,0.6648,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G004,no_kids_filter,2,8333,0.656,Doodle Boy's Car Print White Red Blue Teen Kidswear,Tshirts,White,top,Boys,True
+G004,no_kids_filter,3,54937,0.6546,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G004,no_kids_filter,4,21853,0.6536,Chhota Bheem Kids Girls Sea Princess Light Orange T-shirt,Tshirts,Orange,top,Girls,True
+G004,no_kids_filter,5,4876,0.6518,Levis Kids Boy's Dean White Black Teens Kidswear,Tshirts,White,top,Men,True
+G004,image_only,1,12585,0.7454,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G004,image_only,2,12594,0.744,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G004,image_only,3,7583,0.7433,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G004,image_only,4,12586,0.7428,Tantra Unisex Printed Pink Tshirts,Tshirts,Pink,top,Unisex,False
+G004,image_only,5,30626,0.7395,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G005,full,1,49963,0.6814,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G005,full,2,44656,0.6656,Lee Women Blue Shirt,Shirts,Blue,top,Women,False
+G005,full,3,27388,0.6544,2go Active Gear USA Men Pack of Three T-shirts,Tshirts,Black,top,Men,False
+G005,full,4,22625,0.6541,Nike Men Solid Black Sweater,Sweaters,Black,top,Men,False
+G005,full,5,19114,0.6528,Campbell Men Pack of 3 T-Shirts,Tshirts,White,top,Men,False
+G005,no_bg_removal,1,48372,0.5316,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G005,no_bg_removal,2,51489,0.5312,Denizen Men Beige & Blue Check Shirt,Shirts,Beige,top,Men,False
+G005,no_bg_removal,3,2135,0.5306,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G005,no_bg_removal,4,2134,0.5266,Basics Men Purple Slim Fit Checked Shirt,Shirts,Purple,top,Men,False
+G005,no_bg_removal,5,38974,0.5263,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G005,no_trimming,1,49963,0.663,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G005,no_trimming,2,44656,0.6603,Lee Women Blue Shirt,Shirts,Blue,top,Women,False
+G005,no_trimming,3,49962,0.6568,Hanes Men White Pack of 3 T-shirts,Tshirts,White,top,Men,False
+G005,no_trimming,4,43079,0.6523,Nike Womens White Top,Tops,White,top,Women,False
+G005,no_trimming,5,38579,0.6505,Nike Men Blue RF Blue T-shirt,Tshirts,Blue,top,Men,False
+G005,no_group_filter,1,49963,0.6814,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G005,no_group_filter,2,3908,0.6659,Urban Yoga Women's Fitted Yoga Blue Track Pant,Track Pants,Blue,trousers,Women,False
+G005,no_group_filter,3,44656,0.6656,Lee Women Blue Shirt,Shirts,Blue,top,Women,False
+G005,no_group_filter,4,3911,0.6644,Urban Yoga Women Yoga Navy Capri,Capris,Navy Blue,trousers,Women,False
+G005,no_group_filter,5,56852,0.6626,John Players Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G005,no_kids_filter,1,5414,0.6827,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G005,no_kids_filter,2,49963,0.6814,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G005,no_kids_filter,3,5441,0.678,Ant Kids Girl's Check Top Purple Kidswear,Tops,Purple,top,Girls,True
+G005,no_kids_filter,4,27213,0.6779,Doodle Kids Boy Check Blue Shirt,Shirts,Blue,top,Men,True
+G005,no_kids_filter,5,34036,0.6706,Palm Tree Boys Check Blue Shirt,Shirts,Blue,top,Boys,True
+G005,image_only,1,49963,0.7845,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G005,image_only,2,49962,0.7667,Hanes Men White Pack of 3 T-shirts,Tshirts,White,top,Men,False
+G005,image_only,3,43079,0.7653,Nike Womens White Top,Tops,White,top,Women,False
+G005,image_only,4,49964,0.7556,Hanes Men Grey Melange Pack of 3 T-shirts,Tshirts,Grey Melange,top,Men,False
+G005,image_only,5,47281,0.7521,Myntra Men Pack of 3 T-shirts,Tshirts,Yellow,top,Men,False
+G006,full,1,49963,0.6448,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G006,full,2,12592,0.6446,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G006,full,3,48372,0.6377,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G006,full,4,48370,0.6371,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G006,full,5,38974,0.6284,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G006,no_bg_removal,1,22801,0.5829,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G006,no_bg_removal,2,2135,0.5782,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G006,no_bg_removal,3,8810,0.5778,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G006,no_bg_removal,4,51489,0.5738,Denizen Men Beige & Blue Check Shirt,Shirts,Beige,top,Men,False
+G006,no_bg_removal,5,48372,0.5701,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G006,no_trimming,1,49963,0.6527,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G006,no_trimming,2,12592,0.6497,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G006,no_trimming,3,48372,0.6439,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G006,no_trimming,4,48370,0.6421,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G006,no_trimming,5,2136,0.636,Basics Men Blue & White Slim Fit Checked Shirt,Shirts,Navy Blue,top,Men,False
+G006,no_group_filter,1,18196,0.6564,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G006,no_group_filter,2,3910,0.652,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G006,no_group_filter,3,11282,0.6478,Wrangler Men Blue Texas Jeans,Jeans,Blue,trousers,Men,False
+G006,no_group_filter,4,49963,0.6448,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G006,no_group_filter,5,12592,0.6446,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G006,no_kids_filter,1,38942,0.6634,Gini and Jony Boys Check White Shirt,Shirts,White,top,Boys,True
+G006,no_kids_filter,2,27213,0.6616,Doodle Kids Boy Check Blue Shirt,Shirts,Blue,top,Men,True
+G006,no_kids_filter,3,43582,0.6599,Gini and Jony Boys White Check Shirt,Shirts,White,top,Boys,True
+G006,no_kids_filter,4,4972,0.6596,Gini and Jony Boy's Kangaroo Green White Kidswear,Shirts,Green,top,Men,True
+G006,no_kids_filter,5,31096,0.6594,Palm Tree Boys Check Green Shirt,Shirts,Green,top,Boys,True
+G006,image_only,1,49963,0.7795,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G006,image_only,2,12592,0.7452,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G006,image_only,3,47281,0.7416,Myntra Men Pack of 3 T-shirts,Tshirts,Yellow,top,Men,False
+G006,image_only,4,19114,0.7411,Campbell Men Pack of 3 T-Shirts,Tshirts,White,top,Men,False
+G006,image_only,5,38579,0.7406,Nike Men Blue RF Blue T-shirt,Tshirts,Blue,top,Men,False
+G007,full,1,48370,0.6063,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G007,full,2,48372,0.5898,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G007,full,3,46395,0.5835,ADIDAS Men Blue & White Check Shirt,Shirts,Blue,top,Men,False
+G007,full,4,20018,0.583,United Colors of Benetton Men Black Check Shirt,Shirts,Black,top,Men,False
+G007,full,5,51489,0.5818,Denizen Men Beige & Blue Check Shirt,Shirts,Beige,top,Men,False
+G007,no_bg_removal,1,48370,0.5566,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G007,no_bg_removal,2,48372,0.5551,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G007,no_bg_removal,3,8810,0.5519,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G007,no_bg_removal,4,22801,0.5463,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G007,no_bg_removal,5,59132,0.542,Just Natural Men Black Reversible Jacket,Jackets,Black,top,Men,False
+G007,no_trimming,1,48370,0.6191,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G007,no_trimming,2,48372,0.6081,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G007,no_trimming,3,46395,0.5962,ADIDAS Men Blue & White Check Shirt,Shirts,Blue,top,Men,False
+G007,no_trimming,4,59132,0.5928,Just Natural Men Black Reversible Jacket,Jackets,Black,top,Men,False
+G007,no_trimming,5,20018,0.5926,United Colors of Benetton Men Black Check Shirt,Shirts,Black,top,Men,False
+G007,no_group_filter,1,18196,0.6326,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G007,no_group_filter,2,31668,0.6119,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G007,no_group_filter,3,9894,0.6108,Indian Terrain Men Sid Black Trousers,Trousers,Black,trousers,Men,False
+G007,no_group_filter,4,11315,0.6105,United Colors of Benetton Women Washed Blue Jeans,Jeans,Blue,trousers,Women,False
+G007,no_group_filter,5,48370,0.6063,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G007,no_kids_filter,1,48370,0.6063,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G007,no_kids_filter,2,27213,0.5979,Doodle Kids Boy Check Blue Shirt,Shirts,Blue,top,Men,True
+G007,no_kids_filter,3,35439,0.5935,Doodle Boys Check Black Shirt,Shirts,Black,top,Boys,True
+G007,no_kids_filter,4,5447,0.593,Ant Kids Boy's Anytime Check Black Shirt Kidswear,Shirts,Black,top,Boys,True
+G007,no_kids_filter,5,43582,0.5916,Gini and Jony Boys White Check Shirt,Shirts,White,top,Boys,True
+G007,image_only,1,49963,0.672,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G007,image_only,2,12594,0.6557,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G007,image_only,3,12592,0.653,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G007,image_only,4,28537,0.6529,Nike Men Challenger Black T-shirt,Tshirts,Black,top,Men,False
+G007,image_only,5,15627,0.6494,Nike Men AS Squad FT PO Hoody Graph Grey Sweatshirts,Sweatshirts,Grey,top,Men,False
+G008,full,1,12601,0.5442,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G008,full,2,18509,0.5385,C Vox Men Bubble 1344 Black Jacket,Jackets,Black,top,Men,False
+G008,full,3,17899,0.5327,Nike Men Casual Black Jacket,Jackets,Black,top,Men,False
+G008,full,4,17898,0.5316,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G008,full,5,52028,0.5273,Just Natural Unisex Brown Rain Jacket,Rain Jacket,Brown,top,Unisex,False
+G008,no_bg_removal,1,48372,0.5404,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G008,no_bg_removal,2,48370,0.5393,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G008,no_bg_removal,3,22801,0.536,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G008,no_bg_removal,4,59106,0.5317,Just Natural Men Black Jacket,Jackets,Black,top,Men,False
+G008,no_bg_removal,5,59133,0.5294,Just Natural Men Brown Reversible Jacket,Jackets,Brown,top,Men,False
+G008,no_trimming,1,12601,0.5375,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G008,no_trimming,2,18509,0.5308,C Vox Men Bubble 1344 Black Jacket,Jackets,Black,top,Men,False
+G008,no_trimming,3,22801,0.5223,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G008,no_trimming,4,48372,0.5205,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G008,no_trimming,5,2135,0.5183,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G008,no_group_filter,1,18196,0.5745,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G008,no_group_filter,2,31668,0.5657,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G008,no_group_filter,3,3907,0.56,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G008,no_group_filter,4,31474,0.5542,Black Coffee  Brown Formal Trousers,Trousers,Brown,trousers,Men,False
+G008,no_group_filter,5,16801,0.5503,Highlander Men Solid Olive Trouser,Trousers,Olive,trousers,Men,False
+G008,no_kids_filter,1,4877,0.5724,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G008,no_kids_filter,2,4876,0.5515,Levis Kids Boy's Dean White Black Teens Kidswear,Tshirts,White,top,Men,True
+G008,no_kids_filter,3,35450,0.5501,Doodle Girls Printed White Top,Tops,White,top,Girls,True
+G008,no_kids_filter,4,12601,0.5442,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G008,no_kids_filter,5,5414,0.5437,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G008,image_only,1,12601,0.6133,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G008,image_only,2,12594,0.6001,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G008,image_only,3,30626,0.5853,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G008,image_only,4,28502,0.5833,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G008,image_only,5,28537,0.5825,Nike Men Challenger Black T-shirt,Tshirts,Black,top,Men,False
+G009,full,1,31443,0.6156,Nike Women Football Red Jacket,Jackets,Red,top,Women,False
+G009,full,2,31451,0.6063,Nike Men Running Red Jersey,Tshirts,Red,top,Men,False
+G009,full,3,17897,0.605,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G009,full,4,28540,0.6004,Nike Men Hurricane Vapor Red Jacket,Jackets,Red,top,Men,False
+G009,full,5,58158,0.5977,Latin Quarters Women Maroon Shrug,Shrug,Maroon,top,Women,False
+G009,no_bg_removal,1,8810,0.5563,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G009,no_bg_removal,2,22801,0.5534,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G009,no_bg_removal,3,2101,0.5515,Lee Men Check Mason Blue Shirt,Shirts,Blue,top,Men,False
+G009,no_bg_removal,4,2135,0.5512,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G009,no_bg_removal,5,48370,0.55,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G009,no_trimming,1,31443,0.6276,Nike Women Football Red Jacket,Jackets,Red,top,Women,False
+G009,no_trimming,2,17897,0.6182,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G009,no_trimming,3,31451,0.6131,Nike Men Running Red Jersey,Tshirts,Red,top,Men,False
+G009,no_trimming,4,28540,0.6099,Nike Men Hurricane Vapor Red Jacket,Jackets,Red,top,Men,False
+G009,no_trimming,5,28502,0.6059,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G009,no_group_filter,1,3907,0.644,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G009,no_group_filter,2,23303,0.6366,W Women Solid Maroon Leggings,Leggings,Maroon,trousers,Women,False
+G009,no_group_filter,3,8951,0.6349,Indigo Nation Men ID Yarn Dyed Black Trousers,Trousers,Black,trousers,Men,False
+G009,no_group_filter,4,47042,0.6275,Shree Women Maroon Jodhpuri Salwar,Salwar,Maroon,trousers,Women,False
+G009,no_group_filter,5,18196,0.6214,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G009,no_kids_filter,1,13266,0.6395,Palm Tree Kids Girls Printed Maroon Tops,Tops,Maroon,top,Women,True
+G009,no_kids_filter,2,34050,0.6321,Gini and Jony Boys Maroon Shirt,Shirts,Maroon,top,Boys,True
+G009,no_kids_filter,3,36200,0.6224,Gini Jony Boys Printed Red Jacket,Jackets,Red,top,Boys,True
+G009,no_kids_filter,4,27221,0.6207,Doodle Kids Girl Striped Pink Top,Tops,Pink,top,Women,True
+G009,no_kids_filter,5,31443,0.6156,Nike Women Football Red Jacket,Jackets,Red,top,Women,False
+G009,image_only,1,12601,0.6928,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G009,image_only,2,47281,0.687,Myntra Men Pack of 3 T-shirts,Tshirts,Yellow,top,Men,False
+G009,image_only,3,49963,0.6862,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G009,image_only,4,31451,0.6858,Nike Men Running Red Jersey,Tshirts,Red,top,Men,False
+G009,image_only,5,28502,0.6793,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G010,full,1,31443,0.6279,Nike Women Football Red Jacket,Jackets,Red,top,Women,False
+G010,full,2,17897,0.6262,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G010,full,3,17898,0.6207,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G010,full,4,19337,0.6183,United Colors of Benetton Men Stripes Black Jacket,Jackets,Black,top,Men,False
+G010,full,5,28540,0.6091,Nike Men Hurricane Vapor Red Jacket,Jackets,Red,top,Men,False
+G010,no_bg_removal,1,2135,0.5342,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G010,no_bg_removal,2,38974,0.533,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G010,no_bg_removal,3,48370,0.5323,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G010,no_bg_removal,4,48372,0.5287,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G010,no_bg_removal,5,12587,0.5249,Tantra Unisex Printed Brown Tshirts,Tshirts,Brown,top,Unisex,False
+G010,no_trimming,1,17897,0.5875,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G010,no_trimming,2,19337,0.5854,United Colors of Benetton Men Stripes Black Jacket,Jackets,Black,top,Men,False
+G010,no_trimming,3,31443,0.5811,Nike Women Football Red Jacket,Jackets,Red,top,Women,False
+G010,no_trimming,4,17898,0.5796,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G010,no_trimming,5,28502,0.5733,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G010,no_group_filter,1,8951,0.6451,Indigo Nation Men ID Yarn Dyed Black Trousers,Trousers,Black,trousers,Men,False
+G010,no_group_filter,2,3907,0.6425,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G010,no_group_filter,3,14121,0.6298,Flying Machine Washed Blue Jeans,Jeans,Blue,trousers,Men,False
+G010,no_group_filter,4,31443,0.6279,Nike Women Football Red Jacket,Jackets,Red,top,Women,False
+G010,no_group_filter,5,23303,0.6264,W Women Solid Maroon Leggings,Leggings,Maroon,trousers,Women,False
+G010,no_kids_filter,1,13266,0.6341,Palm Tree Kids Girls Printed Maroon Tops,Tops,Maroon,top,Women,True
+G010,no_kids_filter,2,34050,0.6308,Gini and Jony Boys Maroon Shirt,Shirts,Maroon,top,Boys,True
+G010,no_kids_filter,3,36200,0.6285,Gini Jony Boys Printed Red Jacket,Jackets,Red,top,Boys,True
+G010,no_kids_filter,4,31443,0.6279,Nike Women Football Red Jacket,Jackets,Red,top,Women,False
+G010,no_kids_filter,5,17897,0.6262,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G010,image_only,1,28502,0.7154,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G010,image_only,2,31443,0.7086,Nike Women Football Red Jacket,Jackets,Red,top,Women,False
+G010,image_only,3,49963,0.7076,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G010,image_only,4,47281,0.7002,Myntra Men Pack of 3 T-shirts,Tshirts,Yellow,top,Men,False
+G010,image_only,5,17897,0.6996,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G011,full,1,46395,0.5875,ADIDAS Men Blue & White Check Shirt,Shirts,Blue,top,Men,False
+G011,full,2,13994,0.5866,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G011,full,3,17904,0.5801,Nike Men Football Soccer Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G011,full,4,49963,0.5787,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G011,full,5,46394,0.5785,ADIDAS Men Blue & Black Check Shirt,Shirts,Blue,top,Men,False
+G011,no_bg_removal,1,59132,0.5647,Just Natural Men Black Reversible Jacket,Jackets,Black,top,Men,False
+G011,no_bg_removal,2,48370,0.5593,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G011,no_bg_removal,3,8810,0.5555,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G011,no_bg_removal,4,48372,0.5509,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G011,no_bg_removal,5,7156,0.5446,Scullers Men Black Check Shirt,Shirts,Black,top,Men,False
+G011,no_trimming,1,59132,0.5522,Just Natural Men Black Reversible Jacket,Jackets,Black,top,Men,False
+G011,no_trimming,2,46395,0.5503,ADIDAS Men Blue & White Check Shirt,Shirts,Blue,top,Men,False
+G011,no_trimming,3,46394,0.5468,ADIDAS Men Blue & Black Check Shirt,Shirts,Blue,top,Men,False
+G011,no_trimming,4,22801,0.5461,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G011,no_trimming,5,12047,0.5451,Spykar Men Check Blue Shirts,Shirts,Blue,top,Men,False
+G011,no_group_filter,1,18196,0.6216,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G011,no_group_filter,2,11315,0.6074,United Colors of Benetton Women Washed Blue Jeans,Jeans,Blue,trousers,Women,False
+G011,no_group_filter,3,24199,0.6035,Deni Yo Men Slim Fit Blue Jeans,Jeans,Blue,trousers,Men,False
+G011,no_group_filter,4,9894,0.6032,Indian Terrain Men Sid Black Trousers,Trousers,Black,trousers,Men,False
+G011,no_group_filter,5,31668,0.5997,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G011,no_kids_filter,1,5414,0.6333,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G011,no_kids_filter,2,8330,0.6094,Doodle Boy's Car Print White Green Blue Kidswear,Tshirts,White,top,Boys,True
+G011,no_kids_filter,3,38868,0.605,Allen Solly Kids Girls Mock Layered Grey Top,Tops,Grey,top,Girls,True
+G011,no_kids_filter,4,30720,0.6,Fabindia Boys Printed Blue Kurta,Kurtas,Blue,top,Boys,True
+G011,no_kids_filter,5,34683,0.5975,Allen Solly Kids Boys Red T-shirt,Tshirts,Red,top,Boys,True
+G011,image_only,1,49963,0.6735,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G011,image_only,2,28537,0.6617,Nike Men Challenger Black T-shirt,Tshirts,Black,top,Men,False
+G011,image_only,3,7583,0.6606,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G011,image_only,4,30626,0.6586,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G011,image_only,5,22640,0.6573,Nike Men Printed Navy Blue T-shirt,Tshirts,Navy Blue,top,Men,False
+G012,full,1,17898,0.6525,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G012,full,2,52028,0.6476,Just Natural Unisex Brown Rain Jacket,Rain Jacket,Brown,top,Unisex,False
+G012,full,3,18201,0.6412,Nike Men Casual Olive Jacket,Jackets,Olive,top,Men,False
+G012,full,4,51333,0.64,Wildcraft Men Beige Wind Cheater Jackets,Jackets,Beige,top,Men,False
+G012,full,5,17897,0.6381,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G012,no_bg_removal,1,57107,0.5704,Elle Women Green Essentials Top,Tops,Olive,top,Women,False
+G012,no_bg_removal,2,17151,0.5579,U.S. Polo Assn. Men Solid Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G012,no_bg_removal,3,8580,0.5564,Scullers Men  Grey Waistcoat,Waistcoat,Grey,top,Men,False
+G012,no_bg_removal,4,38974,0.5539,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G012,no_bg_removal,5,25849,0.5539,Diva Women Printed Black Kurta,Kurtas,Black,top,Women,False
+G012,no_trimming,1,17898,0.6525,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G012,no_trimming,2,52028,0.6476,Just Natural Unisex Brown Rain Jacket,Rain Jacket,Brown,top,Unisex,False
+G012,no_trimming,3,18201,0.6412,Nike Men Casual Olive Jacket,Jackets,Olive,top,Men,False
+G012,no_trimming,4,51333,0.64,Wildcraft Men Beige Wind Cheater Jackets,Jackets,Beige,top,Men,False
+G012,no_trimming,5,17897,0.6381,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G012,no_group_filter,1,17898,0.6525,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G012,no_group_filter,2,11262,0.6511,Indigo Nation Men TR Yarn Dyed Beige Trousers,Trousers,Beige,trousers,Men,False
+G012,no_group_filter,3,52028,0.6476,Just Natural Unisex Brown Rain Jacket,Rain Jacket,Brown,top,Unisex,False
+G012,no_group_filter,4,31668,0.6448,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G012,no_group_filter,5,18201,0.6412,Nike Men Casual Olive Jacket,Jackets,Olive,top,Men,False
+G012,no_kids_filter,1,17898,0.6525,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G012,no_kids_filter,2,52028,0.6476,Just Natural Unisex Brown Rain Jacket,Rain Jacket,Brown,top,Unisex,False
+G012,no_kids_filter,3,18201,0.6412,Nike Men Casual Olive Jacket,Jackets,Olive,top,Men,False
+G012,no_kids_filter,4,51333,0.64,Wildcraft Men Beige Wind Cheater Jackets,Jackets,Beige,top,Men,False
+G012,no_kids_filter,5,17897,0.6381,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G012,image_only,1,17898,0.7293,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G012,image_only,2,13994,0.7167,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G012,image_only,3,17897,0.71,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G012,image_only,4,17899,0.7092,Nike Men Casual Black Jacket,Jackets,Black,top,Men,False
+G012,image_only,5,15627,0.7075,Nike Men AS Squad FT PO Hoody Graph Grey Sweatshirts,Sweatshirts,Grey,top,Men,False
+G013,full,1,12807,0.7143,Nike Women Hood Pink Jackets,Jackets,Pink,top,Women,False
+G013,full,2,39405,0.7046,U.S. Polo Assn. Men Lavender & White Striped Linen Tailored Fit Smart Casual Shirt,Shirts,Lavender,top,Men,False
+G013,full,3,22609,0.6881,Nike Women Pink Sweatshirts,Sweatshirts,Pink,top,Women,False
+G013,full,4,57120,0.6876,Elle Women Peach Vintage Top,Tops,Peach,top,Women,False
+G013,full,5,10777,0.6827,Nike Women Hooded Purple Jacket,Jackets,Purple,top,Women,False
+G013,no_bg_removal,1,12586,0.6254,Tantra Unisex Printed Pink Tshirts,Tshirts,Pink,top,Unisex,False
+G013,no_bg_removal,2,46411,0.6178,ADIDAS Men Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G013,no_bg_removal,3,39405,0.6113,U.S. Polo Assn. Men Lavender & White Striped Linen Tailored Fit Smart Casual Shirt,Shirts,Lavender,top,Men,False
+G013,no_bg_removal,4,7583,0.6111,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G013,no_bg_removal,5,15318,0.6084,Nike Men Printed White Sweatshirts,Sweatshirts,White,top,Men,False
+G013,no_trimming,1,12807,0.7201,Nike Women Hood Pink Jackets,Jackets,Pink,top,Women,False
+G013,no_trimming,2,39405,0.7144,U.S. Polo Assn. Men Lavender & White Striped Linen Tailored Fit Smart Casual Shirt,Shirts,Lavender,top,Men,False
+G013,no_trimming,3,22609,0.695,Nike Women Pink Sweatshirts,Sweatshirts,Pink,top,Women,False
+G013,no_trimming,4,57120,0.694,Elle Women Peach Vintage Top,Tops,Peach,top,Women,False
+G013,no_trimming,5,10777,0.6905,Nike Women Hooded Purple Jacket,Jackets,Purple,top,Women,False
+G013,no_group_filter,1,12807,0.7143,Nike Women Hood Pink Jackets,Jackets,Pink,top,Women,False
+G013,no_group_filter,2,39405,0.7046,U.S. Polo Assn. Men Lavender & White Striped Linen Tailored Fit Smart Casual Shirt,Shirts,Lavender,top,Men,False
+G013,no_group_filter,3,27939,0.7018,Jealous 21 Women Purple Magic Colour Jeans,Jeans,Purple,trousers,Women,False
+G013,no_group_filter,4,3909,0.6958,Urban Yoga Women Yoga Red Capri,Capris,Red,trousers,Women,False
+G013,no_group_filter,5,54059,0.6892,Myntra Women White Leggings,Leggings,White,trousers,Women,False
+G013,no_kids_filter,1,27221,0.7479,Doodle Kids Girl Striped Pink Top,Tops,Pink,top,Women,True
+G013,no_kids_filter,2,10677,0.7322,Doodle Girl Flap doodle angel Pink Tops,Tops,Pink,top,Women,True
+G013,no_kids_filter,3,3898,0.7292,Disney Kids Girl's Pink Pooh And Tree Kidswear,Tshirts,Pink,top,Girls,True
+G013,no_kids_filter,4,5006,0.7224,Gini and Jony Girl's Farica Green Kidswear,Tops,Green,top,Women,True
+G013,no_kids_filter,5,39847,0.7163,Gini and Jony Girls Printed Pink Top,Tops,Pink,top,Girls,True
+G013,image_only,1,49962,0.81,Hanes Men White Pack of 3 T-shirts,Tshirts,White,top,Men,False
+G013,image_only,2,12807,0.8054,Nike Women Hood Pink Jackets,Jackets,Pink,top,Women,False
+G013,image_only,3,49963,0.802,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G013,image_only,4,43080,0.7965,Nike Womens Moss Green Top,Tops,Green,top,Women,False
+G013,image_only,5,7583,0.7938,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G014,full,1,15318,0.6824,Nike Men Printed White Sweatshirts,Sweatshirts,White,top,Men,False
+G014,full,2,54937,0.6807,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G014,full,3,12586,0.6803,Tantra Unisex Printed Pink Tshirts,Tshirts,Pink,top,Unisex,False
+G014,full,4,1912,0.6754,Nike Mens Running White T-shirt,Tshirts,White,top,Men,False
+G014,full,5,7583,0.6681,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G014,no_bg_removal,1,54937,0.6277,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G014,no_bg_removal,2,7583,0.6206,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G014,no_bg_removal,3,20379,0.6193,Urban Yoga Women Printed Grey Sweatshirt,Sweatshirts,Grey,top,Women,False
+G014,no_bg_removal,4,48442,0.6059,French Connection Men White Printed T-shirt,Tshirts,White,top,Men,False
+G014,no_bg_removal,5,12591,0.6047,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G014,no_trimming,1,15318,0.684,Nike Men Printed White Sweatshirts,Sweatshirts,White,top,Men,False
+G014,no_trimming,2,12586,0.6809,Tantra Unisex Printed Pink Tshirts,Tshirts,Pink,top,Unisex,False
+G014,no_trimming,3,54937,0.6802,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G014,no_trimming,4,1912,0.6753,Nike Mens Running White T-shirt,Tshirts,White,top,Men,False
+G014,no_trimming,5,7583,0.6674,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G014,no_group_filter,1,15318,0.6824,Nike Men Printed White Sweatshirts,Sweatshirts,White,top,Men,False
+G014,no_group_filter,2,54937,0.6807,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G014,no_group_filter,3,12586,0.6803,Tantra Unisex Printed Pink Tshirts,Tshirts,Pink,top,Unisex,False
+G014,no_group_filter,4,1912,0.6754,Nike Mens Running White T-shirt,Tshirts,White,top,Men,False
+G014,no_group_filter,5,7583,0.6681,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G014,no_kids_filter,1,27221,0.6905,Doodle Kids Girl Striped Pink Top,Tops,Pink,top,Women,True
+G014,no_kids_filter,2,35446,0.6829,Doodle Girls Printed Peach Top,Tops,Peach,top,Girls,True
+G014,no_kids_filter,3,15318,0.6824,Nike Men Printed White Sweatshirts,Sweatshirts,White,top,Men,False
+G014,no_kids_filter,4,54937,0.6807,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G014,no_kids_filter,5,12586,0.6803,Tantra Unisex Printed Pink Tshirts,Tshirts,Pink,top,Unisex,False
+G014,image_only,1,7583,0.7816,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G014,image_only,2,30626,0.7705,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G014,image_only,3,28558,0.7653,Nike Men Blow up White T-shirt,Tshirts,White,top,Men,False
+G014,image_only,4,3451,0.7641,ADIDAS Men's Delhi Daredevils Graphic White T-shirt,Tshirts,White,top,Men,False
+G014,image_only,5,1912,0.7628,Nike Mens Running White T-shirt,Tshirts,White,top,Men,False
+G015,full,1,48370,0.5757,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G015,full,2,48372,0.5525,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G015,full,3,20018,0.5515,United Colors of Benetton Men Black Check Shirt,Shirts,Black,top,Men,False
+G015,full,4,13994,0.5482,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G015,full,5,28819,0.5475,Denizen Men Check Green Shirt,Shirts,Green,top,Men,False
+G015,no_bg_removal,1,48370,0.5403,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G015,no_bg_removal,2,59132,0.5375,Just Natural Men Black Reversible Jacket,Jackets,Black,top,Men,False
+G015,no_bg_removal,3,8810,0.5365,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G015,no_bg_removal,4,48372,0.5359,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G015,no_bg_removal,5,22801,0.5326,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G015,no_trimming,1,48370,0.592,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G015,no_trimming,2,48372,0.578,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G015,no_trimming,3,59132,0.5684,Just Natural Men Black Reversible Jacket,Jackets,Black,top,Men,False
+G015,no_trimming,4,20018,0.5647,United Colors of Benetton Men Black Check Shirt,Shirts,Black,top,Men,False
+G015,no_trimming,5,46395,0.5646,ADIDAS Men Blue & White Check Shirt,Shirts,Blue,top,Men,False
+G015,no_group_filter,1,18196,0.6052,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G015,no_group_filter,2,11315,0.5884,United Colors of Benetton Women Washed Blue Jeans,Jeans,Blue,trousers,Women,False
+G015,no_group_filter,3,31668,0.583,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G015,no_group_filter,4,9894,0.5803,Indian Terrain Men Sid Black Trousers,Trousers,Black,trousers,Men,False
+G015,no_group_filter,5,3910,0.5793,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G015,no_kids_filter,1,48370,0.5757,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G015,no_kids_filter,2,43582,0.5651,Gini and Jony Boys White Check Shirt,Shirts,White,top,Boys,True
+G015,no_kids_filter,3,27213,0.5636,Doodle Kids Boy Check Blue Shirt,Shirts,Blue,top,Men,True
+G015,no_kids_filter,4,4877,0.5628,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G015,no_kids_filter,5,5414,0.5627,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G015,image_only,1,12594,0.6271,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G015,image_only,2,49963,0.6228,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G015,image_only,3,28537,0.6213,Nike Men Challenger Black T-shirt,Tshirts,Black,top,Men,False
+G015,image_only,4,15627,0.6182,Nike Men AS Squad FT PO Hoody Graph Grey Sweatshirts,Sweatshirts,Grey,top,Men,False
+G015,image_only,5,12601,0.6107,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G016,full,1,57895,0.7123,Femella Women Pink Top,Shirts,Pink,top,Women,False
+G016,full,2,37918,0.7047,Mineral Women Floral Multi Coloured Top,Tops,Multi,top,Women,False
+G016,full,3,58015,0.6985,Latin Quarters Women Pink Printed Top,Tops,White,top,Women,False
+G016,full,4,54694,0.6977,Shree Women Purple Printed Kurta,Kurtas,Purple,top,Women,False
+G016,full,5,54710,0.6959,Shree Women Orange Printed Kurta,Kurtas,Orange,top,Women,False
+G016,no_bg_removal,1,2135,0.5732,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G016,no_bg_removal,2,22801,0.5731,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G016,no_bg_removal,3,6061,0.5725,UCB Men's Roundneck With Big Print White T-shirt,Tshirts,White,top,Men,False
+G016,no_bg_removal,4,8583,0.5695,Scullers Men Dark Grey Waistcoat,Waistcoat,Grey,top,Men,False
+G016,no_bg_removal,5,7583,0.569,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G016,no_trimming,1,31443,0.738,Nike Women Football Red Jacket,Jackets,Red,top,Women,False
+G016,no_trimming,2,28540,0.7313,Nike Men Hurricane Vapor Red Jacket,Jackets,Red,top,Men,False
+G016,no_trimming,3,10025,0.7132,Nike Women As Element Ja Pink T-Shirt,Tshirts,Pink,top,Women,False
+G016,no_trimming,4,12807,0.7074,Nike Women Hood Pink Jackets,Jackets,Pink,top,Women,False
+G016,no_trimming,5,47281,0.7025,Myntra Men Pack of 3 T-shirts,Tshirts,Yellow,top,Men,False
+G016,no_group_filter,1,57895,0.7123,Femella Women Pink Top,Shirts,Pink,top,Women,False
+G016,no_group_filter,2,54059,0.7086,Myntra Women White Leggings,Leggings,White,trousers,Women,False
+G016,no_group_filter,3,49757,0.7057,Vishudh Maroon Leggings,Leggings,Maroon,trousers,Women,False
+G016,no_group_filter,4,37918,0.7047,Mineral Women Floral Multi Coloured Top,Tops,Multi,top,Women,False
+G016,no_group_filter,5,49759,0.7009,Vishudh Red Leggings,Leggings,Red,trousers,Women,False
+G016,no_kids_filter,1,33487,0.7233,Doodle Kids Boy Check Red Shirt,Shirts,Red,top,Men,True
+G016,no_kids_filter,2,34110,0.7229,Doodle Girls Printed Red Top,Tops,Red,top,Girls,True
+G016,no_kids_filter,3,30722,0.7153,Fabindia Boys Printed Maroon Kurta,Kurtas,Maroon,top,Boys,True
+G016,no_kids_filter,4,31175,0.7153,Gini and Jony Girls Purple Top,Tops,Magenta,top,Girls,True
+G016,no_kids_filter,5,57895,0.7123,Femella Women Pink Top,Shirts,Pink,top,Women,False
+G016,image_only,1,49963,0.8009,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G016,image_only,2,43080,0.7827,Nike Womens Moss Green Top,Tops,Green,top,Women,False
+G016,image_only,3,49962,0.7817,Hanes Men White Pack of 3 T-shirts,Tshirts,White,top,Men,False
+G016,image_only,4,43079,0.7803,Nike Womens White Top,Tops,White,top,Women,False
+G016,image_only,5,47285,0.7664,Myntra Women Pack of 3 T-shirts,Tshirts,Peach,top,Women,False
+G017,full,1,12586,0.5932,Tantra Unisex Printed Pink Tshirts,Tshirts,Pink,top,Unisex,False
+G017,full,2,5845,0.5899,Puma Men's Summer Graphic White T-shirt,Tshirts,White,top,Men,False
+G017,full,3,39405,0.5863,U.S. Polo Assn. Men Lavender & White Striped Linen Tailored Fit Smart Casual Shirt,Shirts,Lavender,top,Men,False
+G017,full,4,12601,0.5813,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G017,full,5,12807,0.581,Nike Women Hood Pink Jackets,Jackets,Pink,top,Women,False
+G017,no_bg_removal,1,2135,0.602,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G017,no_bg_removal,2,22801,0.5909,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G017,no_bg_removal,3,2134,0.5864,Basics Men Purple Slim Fit Checked Shirt,Shirts,Purple,top,Men,False
+G017,no_bg_removal,4,48372,0.5845,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G017,no_bg_removal,5,2131,0.5841,Basics Men Blue Slim Fit Checked Shirt,Shirts,Blue,top,Men,False
+G017,no_trimming,1,12586,0.6047,Tantra Unisex Printed Pink Tshirts,Tshirts,Pink,top,Unisex,False
+G017,no_trimming,2,5845,0.598,Puma Men's Summer Graphic White T-shirt,Tshirts,White,top,Men,False
+G017,no_trimming,3,39405,0.5967,U.S. Polo Assn. Men Lavender & White Striped Linen Tailored Fit Smart Casual Shirt,Shirts,Lavender,top,Men,False
+G017,no_trimming,4,12807,0.5923,Nike Women Hood Pink Jackets,Jackets,Pink,top,Women,False
+G017,no_trimming,5,12601,0.5901,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G017,no_group_filter,1,3909,0.5998,Urban Yoga Women Yoga Red Capri,Capris,Red,trousers,Women,False
+G017,no_group_filter,2,15344,0.5946,Nike Women Solid Black Tracksuits,Tracksuits,Black,trousers,Women,False
+G017,no_group_filter,3,3907,0.5934,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G017,no_group_filter,4,12586,0.5932,Tantra Unisex Printed Pink Tshirts,Tshirts,Pink,top,Unisex,False
+G017,no_group_filter,5,5845,0.5899,Puma Men's Summer Graphic White T-shirt,Tshirts,White,top,Men,False
+G017,no_kids_filter,1,4877,0.6443,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G017,no_kids_filter,2,27221,0.6223,Doodle Kids Girl Striped Pink Top,Tops,Pink,top,Women,True
+G017,no_kids_filter,3,35446,0.6161,Doodle Girls Printed Peach Top,Tops,Peach,top,Girls,True
+G017,no_kids_filter,4,5414,0.614,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G017,no_kids_filter,5,10677,0.6057,Doodle Girl Flap doodle angel Pink Tops,Tops,Pink,top,Women,True
+G017,image_only,1,5845,0.6813,Puma Men's Summer Graphic White T-shirt,Tshirts,White,top,Men,False
+G017,image_only,2,12594,0.6803,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G017,image_only,3,12601,0.6798,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G017,image_only,4,12585,0.6778,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G017,image_only,5,17906,0.6725,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G018,full,1,31451,0.6556,Nike Men Running Red Jersey,Tshirts,Red,top,Men,False
+G018,full,2,47281,0.6508,Myntra Men Pack of 3 T-shirts,Tshirts,Yellow,top,Men,False
+G018,full,3,32625,0.6383,Nike Men Miler Red T-shirt,Tshirts,Red,top,Men,False
+G018,full,4,22625,0.6356,Nike Men Solid Black Sweater,Sweaters,Black,top,Men,False
+G018,full,5,49963,0.6319,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G018,no_bg_removal,1,48372,0.5847,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G018,no_bg_removal,2,48370,0.5804,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G018,no_bg_removal,3,2135,0.5748,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G018,no_bg_removal,4,58158,0.5748,Latin Quarters Women Maroon Shrug,Shrug,Maroon,top,Women,False
+G018,no_bg_removal,5,8810,0.5739,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G018,no_trimming,1,31451,0.6597,Nike Men Running Red Jersey,Tshirts,Red,top,Men,False
+G018,no_trimming,2,47281,0.6569,Myntra Men Pack of 3 T-shirts,Tshirts,Yellow,top,Men,False
+G018,no_trimming,3,32625,0.6398,Nike Men Miler Red T-shirt,Tshirts,Red,top,Men,False
+G018,no_trimming,4,22625,0.6392,Nike Men Solid Black Sweater,Sweaters,Black,top,Men,False
+G018,no_trimming,5,49963,0.636,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G018,no_group_filter,1,3907,0.658,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G018,no_group_filter,2,31451,0.6556,Nike Men Running Red Jersey,Tshirts,Red,top,Men,False
+G018,no_group_filter,3,47281,0.6508,Myntra Men Pack of 3 T-shirts,Tshirts,Yellow,top,Men,False
+G018,no_group_filter,4,32625,0.6383,Nike Men Miler Red T-shirt,Tshirts,Red,top,Men,False
+G018,no_group_filter,5,23303,0.6378,W Women Solid Maroon Leggings,Leggings,Maroon,trousers,Women,False
+G018,no_kids_filter,1,13266,0.6767,Palm Tree Kids Girls Printed Maroon Tops,Tops,Maroon,top,Women,True
+G018,no_kids_filter,2,34050,0.6753,Gini and Jony Boys Maroon Shirt,Shirts,Maroon,top,Boys,True
+G018,no_kids_filter,3,31118,0.6613,Gini and Jony Girls Red Top,Tops,Red,top,Girls,True
+G018,no_kids_filter,4,31451,0.6556,Nike Men Running Red Jersey,Tshirts,Red,top,Men,False
+G018,no_kids_filter,5,47281,0.6508,Myntra Men Pack of 3 T-shirts,Tshirts,Yellow,top,Men,False
+G018,image_only,1,47281,0.756,Myntra Men Pack of 3 T-shirts,Tshirts,Yellow,top,Men,False
+G018,image_only,2,31451,0.7493,Nike Men Running Red Jersey,Tshirts,Red,top,Men,False
+G018,image_only,3,49963,0.7476,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G018,image_only,4,22596,0.7403,Nike Men Red T-shirt,Tshirts,Red,top,Men,False
+G018,image_only,5,22616,0.7387,Nike Men Red T-shirt,Tshirts,Red,top,Men,False
+G019,full,1,31668,0.733,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G019,full,2,8885,0.732,Scullers Men Scul Green Trousers,Trousers,Green,trousers,Men,False
+G019,full,3,3918,0.7301,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G019,full,4,8905,0.7269,Indigo Nation Men Textura Brown Trousers,Trousers,Brown,trousers,Men,False
+G019,full,5,8844,0.7261,Scullers Men Scul Brown Trousers,Trousers,Brown,trousers,Men,False
+G019,no_bg_removal,1,48388,0.6835,French Connection Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G019,no_bg_removal,2,8843,0.6749,Scullers Men Scul Beige Trousers,Trousers,Beige,trousers,Men,False
+G019,no_bg_removal,3,26821,0.6719,Highlander Men Brown Trousers,Trousers,Brown,trousers,Men,False
+G019,no_bg_removal,4,51482,0.6705,Denizen Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G019,no_bg_removal,5,8844,0.6697,Scullers Men Scul Brown Trousers,Trousers,Brown,trousers,Men,False
+G019,no_trimming,1,31668,0.733,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G019,no_trimming,2,8885,0.732,Scullers Men Scul Green Trousers,Trousers,Green,trousers,Men,False
+G019,no_trimming,3,3918,0.7301,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G019,no_trimming,4,8905,0.7269,Indigo Nation Men Textura Brown Trousers,Trousers,Brown,trousers,Men,False
+G019,no_trimming,5,8844,0.7261,Scullers Men Scul Brown Trousers,Trousers,Brown,trousers,Men,False
+G019,no_group_filter,1,31668,0.733,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G019,no_group_filter,2,8885,0.732,Scullers Men Scul Green Trousers,Trousers,Green,trousers,Men,False
+G019,no_group_filter,3,3918,0.7301,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G019,no_group_filter,4,8905,0.7269,Indigo Nation Men Textura Brown Trousers,Trousers,Brown,trousers,Men,False
+G019,no_group_filter,5,8844,0.7261,Scullers Men Scul Brown Trousers,Trousers,Brown,trousers,Men,False
+G019,no_kids_filter,1,31668,0.733,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G019,no_kids_filter,2,8885,0.732,Scullers Men Scul Green Trousers,Trousers,Green,trousers,Men,False
+G019,no_kids_filter,3,3918,0.7301,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G019,no_kids_filter,4,8905,0.7269,Indigo Nation Men Textura Brown Trousers,Trousers,Brown,trousers,Men,False
+G019,no_kids_filter,5,8844,0.7261,Scullers Men Scul Brown Trousers,Trousers,Brown,trousers,Men,False
+G019,image_only,1,31668,0.8111,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G019,image_only,2,3918,0.8034,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G019,image_only,3,2590,0.8021,Tribord Women Breeches Blue Capri,Capris,Navy Blue,trousers,Women,False
+G019,image_only,4,3912,0.8012,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G019,image_only,5,8949,0.7973,Indigo Nation Men ID Printed Grey Trousers,Trousers,Grey,trousers,Men,False
+G020,full,1,12601,0.603,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G020,full,2,52028,0.5927,Just Natural Unisex Brown Rain Jacket,Rain Jacket,Brown,top,Unisex,False
+G020,full,3,12592,0.5919,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G020,full,4,25020,0.5881,Nike Men Poly Fleece Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G020,full,5,48370,0.5866,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G020,no_bg_removal,1,8810,0.5492,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G020,no_bg_removal,2,17899,0.5482,Nike Men Casual Black Jacket,Jackets,Black,top,Men,False
+G020,no_bg_removal,3,17154,0.5473,U.S. Polo Assn. Men Solid Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G020,no_bg_removal,4,22801,0.5464,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G020,no_bg_removal,5,7756,0.5432,Indigo Nation Men Indigo Black Grey Silver T-shirt,Tshirts,Black,top,Men,False
+G020,no_trimming,1,48370,0.5889,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G020,no_trimming,2,12601,0.5832,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G020,no_trimming,3,12592,0.5784,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G020,no_trimming,4,18509,0.5683,C Vox Men Bubble 1344 Black Jacket,Jackets,Black,top,Men,False
+G020,no_trimming,5,40009,0.5674,Park Avenue Men Black & Green Frame Sunglasses,Tunics,Green,top,Men,False
+G020,no_group_filter,1,31668,0.6191,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G020,no_group_filter,2,18196,0.6179,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G020,no_group_filter,3,16801,0.6039,Highlander Men Solid Olive Trouser,Trousers,Olive,trousers,Men,False
+G020,no_group_filter,4,12601,0.603,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G020,no_group_filter,5,3910,0.6023,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G020,no_kids_filter,1,4877,0.6206,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G020,no_kids_filter,2,12601,0.603,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G020,no_kids_filter,3,8334,0.5996,Doodle Boy's Touring Championship Green Black Kidswear,Tshirts,Green,top,Boys,True
+G020,no_kids_filter,4,43582,0.5982,Gini and Jony Boys White Check Shirt,Shirts,White,top,Boys,True
+G020,no_kids_filter,5,5414,0.5973,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G020,image_only,1,12601,0.6861,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G020,image_only,2,12594,0.6769,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G020,image_only,3,28537,0.6752,Nike Men Challenger Black T-shirt,Tshirts,Black,top,Men,False
+G020,image_only,4,12592,0.6682,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G020,image_only,5,49963,0.6677,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G021,full,1,10351,0.6496,United Colors of Benetton Women Check Skirt Grey Skirts,Skirts,Grey,skirt,Women,False
+G021,full,2,31454,0.6482,Nike Women Tennis Black Skirt,Skirts,Black,skirt,Women,False
+G021,full,3,10366,0.6405,United Colors of Benetton Women Solid Black Skirt,Skirts,Black,skirt,Women,False
+G021,full,4,57084,0.6375,Elle Women Blue Skirt,Skirts,Blue,skirt,Women,False
+G021,full,5,39725,0.6372,Arrow Woman Charcoal Skirt,Skirts,Charcoal,skirt,Women,False
+G021,no_bg_removal,1,10351,0.6658,United Colors of Benetton Women Check Skirt Grey Skirts,Skirts,Grey,skirt,Women,False
+G021,no_bg_removal,2,37208,0.6566,United Colors of Benetton Women Black Skirt,Skirts,Black,skirt,Women,False
+G021,no_bg_removal,3,10366,0.6544,United Colors of Benetton Women Solid Black Skirt,Skirts,Black,skirt,Women,False
+G021,no_bg_removal,4,30922,0.6518,Fabindia Women Printed Rust Skirt,Skirts,Rust,skirt,Women,False
+G021,no_bg_removal,5,57084,0.6514,Elle Women Blue Skirt,Skirts,Blue,skirt,Women,False
+G021,no_trimming,1,10351,0.6539,United Colors of Benetton Women Check Skirt Grey Skirts,Skirts,Grey,skirt,Women,False
+G021,no_trimming,2,31454,0.6529,Nike Women Tennis Black Skirt,Skirts,Black,skirt,Women,False
+G021,no_trimming,3,39725,0.6478,Arrow Woman Charcoal Skirt,Skirts,Charcoal,skirt,Women,False
+G021,no_trimming,4,10366,0.6462,United Colors of Benetton Women Solid Black Skirt,Skirts,Black,skirt,Women,False
+G021,no_trimming,5,57084,0.6449,Elle Women Blue Skirt,Skirts,Blue,skirt,Women,False
+G021,no_group_filter,1,3910,0.6598,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G021,no_group_filter,2,38571,0.6598,Nike Women Regular Grey Capris,Capris,Grey,trousers,Women,False
+G021,no_group_filter,3,57216,0.6544,Kraus Jeans Women Brown Shorts,Shorts,Brown,shorts,Women,False
+G021,no_group_filter,4,3912,0.6536,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G021,no_group_filter,5,40278,0.6526,Scullers Men Brown Trousers,Trousers,Brown,trousers,Men,False
+G021,no_kids_filter,1,13340,0.6776,Gini and Jony Kids Girls Solid Black Skirts,Skirts,Black,skirt,Women,True
+G021,no_kids_filter,2,29173,0.6716,United Colors of Benetton Kids Girls Printed Green Skirt,Skirts,Green,skirt,Girls,True
+G021,no_kids_filter,3,39330,0.671,Gini & Jony Girls White Skirt,Skirts,White,skirt,Girls,True
+G021,no_kids_filter,4,13339,0.6656,Gini and Jony Kids Girls Solid Black Skirts,Skirts,Black,skirt,Women,True
+G021,no_kids_filter,5,5575,0.6618,Ant Kids Girl's Green Kidswear,Skirts,Green,skirt,Girls,True
+G021,image_only,1,31454,0.7233,Nike Women Tennis Black Skirt,Skirts,Black,skirt,Women,False
+G021,image_only,2,13514,0.7189,Palm Tree Women Washed Blue Skirts,Skirts,Blue,skirt,Women,False
+G021,image_only,3,57084,0.6908,Elle Women Blue Skirt,Skirts,Blue,skirt,Women,False
+G021,image_only,4,10351,0.6872,United Colors of Benetton Women Check Skirt Grey Skirts,Skirts,Grey,skirt,Women,False
+G021,image_only,5,30922,0.6827,Fabindia Women Printed Rust Skirt,Skirts,Rust,skirt,Women,False
+G022,full,1,3912,0.6402,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G022,full,2,3918,0.6383,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G022,full,3,8885,0.6373,Scullers Men Scul Green Trousers,Trousers,Green,trousers,Men,False
+G022,full,4,26822,0.6348,Highlander Men Olive Trousers,Trousers,Olive,trousers,Men,False
+G022,full,5,3910,0.6342,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G022,no_bg_removal,1,8844,0.64,Scullers Men Scul Brown Trousers,Trousers,Brown,trousers,Men,False
+G022,no_bg_removal,2,26822,0.6339,Highlander Men Olive Trousers,Trousers,Olive,trousers,Men,False
+G022,no_bg_removal,3,9158,0.6328,Locomotive Men Cade Black Jeans,Jeans,Black,trousers,Men,False
+G022,no_bg_removal,4,8843,0.6315,Scullers Men Scul Beige Trousers,Trousers,Beige,trousers,Men,False
+G022,no_bg_removal,5,26820,0.6251,Highlander Men Navy Blue Trousers,Trousers,Navy Blue,trousers,Men,False
+G022,no_trimming,1,3912,0.6355,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G022,no_trimming,2,8885,0.6312,Scullers Men Scul Green Trousers,Trousers,Green,trousers,Men,False
+G022,no_trimming,3,3918,0.6307,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G022,no_trimming,4,26822,0.63,Highlander Men Olive Trousers,Trousers,Olive,trousers,Men,False
+G022,no_trimming,5,3910,0.6296,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G022,no_group_filter,1,3912,0.6402,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G022,no_group_filter,2,3918,0.6383,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G022,no_group_filter,3,8885,0.6373,Scullers Men Scul Green Trousers,Trousers,Green,trousers,Men,False
+G022,no_group_filter,4,26822,0.6348,Highlander Men Olive Trousers,Trousers,Olive,trousers,Men,False
+G022,no_group_filter,5,3910,0.6342,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G022,no_kids_filter,1,3912,0.6402,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G022,no_kids_filter,2,3918,0.6383,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G022,no_kids_filter,3,8885,0.6373,Scullers Men Scul Green Trousers,Trousers,Green,trousers,Men,False
+G022,no_kids_filter,4,26822,0.6348,Highlander Men Olive Trousers,Trousers,Olive,trousers,Men,False
+G022,no_kids_filter,5,3910,0.6342,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G022,image_only,1,3912,0.6977,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G022,image_only,2,3918,0.6851,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G022,image_only,3,3910,0.6785,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G022,image_only,4,31668,0.6727,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G022,image_only,5,9175,0.6705,Locomotive Men Banks Blue Jeans,Jeans,Blue,trousers,Men,False
+G023,full,1,22801,0.6167,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G023,full,2,8810,0.6043,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G023,full,3,12594,0.6005,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G023,full,4,11699,0.5958,Lee Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G023,full,5,2136,0.5956,Basics Men Blue & White Slim Fit Checked Shirt,Shirts,Navy Blue,top,Men,False
+G023,no_bg_removal,1,59132,0.5883,Just Natural Men Black Reversible Jacket,Jackets,Black,top,Men,False
+G023,no_bg_removal,2,8810,0.586,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G023,no_bg_removal,3,22801,0.5774,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G023,no_bg_removal,4,2136,0.5725,Basics Men Blue & White Slim Fit Checked Shirt,Shirts,Navy Blue,top,Men,False
+G023,no_bg_removal,5,48372,0.5706,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G023,no_trimming,1,22801,0.5974,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G023,no_trimming,2,8810,0.5856,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G023,no_trimming,3,59132,0.5819,Just Natural Men Black Reversible Jacket,Jackets,Black,top,Men,False
+G023,no_trimming,4,48372,0.5817,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G023,no_trimming,5,2136,0.579,Basics Men Blue & White Slim Fit Checked Shirt,Shirts,Navy Blue,top,Men,False
+G023,no_group_filter,1,1981,0.629,Puma Women's Island Green Shorts,Shorts,Green,shorts,Women,False
+G023,no_group_filter,2,18196,0.6281,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G023,no_group_filter,3,22801,0.6167,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G023,no_group_filter,4,56852,0.6148,John Players Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G023,no_group_filter,5,48388,0.6069,French Connection Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G023,no_kids_filter,1,5441,0.6252,Ant Kids Girl's Check Top Purple Kidswear,Tops,Purple,top,Girls,True
+G023,no_kids_filter,2,27213,0.6176,Doodle Kids Boy Check Blue Shirt,Shirts,Blue,top,Men,True
+G023,no_kids_filter,3,5414,0.6174,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G023,no_kids_filter,4,22801,0.6167,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G023,no_kids_filter,5,37222,0.6079,United Colors of Benetton Boys Check Navy Blue Shirt,Shirts,Navy Blue,top,Boys,True
+G023,image_only,1,12594,0.6645,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G023,image_only,2,12585,0.6465,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G023,image_only,3,12592,0.646,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G023,image_only,4,12601,0.6453,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G023,image_only,5,12591,0.6429,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G024,full,1,31474,0.6495,Black Coffee  Brown Formal Trousers,Trousers,Brown,trousers,Men,False
+G024,full,2,3908,0.6462,Urban Yoga Women's Fitted Yoga Blue Track Pant,Track Pants,Blue,trousers,Women,False
+G024,full,3,9158,0.6404,Locomotive Men Cade Black Jeans,Jeans,Black,trousers,Men,False
+G024,full,4,13109,0.6374,ADIDAS Men Pant Climalite Black Track Pants,Track Pants,Black,trousers,Men,False
+G024,full,5,48394,0.6372,French Connection Men Black Trousers,Trousers,Black,trousers,Men,False
+G024,no_bg_removal,1,31474,0.6265,Black Coffee  Brown Formal Trousers,Trousers,Brown,trousers,Men,False
+G024,no_bg_removal,2,48394,0.6094,French Connection Men Black Trousers,Trousers,Black,trousers,Men,False
+G024,no_bg_removal,3,9158,0.6027,Locomotive Men Cade Black Jeans,Jeans,Black,trousers,Men,False
+G024,no_bg_removal,4,48388,0.5966,French Connection Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G024,no_bg_removal,5,43422,0.5965,SPYKAR Men Blue Slim Fit Jeans,Jeans,Blue,trousers,Men,False
+G024,no_trimming,1,31474,0.6495,Black Coffee  Brown Formal Trousers,Trousers,Brown,trousers,Men,False
+G024,no_trimming,2,3908,0.6462,Urban Yoga Women's Fitted Yoga Blue Track Pant,Track Pants,Blue,trousers,Women,False
+G024,no_trimming,3,9158,0.6404,Locomotive Men Cade Black Jeans,Jeans,Black,trousers,Men,False
+G024,no_trimming,4,13109,0.6374,ADIDAS Men Pant Climalite Black Track Pants,Track Pants,Black,trousers,Men,False
+G024,no_trimming,5,48394,0.6372,French Connection Men Black Trousers,Trousers,Black,trousers,Men,False
+G024,no_group_filter,1,31474,0.6495,Black Coffee  Brown Formal Trousers,Trousers,Brown,trousers,Men,False
+G024,no_group_filter,2,3908,0.6462,Urban Yoga Women's Fitted Yoga Blue Track Pant,Track Pants,Blue,trousers,Women,False
+G024,no_group_filter,3,9158,0.6404,Locomotive Men Cade Black Jeans,Jeans,Black,trousers,Men,False
+G024,no_group_filter,4,3542,0.6389,ADIDAS Men's Black Short,Shorts,Black,shorts,Men,False
+G024,no_group_filter,5,13109,0.6374,ADIDAS Men Pant Climalite Black Track Pants,Track Pants,Black,trousers,Men,False
+G024,no_kids_filter,1,13671,0.6557,Levis Kids Blue Solid Jean,Jeans,Blue,trousers,Unisex,True
+G024,no_kids_filter,2,31474,0.6495,Black Coffee  Brown Formal Trousers,Trousers,Brown,trousers,Men,False
+G024,no_kids_filter,3,3908,0.6462,Urban Yoga Women's Fitted Yoga Blue Track Pant,Track Pants,Blue,trousers,Women,False
+G024,no_kids_filter,4,42003,0.6421,Gini and Jony Girls Elasticated Black Capris,Capris,Black,trousers,Girls,True
+G024,no_kids_filter,5,13307,0.642,Gini and Jony Kids Solid Black Trousers,Trousers,Black,trousers,Men,True
+G024,image_only,1,31474,0.7294,Black Coffee  Brown Formal Trousers,Trousers,Brown,trousers,Men,False
+G024,image_only,2,3908,0.7223,Urban Yoga Women's Fitted Yoga Blue Track Pant,Track Pants,Blue,trousers,Women,False
+G024,image_only,3,3912,0.7151,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G024,image_only,4,48388,0.7149,French Connection Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G024,image_only,5,3907,0.7142,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G025,full,1,28502,0.6748,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G025,full,2,17904,0.6665,Nike Men Football Soccer Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G025,full,3,15319,0.6618,Nike Men Solid Navy Blue Jackets,Jackets,Navy Blue,top,Men,False
+G025,full,4,25032,0.6588,Nike Men Black Puffer Jacket,Jackets,Black,top,Men,False
+G025,full,5,13835,0.6555,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G025,no_bg_removal,1,46411,0.641,ADIDAS Men Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G025,no_bg_removal,2,17154,0.6393,U.S. Polo Assn. Men Solid Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G025,no_bg_removal,3,20792,0.6378,Basics Men Beige Blazer Jacket,Jackets,Beige,top,Men,False
+G025,no_bg_removal,4,19858,0.6318,U.S. Polo Assn. Men Solid Black Jacket,Jackets,Black,top,Men,False
+G025,no_bg_removal,5,3126,0.6228,Inkfruit Men's City's Knight Grey T-shirt,Tshirts,Grey,top,Men,False
+G025,no_trimming,1,28502,0.6941,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G025,no_trimming,2,17904,0.6802,Nike Men Football Soccer Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G025,no_trimming,3,15319,0.6684,Nike Men Solid Navy Blue Jackets,Jackets,Navy Blue,top,Men,False
+G025,no_trimming,4,18201,0.666,Nike Men Casual Olive Jacket,Jackets,Olive,top,Men,False
+G025,no_trimming,5,25032,0.6616,Nike Men Black Puffer Jacket,Jackets,Black,top,Men,False
+G025,no_group_filter,1,28502,0.6748,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G025,no_group_filter,2,17904,0.6665,Nike Men Football Soccer Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G025,no_group_filter,3,15319,0.6618,Nike Men Solid Navy Blue Jackets,Jackets,Navy Blue,top,Men,False
+G025,no_group_filter,4,25032,0.6588,Nike Men Black Puffer Jacket,Jackets,Black,top,Men,False
+G025,no_group_filter,5,13835,0.6555,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G025,no_kids_filter,1,28502,0.6748,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G025,no_kids_filter,2,17904,0.6665,Nike Men Football Soccer Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G025,no_kids_filter,3,15319,0.6618,Nike Men Solid Navy Blue Jackets,Jackets,Navy Blue,top,Men,False
+G025,no_kids_filter,4,25032,0.6588,Nike Men Black Puffer Jacket,Jackets,Black,top,Men,False
+G025,no_kids_filter,5,13835,0.6555,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G025,image_only,1,28502,0.7531,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G025,image_only,2,25032,0.7294,Nike Men Black Puffer Jacket,Jackets,Black,top,Men,False
+G025,image_only,3,17913,0.7276,Nike Men Casual Grey Sweatshirt,Sweatshirts,Grey,top,Men,False
+G025,image_only,4,15600,0.7258,Nike Men Casual Grey Sweatshirts,Sweatshirts,Grey,top,Men,False
+G025,image_only,5,17904,0.724,Nike Men Football Soccer Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G026,full,1,49963,0.6734,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G026,full,2,13835,0.6623,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G026,full,3,38974,0.6619,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G026,full,4,17898,0.653,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G026,full,5,17897,0.6509,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G026,no_bg_removal,1,46411,0.6204,ADIDAS Men Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G026,no_bg_removal,2,2135,0.6146,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G026,no_bg_removal,3,48372,0.6048,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G026,no_bg_removal,4,2131,0.6027,Basics Men Blue Slim Fit Checked Shirt,Shirts,Blue,top,Men,False
+G026,no_bg_removal,5,59106,0.6024,Just Natural Men Black Jacket,Jackets,Black,top,Men,False
+G026,no_trimming,1,49963,0.6611,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G026,no_trimming,2,38974,0.6543,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G026,no_trimming,3,13835,0.6478,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G026,no_trimming,4,17898,0.6467,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G026,no_trimming,5,17897,0.6428,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G026,no_group_filter,1,49963,0.6734,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G026,no_group_filter,2,31668,0.6716,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G026,no_group_filter,3,11262,0.6665,Indigo Nation Men TR Yarn Dyed Beige Trousers,Trousers,Beige,trousers,Men,False
+G026,no_group_filter,4,13835,0.6623,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G026,no_group_filter,5,38974,0.6619,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G026,no_kids_filter,1,49963,0.6734,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G026,no_kids_filter,2,13326,0.6647,Gini and Jony Kids Boys Printed Brown Shirts,Shirts,Brown,top,Men,True
+G026,no_kids_filter,3,13835,0.6623,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G026,no_kids_filter,4,38974,0.6619,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G026,no_kids_filter,5,4877,0.6606,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G026,image_only,1,49963,0.7991,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G026,image_only,2,49962,0.7693,Hanes Men White Pack of 3 T-shirts,Tshirts,White,top,Men,False
+G026,image_only,3,38974,0.7571,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G026,image_only,4,43079,0.757,Nike Womens White Top,Tops,White,top,Women,False
+G026,image_only,5,25020,0.7552,Nike Men Poly Fleece Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G027,full,1,12601,0.5575,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G027,full,2,58158,0.5528,Latin Quarters Women Maroon Shrug,Shrug,Maroon,top,Women,False
+G027,full,3,12587,0.5455,Tantra Unisex Printed Brown Tshirts,Tshirts,Brown,top,Unisex,False
+G027,full,4,31451,0.5423,Nike Men Running Red Jersey,Tshirts,Red,top,Men,False
+G027,full,5,49963,0.54,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G027,no_bg_removal,1,25856,0.5277,Diva Women Black Floral Print Kurti,Kurtas,Black,top,Women,False
+G027,no_bg_removal,2,2135,0.5221,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G027,no_bg_removal,3,58158,0.521,Latin Quarters Women Maroon Shrug,Shrug,Maroon,top,Women,False
+G027,no_bg_removal,4,54682,0.5199,Shree Women Multicoloured Printed Kurta,Kurtas,Multi,top,Women,False
+G027,no_bg_removal,5,54937,0.519,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G027,no_trimming,1,12601,0.543,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G027,no_trimming,2,58158,0.5386,Latin Quarters Women Maroon Shrug,Shrug,Maroon,top,Women,False
+G027,no_trimming,3,12587,0.5259,Tantra Unisex Printed Brown Tshirts,Tshirts,Brown,top,Unisex,False
+G027,no_trimming,4,31451,0.522,Nike Men Running Red Jersey,Tshirts,Red,top,Men,False
+G027,no_trimming,5,12589,0.522,Tantra Unisex Printed Brown Tshirts,Tshirts,Brown,top,Unisex,False
+G027,no_group_filter,1,23303,0.6049,W Women Solid Maroon Leggings,Leggings,Maroon,trousers,Women,False
+G027,no_group_filter,2,3907,0.5983,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G027,no_group_filter,3,47042,0.5838,Shree Women Maroon Jodhpuri Salwar,Salwar,Maroon,trousers,Women,False
+G027,no_group_filter,4,30733,0.5626,Fabindia Men Off White Churidar,Churidar,Off White,trousers,Men,False
+G027,no_group_filter,5,30735,0.5578,Fabindia Men Beige Churidar,Churidar,Beige,trousers,Men,False
+G027,no_kids_filter,1,4877,0.5963,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G027,no_kids_filter,2,4876,0.5867,Levis Kids Boy's Dean White Black Teens Kidswear,Tshirts,White,top,Men,True
+G027,no_kids_filter,3,13266,0.586,Palm Tree Kids Girls Printed Maroon Tops,Tops,Maroon,top,Women,True
+G027,no_kids_filter,4,34050,0.5786,Gini and Jony Boys Maroon Shirt,Shirts,Maroon,top,Boys,True
+G027,no_kids_filter,5,35450,0.5768,Doodle Girls Printed White Top,Tops,White,top,Girls,True
+G027,image_only,1,12601,0.6259,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G027,image_only,2,12594,0.6165,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G027,image_only,3,49963,0.6125,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G027,image_only,4,46811,0.6091,Nike Men Black T-shirt,Tshirts,Black,top,Men,False
+G027,image_only,5,30626,0.6069,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G028,full,1,12601,0.5703,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G028,full,2,17898,0.5544,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G028,full,3,48370,0.5528,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G028,full,4,38974,0.5485,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G028,full,5,48372,0.5466,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G028,no_bg_removal,1,57107,0.5844,Elle Women Green Essentials Top,Tops,Olive,top,Women,False
+G028,no_bg_removal,2,12601,0.5768,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G028,no_bg_removal,3,54937,0.5732,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G028,no_bg_removal,4,7583,0.5686,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G028,no_bg_removal,5,46411,0.5576,ADIDAS Men Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G028,no_trimming,1,12601,0.5788,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G028,no_trimming,2,17898,0.5682,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G028,no_trimming,3,17899,0.5581,Nike Men Casual Black Jacket,Jackets,Black,top,Men,False
+G028,no_trimming,4,48370,0.5573,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G028,no_trimming,5,18509,0.5552,C Vox Men Bubble 1344 Black Jacket,Jackets,Black,top,Men,False
+G028,no_group_filter,1,18196,0.5974,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G028,no_group_filter,2,3907,0.5879,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G028,no_group_filter,3,11248,0.58,Indigo Nation Men Solid Khaki Trousers,Trousers,Khaki,trousers,Men,False
+G028,no_group_filter,4,31474,0.5754,Black Coffee  Brown Formal Trousers,Trousers,Brown,trousers,Men,False
+G028,no_group_filter,5,1981,0.5719,Puma Women's Island Green Shorts,Shorts,Green,shorts,Women,False
+G028,no_kids_filter,1,4877,0.5934,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G028,no_kids_filter,2,4876,0.5762,Levis Kids Boy's Dean White Black Teens Kidswear,Tshirts,White,top,Men,True
+G028,no_kids_filter,3,12601,0.5703,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G028,no_kids_filter,4,5414,0.5699,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G028,no_kids_filter,5,35450,0.563,Doodle Girls Printed White Top,Tops,White,top,Girls,True
+G028,image_only,1,12601,0.6337,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G028,image_only,2,28537,0.6234,Nike Men Challenger Black T-shirt,Tshirts,Black,top,Men,False
+G028,image_only,3,12594,0.6214,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G028,image_only,4,30626,0.6158,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G028,image_only,5,12592,0.5996,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G029,full,1,52028,0.591,Just Natural Unisex Brown Rain Jacket,Rain Jacket,Brown,top,Unisex,False
+G029,full,2,17898,0.5896,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G029,full,3,17899,0.5888,Nike Men Casual Black Jacket,Jackets,Black,top,Men,False
+G029,full,4,25031,0.5858,Nike Men Black Puffer Jacket,Jackets,Black,top,Men,False
+G029,full,5,17897,0.5847,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G029,no_bg_removal,1,2135,0.5589,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G029,no_bg_removal,2,48370,0.5557,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G029,no_bg_removal,3,48372,0.5552,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G029,no_bg_removal,4,22801,0.5441,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G029,no_bg_removal,5,2131,0.5381,Basics Men Blue Slim Fit Checked Shirt,Shirts,Blue,top,Men,False
+G029,no_trimming,1,52028,0.5952,Just Natural Unisex Brown Rain Jacket,Rain Jacket,Brown,top,Unisex,False
+G029,no_trimming,2,17898,0.5947,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G029,no_trimming,3,17899,0.5936,Nike Men Casual Black Jacket,Jackets,Black,top,Men,False
+G029,no_trimming,4,25031,0.5928,Nike Men Black Puffer Jacket,Jackets,Black,top,Men,False
+G029,no_trimming,5,17897,0.5918,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G029,no_group_filter,1,18196,0.6059,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G029,no_group_filter,2,31668,0.5992,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G029,no_group_filter,3,11248,0.5988,Indigo Nation Men Solid Khaki Trousers,Trousers,Khaki,trousers,Men,False
+G029,no_group_filter,4,3907,0.5937,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G029,no_group_filter,5,11262,0.5934,Indigo Nation Men TR Yarn Dyed Beige Trousers,Trousers,Beige,trousers,Men,False
+G029,no_kids_filter,1,4877,0.5975,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G029,no_kids_filter,2,52028,0.591,Just Natural Unisex Brown Rain Jacket,Rain Jacket,Brown,top,Unisex,False
+G029,no_kids_filter,3,17898,0.5896,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G029,no_kids_filter,4,17899,0.5888,Nike Men Casual Black Jacket,Jackets,Black,top,Men,False
+G029,no_kids_filter,5,25031,0.5858,Nike Men Black Puffer Jacket,Jackets,Black,top,Men,False
+G029,image_only,1,12601,0.6566,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G029,image_only,2,15627,0.6478,Nike Men AS Squad FT PO Hoody Graph Grey Sweatshirts,Sweatshirts,Grey,top,Men,False
+G029,image_only,3,49963,0.6471,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G029,image_only,4,12594,0.6461,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G029,image_only,5,28502,0.6449,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G030,full,1,49963,0.6415,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G030,full,2,38974,0.6227,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G030,full,3,13835,0.6226,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G030,full,4,7583,0.6211,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G030,full,5,12601,0.6185,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G030,no_bg_removal,1,2135,0.5666,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G030,no_bg_removal,2,22801,0.5549,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G030,no_bg_removal,3,2134,0.5507,Basics Men Purple Slim Fit Checked Shirt,Shirts,Purple,top,Men,False
+G030,no_bg_removal,4,48372,0.548,French Connection Men Brown Check Shirt,Shirts,Brown,top,Men,False
+G030,no_bg_removal,5,8810,0.5463,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G030,no_trimming,1,49963,0.6327,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G030,no_trimming,2,31443,0.6202,Nike Women Football Red Jacket,Jackets,Red,top,Women,False
+G030,no_trimming,3,13835,0.6179,Nike Men Solid Black Jackets,Jackets,Black,top,Men,False
+G030,no_trimming,4,17898,0.6157,Nike Men Casual Grey Jacket,Jackets,Grey,top,Men,False
+G030,no_trimming,5,17897,0.6149,Nike Men Football Soccer Black Jacket,Jackets,Black,top,Men,False
+G030,no_group_filter,1,8951,0.642,Indigo Nation Men ID Yarn Dyed Black Trousers,Trousers,Black,trousers,Men,False
+G030,no_group_filter,2,49963,0.6415,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G030,no_group_filter,3,31668,0.6404,Spykar Men Grey Jeans,Jeans,Grey,trousers,Men,False
+G030,no_group_filter,4,46896,0.6279,Locomotive Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G030,no_group_filter,5,44931,0.6273,Jack & Jones Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G030,no_kids_filter,1,4876,0.6539,Levis Kids Boy's Dean White Black Teens Kidswear,Tshirts,White,top,Men,True
+G030,no_kids_filter,2,4877,0.6474,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G030,no_kids_filter,3,49963,0.6415,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G030,no_kids_filter,4,34050,0.6385,Gini and Jony Boys Maroon Shirt,Shirts,Maroon,top,Boys,True
+G030,no_kids_filter,5,31173,0.6374,Gini and Jony Girls Printed White Top,Tops,White,top,Girls,True
+G030,image_only,1,49963,0.7458,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G030,image_only,2,7583,0.7301,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G030,image_only,3,49962,0.7228,Hanes Men White Pack of 3 T-shirts,Tshirts,White,top,Men,False
+G030,image_only,4,43079,0.7165,Nike Womens White Top,Tops,White,top,Women,False
+G030,image_only,5,12601,0.7077,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G031,full,1,3345,0.6183,Myntra Men's Executive White T-shirt,Tshirts,White,top,Men,False
+G031,full,2,26793,0.6161,Arrow Men Lavender Shirt,Shirts,Lavender,top,Men,False
+G031,full,3,7480,0.6153,Nike Women's Class Purple T-shirt,Tshirts,Purple,top,Women,False
+G031,full,4,49963,0.6146,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G031,full,5,40009,0.6146,Park Avenue Men Black & Green Frame Sunglasses,Tunics,Green,top,Men,False
+G031,no_bg_removal,1,2135,0.5759,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G031,no_bg_removal,2,12592,0.5717,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G031,no_bg_removal,3,9992,0.5674,Nike Men As Squad Flc Navy Blue Sweatshirts,Sweatshirts,Navy Blue,top,Men,False
+G031,no_bg_removal,4,2155,0.5646,Basics Men Green & Black Polo T-shirt,Tshirts,Green,top,Men,False
+G031,no_bg_removal,5,25928,0.5637,Femella Women Yellow T-shirt,Tshirts,Yellow,top,Women,False
+G031,no_trimming,1,3345,0.6245,Myntra Men's Executive White T-shirt,Tshirts,White,top,Men,False
+G031,no_trimming,2,26793,0.6221,Arrow Men Lavender Shirt,Shirts,Lavender,top,Men,False
+G031,no_trimming,3,40009,0.6219,Park Avenue Men Black & Green Frame Sunglasses,Tunics,Green,top,Men,False
+G031,no_trimming,4,7480,0.6203,Nike Women's Class Purple T-shirt,Tshirts,Purple,top,Women,False
+G031,no_trimming,5,49963,0.619,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G031,no_group_filter,1,3912,0.6515,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G031,no_group_filter,2,3908,0.6508,Urban Yoga Women's Fitted Yoga Blue Track Pant,Track Pants,Blue,trousers,Women,False
+G031,no_group_filter,3,3910,0.6437,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G031,no_group_filter,4,3909,0.641,Urban Yoga Women Yoga Red Capri,Capris,Red,trousers,Women,False
+G031,no_group_filter,5,43083,0.632,Nike Women Black  Track Pants,Track Pants,Black,trousers,Women,False
+G031,no_kids_filter,1,5414,0.7086,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G031,no_kids_filter,2,57980,0.6682,Doodle Girls White and Purple Printed Top,Tops,White,top,Girls,True
+G031,no_kids_filter,3,35450,0.6619,Doodle Girls Printed White Top,Tops,White,top,Girls,True
+G031,no_kids_filter,4,8330,0.6541,Doodle Boy's Car Print White Green Blue Kidswear,Tshirts,White,top,Boys,True
+G031,no_kids_filter,5,8369,0.6472,Doodle Girl's Purple Halter Neck Purple Kidswear,Tshirts,Purple,top,Girls,True
+G031,image_only,1,40009,0.7224,Park Avenue Men Black & Green Frame Sunglasses,Tunics,Green,top,Men,False
+G031,image_only,2,12592,0.7109,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G031,image_only,3,49963,0.707,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G031,image_only,4,12585,0.7035,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G031,image_only,5,7583,0.701,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G032,full,1,12601,0.6316,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G032,full,2,12589,0.6258,Tantra Unisex Printed Brown Tshirts,Tshirts,Brown,top,Unisex,False
+G032,full,3,5845,0.6203,Puma Men's Summer Graphic White T-shirt,Tshirts,White,top,Men,False
+G032,full,4,49963,0.6161,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G032,full,5,12585,0.6148,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G032,no_bg_removal,1,53120,0.5744,Myntra Women Red T-shirt,Tshirts,Red,top,Women,False
+G032,no_bg_removal,2,57108,0.5664,Elle Women White Top,Tops,White,top,Women,False
+G032,no_bg_removal,3,52086,0.564,Myntra Women Red T-shirt,Tshirts,Red,top,Women,False
+G032,no_bg_removal,4,25928,0.5629,Femella Women Yellow T-shirt,Tshirts,Yellow,top,Women,False
+G032,no_bg_removal,5,5136,0.5611,Wrangler Women Yoke Tucks Checks Pink White Top,Tops,Pink,top,Women,False
+G032,no_trimming,1,12601,0.6268,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G032,no_trimming,2,12589,0.6213,Tantra Unisex Printed Brown Tshirts,Tshirts,Brown,top,Unisex,False
+G032,no_trimming,3,5845,0.6161,Puma Men's Summer Graphic White T-shirt,Tshirts,White,top,Men,False
+G032,no_trimming,4,49963,0.6117,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G032,no_trimming,5,12585,0.6109,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G032,no_group_filter,1,3907,0.633,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G032,no_group_filter,2,12601,0.6316,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G032,no_group_filter,3,12589,0.6258,Tantra Unisex Printed Brown Tshirts,Tshirts,Brown,top,Unisex,False
+G032,no_group_filter,4,5845,0.6203,Puma Men's Summer Graphic White T-shirt,Tshirts,White,top,Men,False
+G032,no_group_filter,5,49963,0.6161,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G032,no_kids_filter,1,4877,0.6434,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G032,no_kids_filter,2,4318,0.6427,Tantra Kid's Men Kya Boss Orange Kidswear,Tshirts,Orange,top,Men,True
+G032,no_kids_filter,3,4325,0.6425,Tantra Kid's Unisex Stop Turqoise Kidswear,Tshirts,Blue,top,Boys,True
+G032,no_kids_filter,4,4319,0.633,Tantra Kid's Unisex Free Spirit Turquoise Kidswear,Tshirts,Blue,top,Unisex,True
+G032,no_kids_filter,5,5414,0.6319,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G032,image_only,1,38637,0.6508,Nike Men Red Delhi T-shirt,Tshirts,Red,top,Men,False
+G032,image_only,2,12601,0.6503,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G032,image_only,3,12585,0.6469,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G032,image_only,4,46811,0.6433,Nike Men Black T-shirt,Tshirts,Black,top,Men,False
+G032,image_only,5,30626,0.6425,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G033,full,1,28502,0.5905,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G033,full,2,17906,0.5771,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G033,full,3,15627,0.5758,Nike Men AS Squad FT PO Hoody Graph Grey Sweatshirts,Sweatshirts,Grey,top,Men,False
+G033,full,4,17904,0.5744,Nike Men Football Soccer Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G033,full,5,10029,0.5743,Nike Women As Script Mas Navy Blue Sweatshirts,Sweatshirts,Navy Blue,top,Women,False
+G033,no_bg_removal,1,46411,0.5528,ADIDAS Men Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G033,no_bg_removal,2,17906,0.5475,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G033,no_bg_removal,3,17899,0.5468,Nike Men Casual Black Jacket,Jackets,Black,top,Men,False
+G033,no_bg_removal,4,59106,0.5397,Just Natural Men Black Jacket,Jackets,Black,top,Men,False
+G033,no_bg_removal,5,15627,0.5378,Nike Men AS Squad FT PO Hoody Graph Grey Sweatshirts,Sweatshirts,Grey,top,Men,False
+G033,no_trimming,1,28502,0.5892,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G033,no_trimming,2,17906,0.577,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G033,no_trimming,3,15627,0.5746,Nike Men AS Squad FT PO Hoody Graph Grey Sweatshirts,Sweatshirts,Grey,top,Men,False
+G033,no_trimming,4,10029,0.5737,Nike Women As Script Mas Navy Blue Sweatshirts,Sweatshirts,Navy Blue,top,Women,False
+G033,no_trimming,5,17904,0.5717,Nike Men Football Soccer Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G033,no_group_filter,1,28502,0.5905,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G033,no_group_filter,2,17906,0.5771,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G033,no_group_filter,3,15627,0.5758,Nike Men AS Squad FT PO Hoody Graph Grey Sweatshirts,Sweatshirts,Grey,top,Men,False
+G033,no_group_filter,4,17904,0.5744,Nike Men Football Soccer Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G033,no_group_filter,5,10029,0.5743,Nike Women As Script Mas Navy Blue Sweatshirts,Sweatshirts,Navy Blue,top,Women,False
+G033,no_kids_filter,1,4877,0.5942,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G033,no_kids_filter,2,28502,0.5905,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G033,no_kids_filter,3,5414,0.5824,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G033,no_kids_filter,4,8330,0.5812,Doodle Boy's Car Print White Green Blue Kidswear,Tshirts,White,top,Boys,True
+G033,no_kids_filter,5,17906,0.5771,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G033,image_only,1,12601,0.6255,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G033,image_only,2,15627,0.6234,Nike Men AS Squad FT PO Hoody Graph Grey Sweatshirts,Sweatshirts,Grey,top,Men,False
+G033,image_only,3,28502,0.6227,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G033,image_only,4,17906,0.621,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G033,image_only,5,12594,0.6205,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G034,full,1,2135,0.6308,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G034,full,2,12601,0.629,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G034,full,3,4094,0.6128,Classic Polo Men's NAvy Melange T-shirt,Tshirts,Navy Blue,top,Men,False
+G034,full,4,2131,0.6124,Basics Men Blue Slim Fit Checked Shirt,Shirts,Blue,top,Men,False
+G034,full,5,49963,0.6115,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G034,no_bg_removal,1,7583,0.5563,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G034,no_bg_removal,2,49962,0.5383,Hanes Men White Pack of 3 T-shirts,Tshirts,White,top,Men,False
+G034,no_bg_removal,3,3126,0.5379,Inkfruit Men's City's Knight Grey T-shirt,Tshirts,Grey,top,Men,False
+G034,no_bg_removal,4,15640,0.5379,Nike Men Lebron 3D White Tshirts,Tshirts,White,top,Men,False
+G034,no_bg_removal,5,3976,0.5364,Jealous 21 Women Cream Tunic With Mirror Print Top,Tops,Cream,top,Women,False
+G034,no_trimming,1,2135,0.6308,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G034,no_trimming,2,12601,0.629,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G034,no_trimming,3,4094,0.6128,Classic Polo Men's NAvy Melange T-shirt,Tshirts,Navy Blue,top,Men,False
+G034,no_trimming,4,2131,0.6124,Basics Men Blue Slim Fit Checked Shirt,Shirts,Blue,top,Men,False
+G034,no_trimming,5,49963,0.6115,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G034,no_group_filter,1,2135,0.6308,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G034,no_group_filter,2,12601,0.629,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G034,no_group_filter,3,54225,0.6198,Highlander Men Khaki Chinos,Trousers,Khaki,trousers,Men,False
+G034,no_group_filter,4,48394,0.6191,French Connection Men Black Trousers,Trousers,Black,trousers,Men,False
+G034,no_group_filter,5,44931,0.6167,Jack & Jones Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G034,no_kids_filter,1,4877,0.6757,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G034,no_kids_filter,2,4876,0.6459,Levis Kids Boy's Dean White Black Teens Kidswear,Tshirts,White,top,Men,True
+G034,no_kids_filter,3,8353,0.635,Doodle Boy's Original Royal Classic White Kidswear,Tshirts,White,top,Boys,True
+G034,no_kids_filter,4,2135,0.6308,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G034,no_kids_filter,5,3327,0.6298,KXIP Boys Fangear Polo Jersey,Tshirts,Red,top,Men,True
+G034,image_only,1,12601,0.6988,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G034,image_only,2,12585,0.6894,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G034,image_only,3,49963,0.6864,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G034,image_only,4,12591,0.6818,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G034,image_only,5,40009,0.6806,Park Avenue Men Black & Green Frame Sunglasses,Tunics,Green,top,Men,False
+G035,full,1,43079,0.6283,Nike Womens White Top,Tops,White,top,Women,False
+G035,full,2,12601,0.6151,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G035,full,3,59445,0.6063,Arrow Men White Shirt,Shirts,White,top,Men,False
+G035,full,4,17913,0.6055,Nike Men Casual Grey Sweatshirt,Sweatshirts,Grey,top,Men,False
+G035,full,5,2135,0.6052,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G035,no_bg_removal,1,43079,0.6182,Nike Womens White Top,Tops,White,top,Women,False
+G035,no_bg_removal,2,27448,0.617,Jockey Women White Round Neck T-Shirt,Tshirts,White,top,Women,False
+G035,no_bg_removal,3,59445,0.6137,Arrow Men White Shirt,Shirts,White,top,Men,False
+G035,no_bg_removal,4,49962,0.6137,Hanes Men White Pack of 3 T-shirts,Tshirts,White,top,Men,False
+G035,no_bg_removal,5,43060,0.6074,Nike Men White FFF T-shirt,Tshirts,White,top,Men,False
+G035,no_trimming,1,12601,0.6513,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G035,no_trimming,2,43079,0.6504,Nike Womens White Top,Tops,White,top,Women,False
+G035,no_trimming,3,9961,0.642,Nike Men Medals Crew White T-Shirts,Tshirts,White,top,Men,False
+G035,no_trimming,4,5436,0.6402,Nike Men's Swoosh Grey T-shirt,Tshirts,Grey,top,Men,False
+G035,no_trimming,5,25928,0.6389,Femella Women Yellow T-shirt,Tshirts,Yellow,top,Women,False
+G035,no_group_filter,1,23303,0.6536,W Women Solid Maroon Leggings,Leggings,Maroon,trousers,Women,False
+G035,no_group_filter,2,3920,0.6364,Urban Yoga Men's Yoga Beige Track Pant,Track Pants,Beige,trousers,Men,False
+G035,no_group_filter,3,3907,0.6357,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G035,no_group_filter,4,3918,0.6355,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G035,no_group_filter,5,3912,0.6355,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G035,no_kids_filter,1,4877,0.6551,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G035,no_kids_filter,2,31173,0.649,Gini and Jony Girls Printed White Top,Tops,White,top,Girls,True
+G035,no_kids_filter,3,4876,0.6464,Levis Kids Boy's Dean White Black Teens Kidswear,Tshirts,White,top,Men,True
+G035,no_kids_filter,4,43079,0.6283,Nike Womens White Top,Tops,White,top,Women,False
+G035,no_kids_filter,5,40130,0.627,Gini and Jony Boys Core White Shirt,Shirts,White,top,Boys,True
+G035,image_only,1,43079,0.6964,Nike Womens White Top,Tops,White,top,Women,False
+G035,image_only,2,12601,0.695,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G035,image_only,3,49963,0.6896,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G035,image_only,4,12582,0.6879,Tantra Unisex Printed White Tshirts,Tshirts,White,top,Unisex,False
+G035,image_only,5,12591,0.6846,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G036,full,1,17906,0.5756,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G036,full,2,30626,0.5716,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G036,full,3,12594,0.5683,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G036,full,4,3336,0.559,ADIDAS Men's Mumbai Indians Rage Blue T-shirt,Tshirts,Blue,top,Men,False
+G036,full,5,7583,0.5586,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G036,no_bg_removal,1,2131,0.5661,Basics Men Blue Slim Fit Checked Shirt,Shirts,Blue,top,Men,False
+G036,no_bg_removal,2,17154,0.5593,U.S. Polo Assn. Men Solid Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G036,no_bg_removal,3,2135,0.5584,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G036,no_bg_removal,4,46411,0.5572,ADIDAS Men Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G036,no_bg_removal,5,2130,0.5535,Basics Men Green & White Slim Fit Shirt,Shirts,Green,top,Men,False
+G036,no_trimming,1,17906,0.5718,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G036,no_trimming,2,30626,0.5669,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G036,no_trimming,3,12594,0.5639,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G036,no_trimming,4,3336,0.5548,ADIDAS Men's Mumbai Indians Rage Blue T-shirt,Tshirts,Blue,top,Men,False
+G036,no_trimming,5,28502,0.5541,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G036,no_group_filter,1,18196,0.5787,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G036,no_group_filter,2,17906,0.5756,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G036,no_group_filter,3,30626,0.5716,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G036,no_group_filter,4,12594,0.5683,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G036,no_group_filter,5,24199,0.561,Deni Yo Men Slim Fit Blue Jeans,Jeans,Blue,trousers,Men,False
+G036,no_kids_filter,1,4877,0.6248,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G036,no_kids_filter,2,5414,0.6022,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G036,no_kids_filter,3,4876,0.5914,Levis Kids Boy's Dean White Black Teens Kidswear,Tshirts,White,top,Men,True
+G036,no_kids_filter,4,8333,0.591,Doodle Boy's Car Print White Red Blue Teen Kidswear,Tshirts,White,top,Boys,True
+G036,no_kids_filter,5,8330,0.5907,Doodle Boy's Car Print White Green Blue Kidswear,Tshirts,White,top,Boys,True
+G036,image_only,1,30626,0.6497,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G036,image_only,2,12594,0.6421,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G036,image_only,3,12601,0.6302,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G036,image_only,4,28537,0.6285,Nike Men Challenger Black T-shirt,Tshirts,Black,top,Men,False
+G036,image_only,5,17906,0.6253,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G037,full,1,28502,0.5965,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G037,full,2,12594,0.594,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G037,full,3,17906,0.5845,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G037,full,4,30626,0.5838,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G037,full,5,7583,0.5835,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G037,no_bg_removal,1,20792,0.5497,Basics Men Beige Blazer Jacket,Jackets,Beige,top,Men,False
+G037,no_bg_removal,2,46411,0.5488,ADIDAS Men Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G037,no_bg_removal,3,17154,0.5475,U.S. Polo Assn. Men Solid Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G037,no_bg_removal,4,8810,0.5431,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G037,no_bg_removal,5,3787,0.5419,Basics Men Black & Blue Striped Polo T-shirt,Tshirts,Black,top,Men,False
+G037,no_trimming,1,28502,0.5965,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G037,no_trimming,2,12594,0.594,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G037,no_trimming,3,17906,0.5845,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G037,no_trimming,4,30626,0.5838,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G037,no_trimming,5,7583,0.5835,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G037,no_group_filter,1,3908,0.6029,Urban Yoga Women's Fitted Yoga Blue Track Pant,Track Pants,Blue,trousers,Women,False
+G037,no_group_filter,2,18196,0.5968,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G037,no_group_filter,3,28502,0.5965,Nike Men Windrunner Yellow Jacket,Jackets,Yellow,top,Men,False
+G037,no_group_filter,4,3912,0.5944,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G037,no_group_filter,5,12594,0.594,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G037,no_kids_filter,1,4877,0.6399,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G037,no_kids_filter,2,5414,0.638,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G037,no_kids_filter,3,34683,0.6116,Allen Solly Kids Boys Red T-shirt,Tshirts,Red,top,Boys,True
+G037,no_kids_filter,4,8333,0.6071,Doodle Boy's Car Print White Red Blue Teen Kidswear,Tshirts,White,top,Boys,True
+G037,no_kids_filter,5,8330,0.6041,Doodle Boy's Car Print White Green Blue Kidswear,Tshirts,White,top,Boys,True
+G037,image_only,1,12594,0.6611,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G037,image_only,2,30626,0.6582,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G037,image_only,3,7583,0.6507,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G037,image_only,4,12585,0.6434,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G037,image_only,5,12601,0.6425,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G038,full,1,3336,0.6361,ADIDAS Men's Mumbai Indians Rage Blue T-shirt,Tshirts,Blue,top,Men,False
+G038,full,2,30626,0.6351,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G038,full,3,7583,0.6343,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G038,full,4,3341,0.632,ADIDAS Men's Mumbai Indians Graphic Blue T-shirt,Tshirts,Blue,top,Men,False
+G038,full,5,5432,0.6306,Nike Men's Cruiser Run The City Blue T-shirt,Tshirts,Blue,top,Men,False
+G038,no_bg_removal,1,5193,0.4944,Superman Men's Action Navy T-shirt,Tshirts,Navy Blue,top,Men,False
+G038,no_bg_removal,2,17154,0.4775,U.S. Polo Assn. Men Solid Navy Blue Jacket,Jackets,Navy Blue,top,Men,False
+G038,no_bg_removal,3,6061,0.47,UCB Men's Roundneck With Big Print White T-shirt,Tshirts,White,top,Men,False
+G038,no_bg_removal,4,5208,0.4676,Superman Men's Crew White T-shirt,Tshirts,White,top,Men,False
+G038,no_bg_removal,5,6224,0.4673,Lee Men's Tom Grey Melange T-shirt,Tshirts,Grey,top,Men,False
+G038,no_trimming,1,30626,0.6575,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G038,no_trimming,2,49963,0.6444,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G038,no_trimming,3,7583,0.6426,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G038,no_trimming,4,3336,0.6419,ADIDAS Men's Mumbai Indians Rage Blue T-shirt,Tshirts,Blue,top,Men,False
+G038,no_trimming,5,28537,0.6344,Nike Men Challenger Black T-shirt,Tshirts,Black,top,Men,False
+G038,no_group_filter,1,3336,0.6361,ADIDAS Men's Mumbai Indians Rage Blue T-shirt,Tshirts,Blue,top,Men,False
+G038,no_group_filter,2,30626,0.6351,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G038,no_group_filter,3,7583,0.6343,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G038,no_group_filter,4,3341,0.632,ADIDAS Men's Mumbai Indians Graphic Blue T-shirt,Tshirts,Blue,top,Men,False
+G038,no_group_filter,5,5432,0.6306,Nike Men's Cruiser Run The City Blue T-shirt,Tshirts,Blue,top,Men,False
+G038,no_kids_filter,1,5414,0.6705,Ant Kids Girl's Purple Top With Sequins Kidswear,Tops,Purple,top,Girls,True
+G038,no_kids_filter,2,4877,0.6592,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G038,no_kids_filter,3,8333,0.6554,Doodle Boy's Car Print White Red Blue Teen Kidswear,Tshirts,White,top,Boys,True
+G038,no_kids_filter,4,34683,0.6538,Allen Solly Kids Boys Red T-shirt,Tshirts,Red,top,Boys,True
+G038,no_kids_filter,5,8330,0.6502,Doodle Boy's Car Print White Green Blue Kidswear,Tshirts,White,top,Boys,True
+G038,image_only,1,30626,0.6953,Nike Men Kobe Old Master Black T-shirt,Tshirts,Black,top,Men,False
+G038,image_only,2,7583,0.695,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G038,image_only,3,12795,0.6788,Nike Men Brazil Yellow Tshirts,Tshirts,Yellow,top,Men,False
+G038,image_only,4,49963,0.6787,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G038,image_only,5,28537,0.6778,Nike Men Challenger Black T-shirt,Tshirts,Black,top,Men,False
+G039,full,1,12592,0.5976,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G039,full,2,12601,0.5848,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G039,full,3,9992,0.5838,Nike Men As Squad Flc Navy Blue Sweatshirts,Sweatshirts,Navy Blue,top,Men,False
+G039,full,4,7583,0.583,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G039,full,5,2135,0.581,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G039,no_bg_removal,1,2135,0.5365,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G039,no_bg_removal,2,2134,0.5295,Basics Men Purple Slim Fit Checked Shirt,Shirts,Purple,top,Men,False
+G039,no_bg_removal,3,2131,0.5218,Basics Men Blue Slim Fit Checked Shirt,Shirts,Blue,top,Men,False
+G039,no_bg_removal,4,22801,0.5179,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G039,no_bg_removal,5,3787,0.5134,Basics Men Black & Blue Striped Polo T-shirt,Tshirts,Black,top,Men,False
+G039,no_trimming,1,12592,0.6015,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G039,no_trimming,2,9992,0.5921,Nike Men As Squad Flc Navy Blue Sweatshirts,Sweatshirts,Navy Blue,top,Men,False
+G039,no_trimming,3,12601,0.5899,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G039,no_trimming,4,2135,0.5897,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G039,no_trimming,5,7583,0.5889,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G039,no_group_filter,1,1981,0.5995,Puma Women's Island Green Shorts,Shorts,Green,shorts,Women,False
+G039,no_group_filter,2,12592,0.5976,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G039,no_group_filter,3,1982,0.5853,Puma Women's Island Shorts Purple,Shorts,Purple,shorts,Women,False
+G039,no_group_filter,4,12601,0.5848,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G039,no_group_filter,5,9992,0.5838,Nike Men As Squad Flc Navy Blue Sweatshirts,Sweatshirts,Navy Blue,top,Men,False
+G039,no_kids_filter,1,4877,0.6699,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G039,no_kids_filter,2,4876,0.6223,Levis Kids Boy's Dean White Black Teens Kidswear,Tshirts,White,top,Men,True
+G039,no_kids_filter,3,18170,0.6208,Doodle Kids-Boys Be Born Green Sweatshirt,Sweatshirts,Green,top,Boys,True
+G039,no_kids_filter,4,8330,0.6195,Doodle Boy's Car Print White Green Blue Kidswear,Tshirts,White,top,Boys,True
+G039,no_kids_filter,5,18176,0.6127,Doodle Kids-Boys Flap 02 Green Sweatshirt,Sweatshirts,Green,top,Boys,True
+G039,image_only,1,12585,0.6508,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G039,image_only,2,12601,0.6456,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G039,image_only,3,46811,0.6411,Nike Men Black T-shirt,Tshirts,Black,top,Men,False
+G039,image_only,4,12594,0.6398,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G039,image_only,5,12591,0.6385,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G040,full,1,49963,0.6322,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G040,full,2,38974,0.6224,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G040,full,3,43079,0.6173,Nike Womens White Top,Tops,White,top,Women,False
+G040,full,4,12587,0.6168,Tantra Unisex Printed Brown Tshirts,Tshirts,Brown,top,Unisex,False
+G040,full,5,25020,0.6131,Nike Men Poly Fleece Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G040,no_bg_removal,1,54937,0.5861,Do u speak green Women Beige T-shirt,Tshirts,Beige,top,Women,False
+G040,no_bg_removal,2,26950,0.5861,Jealous 21 Women Printed Maroon T-shirt,Tshirts,Maroon,top,Women,False
+G040,no_bg_removal,3,25856,0.5827,Diva Women Black Floral Print Kurti,Kurtas,Black,top,Women,False
+G040,no_bg_removal,4,2135,0.5769,Basics Men Red & Blue Slim Fit Shirt,Shirts,Red,top,Men,False
+G040,no_bg_removal,5,58158,0.5695,Latin Quarters Women Maroon Shrug,Shrug,Maroon,top,Women,False
+G040,no_trimming,1,49963,0.6402,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G040,no_trimming,2,38974,0.6321,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G040,no_trimming,3,43079,0.6231,Nike Womens White Top,Tops,White,top,Women,False
+G040,no_trimming,4,25020,0.6217,Nike Men Poly Fleece Black Sweatshirt,Sweatshirts,Black,top,Men,False
+G040,no_trimming,5,12587,0.6215,Tantra Unisex Printed Brown Tshirts,Tshirts,Brown,top,Unisex,False
+G040,no_group_filter,1,49963,0.6322,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G040,no_group_filter,2,30735,0.6273,Fabindia Men Beige Churidar,Churidar,Beige,trousers,Men,False
+G040,no_group_filter,3,23303,0.6228,W Women Solid Maroon Leggings,Leggings,Maroon,trousers,Women,False
+G040,no_group_filter,4,38974,0.6224,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,top,Men,False
+G040,no_group_filter,5,47042,0.6215,Shree Women Maroon Jodhpuri Salwar,Salwar,Maroon,trousers,Women,False
+G040,no_kids_filter,1,31173,0.6375,Gini and Jony Girls Printed White Top,Tops,White,top,Girls,True
+G040,no_kids_filter,2,34050,0.6373,Gini and Jony Boys Maroon Shirt,Shirts,Maroon,top,Boys,True
+G040,no_kids_filter,3,35450,0.6365,Doodle Girls Printed White Top,Tops,White,top,Girls,True
+G040,no_kids_filter,4,4876,0.6365,Levis Kids Boy's Dean White Black Teens Kidswear,Tshirts,White,top,Men,True
+G040,no_kids_filter,5,49963,0.6322,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G040,image_only,1,49963,0.7246,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,top,Men,False
+G040,image_only,2,43079,0.7029,Nike Womens White Top,Tops,White,top,Women,False
+G040,image_only,3,7583,0.699,Nike Men's As Cruiser T-Shirts,Tshirts,White,top,Men,False
+G040,image_only,4,40009,0.6959,Park Avenue Men Black & Green Frame Sunglasses,Tunics,Green,top,Men,False
+G040,image_only,5,47281,0.6941,Myntra Men Pack of 3 T-shirts,Tshirts,Yellow,top,Men,False
+G041,full,1,22801,0.5444,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G041,full,2,46395,0.5419,ADIDAS Men Blue & White Check Shirt,Shirts,Blue,top,Men,False
+G041,full,3,48370,0.5399,French Connection Men Brown & Beige Shirt,Shirts,Brown,top,Men,False
+G041,full,4,24291,0.5388,Quick Silver Men Grey Melange Zip-up Sweatshirt,Sweatshirts,Grey Melange,top,Men,False
+G041,full,5,51489,0.5347,Denizen Men Beige & Blue Check Shirt,Shirts,Beige,top,Men,False
+G041,no_bg_removal,1,8810,0.5454,Scullers Men White Check Shirt,Shirts,Blue,top,Men,False
+G041,no_bg_removal,2,22801,0.5346,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G041,no_bg_removal,3,59132,0.5344,Just Natural Men Black Reversible Jacket,Jackets,Black,top,Men,False
+G041,no_bg_removal,4,7156,0.5276,Scullers Men Black Check Shirt,Shirts,Black,top,Men,False
+G041,no_bg_removal,5,51489,0.5246,Denizen Men Beige & Blue Check Shirt,Shirts,Beige,top,Men,False
+G041,no_trimming,1,24291,0.5632,Quick Silver Men Grey Melange Zip-up Sweatshirt,Sweatshirts,Grey Melange,top,Men,False
+G041,no_trimming,2,22801,0.5542,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G041,no_trimming,3,46395,0.5501,ADIDAS Men Blue & White Check Shirt,Shirts,Blue,top,Men,False
+G041,no_trimming,4,15627,0.5446,Nike Men AS Squad FT PO Hoody Graph Grey Sweatshirts,Sweatshirts,Grey,top,Men,False
+G041,no_trimming,5,12594,0.5415,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G041,no_group_filter,1,18196,0.5767,Highlander Men Solid Brown Trouser,Trousers,Brown,trousers,Men,False
+G041,no_group_filter,2,1981,0.5658,Puma Women's Island Green Shorts,Shorts,Green,shorts,Women,False
+G041,no_group_filter,3,3907,0.5654,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False
+G041,no_group_filter,4,3918,0.5622,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G041,no_group_filter,5,3912,0.5582,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G041,no_kids_filter,1,4877,0.568,Levis Kids Boy's Dean White Black Kidswear,Tshirts,White,top,Men,True
+G041,no_kids_filter,2,35450,0.5674,Doodle Girls Printed White Top,Tops,White,top,Girls,True
+G041,no_kids_filter,3,22801,0.5444,Locomotive Men Blue Check Shirt,Shirts,Blue,top,Men,False
+G041,no_kids_filter,4,4318,0.543,Tantra Kid's Men Kya Boss Orange Kidswear,Tshirts,Orange,top,Men,True
+G041,no_kids_filter,5,5441,0.5427,Ant Kids Girl's Check Top Purple Kidswear,Tops,Purple,top,Girls,True
+G041,image_only,1,12594,0.612,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G041,image_only,2,12592,0.5821,Tantra Unisex Printed Green Tshirts,Tshirts,Green,top,Unisex,False
+G041,image_only,3,5845,0.5783,Puma Men's Summer Graphic White T-shirt,Tshirts,White,top,Men,False
+G041,image_only,4,12585,0.5732,Tantra Unisex Printed Blue Tshirts,Tshirts,Blue,top,Unisex,False
+G041,image_only,5,12601,0.573,Tantra Unisex Printed Red Tshirts,Tshirts,Red,top,Unisex,False
+G042,full,1,3912,0.6841,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G042,full,2,8949,0.6837,Indigo Nation Men ID Printed Grey Trousers,Trousers,Grey,trousers,Men,False
+G042,full,3,3918,0.6815,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G042,full,4,2306,0.6801,Nike Women Cuffed Black Capris,Capris,Black,trousers,Women,False
+G042,full,5,9158,0.6773,Locomotive Men Cade Black Jeans,Jeans,Black,trousers,Men,False
+G042,no_bg_removal,1,48388,0.6681,French Connection Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G042,no_bg_removal,2,51482,0.6666,Denizen Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G042,no_bg_removal,3,9158,0.6632,Locomotive Men Cade Black Jeans,Jeans,Black,trousers,Men,False
+G042,no_bg_removal,4,31474,0.6626,Black Coffee  Brown Formal Trousers,Trousers,Brown,trousers,Men,False
+G042,no_bg_removal,5,56843,0.6588,John Players Men Blue Jeans,Jeans,Blue,trousers,Men,False
+G042,no_trimming,1,3912,0.6684,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G042,no_trimming,2,3918,0.6663,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G042,no_trimming,3,8949,0.6613,Indigo Nation Men ID Printed Grey Trousers,Trousers,Grey,trousers,Men,False
+G042,no_trimming,4,2306,0.6596,Nike Women Cuffed Black Capris,Capris,Black,trousers,Women,False
+G042,no_trimming,5,8844,0.6589,Scullers Men Scul Brown Trousers,Trousers,Brown,trousers,Men,False
+G042,no_group_filter,1,3912,0.6841,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G042,no_group_filter,2,8949,0.6837,Indigo Nation Men ID Printed Grey Trousers,Trousers,Grey,trousers,Men,False
+G042,no_group_filter,3,3918,0.6815,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G042,no_group_filter,4,2306,0.6801,Nike Women Cuffed Black Capris,Capris,Black,trousers,Women,False
+G042,no_group_filter,5,9158,0.6773,Locomotive Men Cade Black Jeans,Jeans,Black,trousers,Men,False
+G042,no_kids_filter,1,13671,0.6954,Levis Kids Blue Solid Jean,Jeans,Blue,trousers,Unisex,True
+G042,no_kids_filter,2,3912,0.6841,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G042,no_kids_filter,3,8949,0.6837,Indigo Nation Men ID Printed Grey Trousers,Trousers,Grey,trousers,Men,False
+G042,no_kids_filter,4,3918,0.6815,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G042,no_kids_filter,5,42003,0.6806,Gini and Jony Girls Elasticated Black Capris,Capris,Black,trousers,Girls,True
+G042,image_only,1,3912,0.7596,Urban Yoga Women Yoga Grey Capri,Capris,Grey,trousers,Women,False
+G042,image_only,2,3918,0.7505,Urban Yoga Men Grey  Bottom Yoga Pants,Track Pants,Grey,trousers,Men,False
+G042,image_only,3,9175,0.7435,Locomotive Men Banks Blue Jeans,Jeans,Blue,trousers,Men,False
+G042,image_only,4,3910,0.7429,Urban Yoga Women Yoga Green Capri,Capris,Green,trousers,Women,False
+G042,image_only,5,3907,0.7356,Urban Yoga Women's Fitted Yoga Cream Track Pant,Track Pants,Cream,trousers,Women,False

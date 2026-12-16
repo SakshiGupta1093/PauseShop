@@ -70,7 +70,9 @@ scripts/            download_assets.py, detect_image.py, extract_frames.py, crop
                     eval_detection.py (Fashionpedia val COCO AP), eval_speed.py (latency per step + cold start),
                     eval_retrieval.py (prepare / labels-sheet / score / synthetic-judgments; blind judge.html)
 data/index/         catalog.faiss, catalog_products.csv (row i = vector i), catalog_embeddings.npy  (git-ignored)
-eval/               tuning frames + labels + tuning results (small, committed); Phase 6 eval data later
+eval/               tuning frames + labels + tuning results (small, committed); Phase 6: eval_frames.txt (frozen
+                    test frames), eval_frame_candidates.csv, retrieval_test/ (the judging run: CSVs committed;
+                    judge.html, visuals/ and label_*.jpg git-ignored, regenerable with `prepare`)
 reports/figures/    Phase 6: result CSVs + small PNGs (detection, latency; retrieval after judging), committed
 data/ models/ outputs/ .venv/   git-ignored
 ```
@@ -282,10 +284,18 @@ c) **Warm-up on page load never fired** (found while testing): `lastWarmUp = 0` 
   closed (one 8 s outlier, CLIP 6.9 s), with 0.8 GB of 7.8 GB RAM free and the user's Chrome open. Nothing in these
   fixes adds per-pause work (people were already segmented for trimming). Close heavy apps before presenting.
 
-## Phase 6 (overnight 2026-12-13/14, user away; part 1 committed 2026-12-14; test frames NOT frozen)
+## Phase 6 (overnight 2026-12-13/14; part 1 committed 2026-12-14; test frames frozen 2026-12-15)
 User decisions (2026-12-13): test frames from Tears of Steel only (no Pexels); I draft the reference labels from
 crops and the user reviews them; keep the ~10 candidate shots that contain a Phase 5 sweep frame; pycocotools==2.0.11
 added; stats simple (P@5, good-list rate, hit@5 per setting; bootstrap CIs/tests only if quick).
+User decisions (2026-12-15):
+- Accept the 32 frames that pass the torso rule (option a). **We planned ~50 test frames, but the torso rule left 32.**
+- **Kids' products are NOT relevant**, even if type and colour fit (the scenario is shopping for what an adult on
+  screen wears). On the judging page, and also in the automatic both@5 rule + the synthetic test judgments.
+- **Outline covering two garments** (e.g. a tee + the jacket around it): judge it as the garment covering most of the
+  outline; flag only if roughly half and half. On the judging page (guide + flag checkbox text).
+- No pipeline results on the test frames may be shown to the user outside the blind judging page (no descriptions,
+  statuses, scores, products, skip counts). Do not print/show garments.csv or lists.csv of eval/retrieval_test.
 **Limitations to state in the report:**
 - Small cast, repeated outfits: test frames are held-out *frames*, not held-out *garments*; the same characters'
   clothes appear in tuning and test frames (from other shots/angles).
@@ -297,7 +307,7 @@ Decisions made overnight (my calls, review them):
   included a credits frame at 611 s.)
 - scipy is not installed and was not added: stats use numpy only (bootstrap) + an exact sign test (math.comb).
 
-### Step 1 done: test-frame candidates (NOT frozen; the user approves tomorrow)
+### Step 1 done: test frames (frozen 2026-12-15: 32 frames in `eval/eval_frames.txt`)
 `scripts/pick_eval_frames.py` (person model only; no clothing detector or search ran on these frames):
 137 shots (ffmpeg scene > 0.3, cuts cached in data/frames/tears_of_steel_720p/shot_cuts.txt); samples every 2 s
 at odd seconds from the .mov (same OpenCV seeking as the tuning frames); one frame per allowed shot (sample closest
@@ -308,11 +318,11 @@ to the shot middle; shots too short for a sample use their middle frame: that fi
 (the film is full of them); C01/C02 (11 s, 15 s) are rocket engines the person model took for people. 7 of the 32
 contain a frame seen in Phase 5. Marked sheets: `outputs/phase6/eval_candidates_sheet{1..3}_4.jpg` + `sheet4_2.jpg`
 (green = yes, red = no; earlier numbered sheets are older drafts).
-**32 < the ~50 planned.** Options for the user: (a) accept 32 frames (expect ~65 garments, ~1,050 judgments,
-~45 min judging) [my recommendation]; (b) narrow the tuning window from +-5 s to +-3 s: ~8 more shots, but they are
-neighbouring shots of tuning scenes (same people, reverse angles); (c) a 2nd frame from long shots: only C77/C78
-are >= 8 s. Loosening the torso rule (close-ups with a collar) would add frames with almost no garment to judge.
-Freeze with `python -m scripts.pick_eval_frames --freeze 50` after review (refuses to overwrite eval_frames.txt).
+**32 < the ~50 planned.** Options were: (a) accept 32 frames; (b) narrow the tuning window from +-5 s to +-3 s
+(~8 more shots, but neighbouring shots of tuning scenes); (c) a 2nd frame from long shots (only C77/C78 >= 8 s).
+**The user chose (a)** (2026-12-15), marks unchanged. Frozen with `python -m scripts.pick_eval_frames --freeze 50`:
+all 32 passing candidates, no random draw; the file header says ~50 were planned and only 32 passed
+(`freeze()` now adds that line whenever fewer pass than asked for).
 
 ### Step 2 done: detection on Fashionpedia val (`scripts/eval_detection.py`)
 Downloaded val_test2020.zip (236 MB; there is no val-only archive), extracted only the 1,158 validation images to
@@ -377,9 +387,11 @@ Nothing here is a result: tuning frames, and the judgments were synthetic or ran
   CLIP 19/23 (same as Phase 4). Fixed a pandas 3 deprecation (join suffixes).
 - Safety: judgment files with SYNTHETIC in the name get a "SYNTHETIC TEST DATA" watermark and header, and `score`
   refuses to write them to reports/figures. `score` refuses labels that fail the label check (next step).
-- Added a "Suggested guide" (collapsed) to the judging page: type families (T-shirt/polo/top; shirt/blouse;
-  sweater/sweatshirt/hoodie/cardigan; jacket/coat/blazer; jeans/trousers; track pants; shorts; skirt; dress/jumpsuit)
-  and colour families. **The user should check it matches how they want to judge** (it is in JUDGE_HTML).
+- Judging guide on the page (in JUDGE_HTML; open by default since 2026-12-15): type families (T-shirt/polo/top;
+  shirt/blouse; sweater/sweatshirt/hoodie/cardigan; jacket/coat/blazer; jeans/trousers; track pants; shorts; skirt;
+  dress/jumpsuit), colour families, and the user's two rules of 2026-12-15 (kids' products never relevant; two-garment
+  outlines judged as the majority garment, flagged only if about half/half). Main rule: same type + roughly the same
+  colour + made for adults.
 - Blinding limit (for the report): the judge never sees which setting found a product, but some products can only
   come from one setting (kids' names "Boys/Girls/Kids" -> no_kids_filter; another garment group -> no_group_filter).
 
@@ -394,9 +406,32 @@ on 4 words removed from the vocabulary ("leggings" x3, "raincoat"), which are ha
 Draft vs old labels (not independent: I wrote both): types/outerwear/patterns identical; differences = those vocabulary
 words, 1 hoodie dropped (G014), coat added (G035), Sweatshirts added (G027), 6 colour lists slightly wider
 (Rust for the red shirts, Multi, Grey/Black).
-Open questions for the user's judging/labels: (1) do kids' products count as relevant when type + colour fit? (decides
-what no_kids_filter measures); (2) outlines covering two garments (tee + the jacket around it, e.g. G032/G038): judge
-as the inner garment or flag as "outline wrong"?
+The two open questions (kids' products; two-garment outlines) were answered by the user on 2026-12-15 (see the top of
+"Phase 6").
+Note: on the tuning dry run with this draft, automatic both@5 of `full` is 0.373; the 0.351 in step 4 was with the old
+tuning labels (rechecked 2026-12-15: 0.351 with the old labels; the draft's colour lists are wider).
+
+### Step 6 done (2026-12-15): judging page + draft reference labels for the 32 TEST frames
+- `prepare --frames eval/eval_frames.txt --out eval/retrieval_test` (~3 min): **42 garments**, 819 unique
+  garment+product pairs + 202 cards in the 10 repeats = 1,021 cards on 52 pages (fewer than the ~65 garments
+  guessed). judge.html 6.8 MB. Its console output went to a scratch log; I only read the lines without app results
+  (no skip count, nothing per frame). Page checked without displaying it: data = only garment ids, frame/crop
+  images, product photos + names (no setting names, scores, descriptions); all products present; the new guide
+  text is in it. The JS is unchanged since the step 4 browser tests.
+- `eval/retrieval_test/labels_draft.csv` (42 rows): drafted by eye from label_sheet_*.jpg + the original frames,
+  **blind**: from garments.csv I read only garment_id, frame_name, garment and the detector's group (needed: CLIP
+  type words must belong to the group, and a group mismatch = wrong detection). Not read: status, skip reason,
+  detector label, descriptions, scores, lists.csv. Label check OK. Review sheets: label_review_1..5.jpg (notes now
+  wrap onto 2 lines instead of being cut at 85 characters).
+- Judgment calls to review: G021 = wrong_detection (lower half of the old man's long coat, detected as a skirt);
+  the dreadlocked scientist's white garment = "lab coat", outerwear unsure (could be a shirt); the man with glasses
+  wears a hooded anorak under purple hologram light, so its colour list is wide (White/Grey/Lavender/Purple/Mauve);
+  the old man's plaid garment (G006/G023/G041) = plaid shirt/coat, outerwear unsure; the patchwork coat allows
+  plain|plaid; outlines that also cover something else are described in the note (G002/G031/G039 green console,
+  G034 the gun, G038 the rope, G025 part of the tee) but I did not decide flags: that is the judge's call.
+- Same characters across shots share one label definition (red leather jacket x9, 2 of them back views with a wider
+  colour list; military jacket x5, lab coat x3,
+  anorak x5, patchwork coat x3, black fur-collar jacket x4), so the labels are consistent across shots.
 
 ## Known issues and notes for later phases
 - Class confusion between shirt and outwear (bus.jpg fleece, Tears of Steel military jacket and patterned jacket all
@@ -432,37 +467,33 @@ as the inner garment or flag as "outline wrong"?
   (committed f4ed3da, pushed)
 - [ ] Phase 6: evaluation scripts + figures. Part 1 (committed + pushed 2026-12-14): test-frame candidates (not frozen),
   Fashionpedia detection eval, latency benchmark, judging tool + scoring tested on tuning frames, label check.
-  Left: user review + freeze, prepare on test frames, labels, judging, scoring, write-up.
+  Part 2 (2026-12-15): user decisions, 32 test frames frozen, judging page + draft labels for the test frames.
+  Left: user reviews the labels, user judges, scoring, write-up.
 
 ## Next steps (start here in a new session)
-State on 2026-12-14 (morning, after the overnight run): Phases 1-5 + demo fixes committed and pushed (f4ed3da).
-Phase 6 steps 1-5 of the overnight list are done and committed as "Phase 6 (part 1)" (see "Phase 6" above).
-The test frames are NOT frozen yet: that needs the user's review first.
+State on 2026-12-15: Phases 1-5 + demo fixes + Phase 6 part 1 committed and pushed (f7e0b53). Phase 6 part 2
+(user decisions, frozen test frames, judging page + draft labels for the test frames, see step 6 above) is done;
+it is committed only if the user said yes (check `git log`).
 Same rules as always: one step at a time, show results, wait for the user's yes before committing.
+**Never show the user pipeline results on the test frames outside judge.html** (user rule, 2026-12-15).
 To see the demo: `.\.venv\Scripts\python.exe -m scripts.run_demo` (port 8000 must be free).
 
-### 1. User review (needs the user)
-1. **Test frames:** look at `outputs/phase6/eval_candidates_sheet{1..3}_4.jpg` + `sheet4_2.jpg` (green = passes the
-   torso rule) and `eval/eval_frame_candidates.csv` (torso_visible + note); change any yes/no; pick option (a) 32
-   frames [recommended], (b) +-3 s window, or (c) 2nd frames from long shots. Then freeze:
-   `python -m scripts.pick_eval_frames --freeze 50` (writes eval/eval_frames.txt; refuses to overwrite).
-2. **Judging guide:** check the rule + "Suggested guide" on the judging page (JUDGE_HTML in eval_retrieval.py), and
-   decide the two open questions (kids' products relevant if type + colour fit? two-garment outlines: judge or flag?).
-3. If the user changes yes/no marks in `eval/eval_frame_candidates.csv` or the judging guide, commit that with the
-   frozen `eval/eval_frames.txt`.
+### 1. Needs the user (in this order)
+1. **Review the draft labels:** `eval/retrieval_test/label_review_1..5.jpg` (crop + labels) and
+   `eval/retrieval_test/labels_draft.csv`. Save the corrected version as `eval/retrieval_test/labels.csv` and keep
+   the draft (shows what changed). Re-run `python -m scripts.eval_retrieval labels-sheet --run eval/retrieval_test
+   --labels eval/retrieval_test/labels.csv` (must say "Label check: OK").
+2. **Judge:** open `eval/retrieval_test/judge.html` (1,021 cards on 52 pages, ~45-60 min, can stop and continue:
+   progress is kept in the browser), then Export CSV into eval/retrieval_test/. Don't open garments.csv/lists.csv
+   before judging (they contain the settings' results).
 
-### 2. After the freeze (in this order)
-1. `python -m scripts.eval_retrieval prepare --frames eval/eval_frames.txt --out eval/retrieval_test` (~5 min).
-2. I draft the reference labels from `eval/retrieval_test/label_sheet_*.jpg` (copy labels_template.csv, fill it in,
-   blind to the pipeline output), run `labels-sheet` (format check + review sheet), the user reviews/corrects.
-3. The user judges in `eval/retrieval_test/judge.html` (~1,050 products for ~65 garments + repeats, ~45-60 min,
-   can stop and continue: progress is kept in the browser), then Export CSV into eval/retrieval_test/.
-4. `python -m scripts.eval_retrieval score --run eval/retrieval_test --judgments <csv> --labels <labels csv>`
-   -> reports/figures/ (retrieval_settings, cutoff_check, description_accuracy, ...). Commit garments.csv,
-   lists.csv, judging_items.csv, the judgments and labels; not judge.html (6+ MB, embeds images).
-5. Report: write up detection (step 2 table), latency (step 3 table), retrieval/description/cutoff results, plus the
+### 2. Then
+1. `python -m scripts.eval_retrieval score --run eval/retrieval_test --judgments <csv> --labels eval/retrieval_test/labels.csv`
+   -> reports/figures/ (retrieval_settings, cutoff_check, description_accuracy, ...). Commit the judgments, labels.csv
+   and the figures.
+2. Report: write up detection (step 2 table), latency (step 3 table), retrieval/description/cutoff results, plus the
    limitations listed in "Phase 6" (small cast / repeated outfits, Phase 5-seen shots, blinding limit, Fashionpedia
-   domain gap, 4-group mAP + approximate "top").
+   domain gap, 4-group mAP + approximate "top", 32 test frames instead of ~50).
 
 ### 3. Demo issues still open (not planned as fixes)
 Weak results that pass the cutoff (190 s blurry back view -> green T-shirt + Hanes hub; 570 s cargo pants -> grey

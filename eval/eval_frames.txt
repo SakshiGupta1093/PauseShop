@@ -1,0 +1,38 @@
+# TEST FRAMES for the Phase 6 evaluation, frozen before any result on them was looked at.
+# Chosen by scripts/pick_eval_frames.py: 32 of 32 candidates that passed the
+# rules (one per shot, person >= 3% of frame, no tuning shot or +-5 s of a tuning frame, no credits,
+# torso visible by eye); random draw with seed 5330 if more passed. Never tune on these.
+# Planned up to 50 frames; only 32 candidates passed the rules (mostly the torso
+# rule: the film is full of face close-ups), so all of them are used.
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0053.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0055.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0083.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0101.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0119.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0141.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0145.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0191.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0195.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0203.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0213.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0215.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0219.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0255.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0301.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0367.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0373.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0403.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0423.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0429.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0433.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0469.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0479.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0483.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0493.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0503.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0504.8s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0535.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0541.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0561.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0577.0s.jpg
+data/frames/tears_of_steel_720p/tears_of_steel_720p_t0719.0s.jpg

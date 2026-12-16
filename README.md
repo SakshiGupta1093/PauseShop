@@ -142,11 +142,18 @@ python -m scripts.eval_speed
 # Retrieval, judged blind by hand: six settings (full system, no background removal, no person
 # trimming, no group filter, no kidswear filter, image only), products pooled per garment
 python -m scripts.eval_retrieval prepare --frames eval/eval_frames.txt --out eval/retrieval_test
+python -m scripts.eval_retrieval labels-sheet --run eval/retrieval_test --labels eval/retrieval_test/labels.csv
 #   -> open eval/retrieval_test/judge.html, judge, Export CSV
 python -m scripts.eval_retrieval score --run eval/retrieval_test --judgments path\to\judgments.csv --labels path\to\labels.csv
 ```
 
 Results (CSV + PNG) are written to `reports/figures/`, never overwriting earlier files.
+
+Test frames: `eval/eval_frames.txt`, 32 Tears of Steel frames, frozen before any result on them was
+looked at. About 50 were planned, but only 32 candidate shots show a person's torso (the film is full of
+face close-ups). Judging rule: a product is relevant if it is the same type of garment, roughly the same
+colour and made for adults (kids' products never count). An outline that covers two garments is judged
+as the garment that covers most of it.
 
 ## Project layout
 

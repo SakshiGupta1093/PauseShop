@@ -18,6 +18,10 @@ descriptions or detector labels, so the judge cannot tell which setting found wh
 which product is kept in lists.csv, which the page never loads. 10 garments come back at the end, products
 reshuffled and unannounced, to measure the judge's self-agreement.
 
+Judging rules (user decisions, also on the page): relevant = same type family + roughly the same colour + an
+adult product (kids' products are never relevant: the scenario is shopping for what an adult on screen wears).
+An outline covering two garments is judged as the garment covering most of it; flagged only if about half/half.
+
 Subcommands (from the repo root):
     prepare --frames eval/eval_frames.txt --out eval/retrieval_test
         runs the six variants; writes garments.csv, lists.csv, judging_items.csv, run_info.txt,
@@ -42,6 +46,7 @@ import hashlib
 import json
 import math
 import random
+import textwrap
 from pathlib import Path
 
 import cv2
@@ -303,16 +308,20 @@ JUDGE_HTML = r"""<!DOCTYPE html>
   <button id="export">Export CSV</button>
 </header>
 <div class="rule">
-  Click every product that is <b>relevant</b>: the <b>same type</b> of garment as the outlined one and
-  <b>roughly the same colour</b>. Unmarked products count as not relevant once you go on.
+  Click every product that is <b>relevant</b>: the <b>same type</b> of garment as the outlined one,
+  <b>roughly the same colour</b>, and <b>made for adults</b>. Unmarked products count as not relevant once you go on.
   <span class="muted">Keys: &rarr; or Enter = next, &larr; = previous. Your progress is saved in this browser.</span>
-  <details><summary class="muted">Suggested guide (to keep the judging consistent; change it in scripts/eval_retrieval.py)</summary>
+  <details open><summary class="muted">Judging guide (the same rules for every garment)</summary>
     <ul class="muted">
       <li>Same type = same family: T-shirt / polo / top &middot; shirt / blouse &middot; sweater / sweatshirt / hoodie /
         cardigan &middot; jacket / coat / blazer &middot; jeans / trousers &middot; track pants / joggers &middot;
         shorts &middot; skirt &middot; dress / jumpsuit.</li>
       <li>Roughly the same colour = the same main colour family (navy &asymp; dark blue, black &asymp; charcoal,
         beige &asymp; cream &asymp; khaki). For patterned garments, judge the main colour.</li>
+      <li><b>Kids' products are never relevant</b>, even when type and colour fit: we are shopping for what an adult
+        on screen wears. Look for Kids / Boys / Girls / Teens / Infant / Baby in the name.</li>
+      <li><b>Outline covering two garments</b> (e.g. a T-shirt plus the open jacket around it): judge it as the garment
+        that covers most of the outline. Tick the flag only when the two are roughly half and half.</li>
       <li>Judge from the photo and the name together (catalog photos are tiny).</li>
     </ul>
   </details>
@@ -322,7 +331,8 @@ JUDGE_HTML = r"""<!DOCTYPE html>
     <img id="frame" alt="frame with the garment outlined">
     <img id="crop" alt="close-up of the garment">
     <label class="flag"><input type="checkbox" id="flag">
-      <span>Not a real garment, or the outline is wrong (two garments, mostly background...). Skips its products.</span></label>
+      <span>Not a real garment, or the outline is wrong: mostly background, or two garments in roughly equal
+        parts (if one garment covers most of it, judge that one). Skips its products.</span></label>
   </div>
   <div id="grid" class="grid"></div>
 </main>
@@ -476,7 +486,7 @@ def check_labels(garments: pd.DataFrame, labels: pd.DataFrame) -> list[str]:
 
 def save_label_sheets(run: Path, garments: pd.DataFrame, labels: pd.DataFrame | None, per_sheet: int = 10) -> list[Path]:
     """Two garments per row: frame thumbnail with the outline, the close crop, and a caption."""
-    tile_w, tile_h, caption_h = 760, 300, 0 if labels is None else 150
+    tile_w, tile_h, caption_h = 760, 300, 0 if labels is None else 178
     tiles = []
     label_rows = labels.fillna("").set_index("row") if labels is not None else None   # blank, not "nan"
     for g in garments.itertuples():
@@ -497,9 +507,10 @@ def save_label_sheets(run: Path, garments: pd.DataFrame, labels: pd.DataFrame | 
             lab = label_rows.loc[g.garment_id]
             lines = [f"{lab.ref_type} | outerwear: {lab.is_outerwear} | pattern: {lab.ok_patterns}",
                      f"CLIP types: {lab.ok_clip_types}", f"catalog types: {lab.ok_article_types}",
-                     f"colours: {lab.ok_colours}", f"note: {lab.note}"]
+                     f"colours: {lab.ok_colours}"]
+            lines += textwrap.wrap(f"note: {lab.note}", 85, subsequent_indent="  ")[:2]   # note: up to 2 lines
             for n, line in enumerate(lines):
-                colour = (90, 90, 90) if line.startswith("note") else (0, 0, 160)
+                colour = (90, 90, 90) if n >= 4 else (0, 0, 160)      # the note in grey
                 cv2.putText(tile, str(line)[:85], (8, tile_h + 22 + 28 * n), cv2.FONT_HERSHEY_SIMPLEX, 0.55, colour, 1)
         cv2.rectangle(tile, (0, 0), (tile_w - 1, tile.shape[0] - 1), (200, 200, 200), 2)
         tiles.append(tile)
@@ -727,9 +738,11 @@ def score_with_labels(garments, lists, relevance, labels, colour_to_catalog, out
     auto = lists[lists.garment_id.isin(real.garment_id)].copy()
     auto["type_fit"] = [a in split(lab.loc[g, "ok_article_types"]) for g, a in zip(auto.garment_id, auto.article_type)]
     auto["colour_fit"] = [c in split(lab.loc[g, "ok_colours"]) for g, c in zip(auto.garment_id, auto.base_colour)]
-    auto["both_fit"] = auto.type_fit & auto.colour_fit
+    # Kids' products never count, as in the human judging (only no_kids_filter can contain them).
+    auto["both_fit"] = auto.type_fit & auto.colour_fit & ~auto.kidswear.astype(bool)
     both = auto.groupby("setting")["both_fit"].mean().reindex(SETTINGS).round(3)
-    say("Automatic both@5 per setting (Phase 4 metric): " + ", ".join(f"{s} {v}" for s, v in both.items()))
+    say("Automatic both@5 per setting (Phase 4 metric; kids' products count as not relevant): "
+        + ", ".join(f"{s} {v}" for s, v in both.items()))
     auto["human"] = [relevance.get((g, p)) for g, p in zip(auto.garment_id, auto.product_id)]
     pairs = auto.dropna(subset=["human"]).drop_duplicates(["garment_id", "product_id"])
     if len(pairs):
@@ -791,7 +804,7 @@ def save_cutoff_figure(sweep: pd.DataFrame, cutoff: float, path: Path, synthetic
 # ---------------------------------------------------------------------------
 
 def synthetic_judgments(run: Path, labels_file: Path) -> Path:
-    """Judgments made from the reference labels (type AND colour fit), with 5% of repeat labels flipped."""
+    """Judgments made from the reference labels (type AND colour fit, adult product), with 5% of repeat labels flipped."""
     lists = pd.read_csv(run / "lists.csv").drop_duplicates(["garment_id", "product_id"]).set_index(["garment_id", "product_id"])
     labels = pd.read_csv(labels_file).set_index("row")
     items = pd.read_csv(run / "judging_items.csv")
@@ -802,7 +815,8 @@ def synthetic_judgments(run: Path, labels_file: Path) -> Path:
         flag = int(lab.ref_type == "wrong_detection")
         for pid in map(int, item.products.split("|")):
             p = lists.loc[(item.garment_id, pid)]
-            rel = int(p.article_type in split(lab.ok_article_types) and p.base_colour in split(lab.ok_colours))
+            rel = int(p.article_type in split(lab.ok_article_types) and p.base_colour in split(lab.ok_colours)
+                      and not p.kidswear)
             if item.repeat and rng.random() < 0.05:
                 rel = 1 - rel
             rows.append({"item": item.item, "garment_id": item.garment_id, "repeat": item.repeat, "product_id": pid,

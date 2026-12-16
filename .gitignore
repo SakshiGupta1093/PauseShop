@@ -43,6 +43,13 @@ runs/
 *.npz
 *.pkl
 
+# Phase 6 judging runs: the judging page (several MB, embeds images) and the crop images and
+# sheets can be regenerated with `python -m scripts.eval_retrieval prepare` (same seed, same page).
+eval/retrieval_*/judge.html
+eval/retrieval_*/visuals/
+eval/retrieval_*/label_sheet_*.jpg
+eval/retrieval_*/label_review_*.jpg
+
 # Dataset archives
 *.zip
 *.tar

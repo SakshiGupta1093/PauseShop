@@ -185,6 +185,9 @@ def freeze(count: int) -> None:
               f"# Chosen by scripts/pick_eval_frames.py: {len(chosen)} of {len(passing)} candidates that passed the\n"
               "# rules (one per shot, person >= 3% of frame, no tuning shot or +-5 s of a tuning frame, no credits,\n"
               f"# torso visible by eye); random draw with seed {FREEZE_SEED} if more passed. Never tune on these.\n")
+    if len(passing) < count:
+        header += (f"# Planned up to {count} frames; only {len(passing)} candidates passed the rules (mostly the torso\n"
+                   "# rule: the film is full of face close-ups), so all of them are used.\n")
     EVAL_FRAMES.write_text(header + "\n".join(chosen["frame"]) + "\n")
     print(f"-> {EVAL_FRAMES}: {len(chosen)} frames")
 

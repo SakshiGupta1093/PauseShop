@@ -1,0 +1,6 @@
+frames file: eval\eval_frames.txt (32 frames)
+garments: 42 (5 skipped by the app, still judged)
+products to judge: 819 unique garment+product pairs (+ repeats: 202), instead of 1260 without pooling
+settings: full, no_bg_removal, no_trimming, no_group_filter, no_kids_filter, image_only
+config: TRIM_MASKS_TO_PERSON=True REQUIRE_WEARER=True FUSE_TEXT_WITH_IMAGE=True TEXT_WEIGHT=0.4 NO_GOOD_MATCH_SCORE=0.7
+seed: 5330, repeats: 10
