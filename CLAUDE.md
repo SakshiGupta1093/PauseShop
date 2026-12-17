@@ -432,6 +432,52 @@ tuning labels (rechecked 2026-12-15: 0.351 with the old labels; the draft's colo
 - Same characters across shots share one label definition (red leather jacket x9, 2 of them back views with a wider
   colour list; military jacket x5, lab coat x3,
   anorak x5, patchwork coat x3, black fur-collar jacket x4), so the labels are consistent across shots.
+- **User review (2026-12-17) -> `eval/retrieval_test/labels.csv`** (the draft is kept; 7 rows differ): G002, G034,
+  G039 = wrong_detection (outline mostly the green console / about half the white gun / head + console about as
+  much as the anorak); patchwork coat G007/G011/G015 colours trimmed to Brown|Olive|Khaki|Coffee Brown|Multi;
+  G027 kept: I checked the dark right part of its outline against the original frame: it is the shadowed right
+  side of his own jacket (leather lapel, dark red knitted trim); the woman's olive jacket only touches the outline's
+  edge. Everything else unchanged. Wrong detections now: G002, G021, G034, G039. Label check OK.
+  "wrong_detection" only removes a garment from the description scores; the retrieval scores use the judge's flags,
+  so the user should flag those outlines on the judging page too (consistent with the half/half rule).
+
+### Step 7 done (2026-12-17): judging + scoring on the TEST frames (these are the evaluation results)
+- Judgments: `eval/retrieval_test/judgments_retrieval_test.csv` (copied unchanged from Downloads). Checked complete:
+  52/52 pages, 1,021 rows, every page's products match judging_items.csv, flags constant per page, 10 repeats.
+  The user flagged G001, G002, G031 (labels.csv says wrong detection: G002, G021, G034, G039). Kept as judged
+  (flags were made blind; changing them after seeing results would be post hoc). Sensitivity: also dropping the
+  labelled wrong detections (33 garments) gives full P@5 0.103 and the same ranking of settings.
+- App statuses on the 42 test garments: 18 shown, 19 no good match, 5 skipped. Retrieval scored on the 35 searched,
+  unflagged garments. `score` -> reports/figures/: retrieval_settings.csv/.png, retrieval_per_garment.csv,
+  retrieval_trim_subset.csv, cutoff_check.csv/.png, description_accuracy.csv, description_per_garment.csv,
+  retrieval_summary.txt; plus (new in `score`, made for this run from retrieval_per_garment.csv without re-running
+  everything) cutoff_shown_vs_hidden.csv + cutoff_scatter.png.
+| setting | P@5 | good list | hit@5 | P@5 vs full (95% CI) | better/worse/same | sign p |
+|---|---|---|---|---|---|---|
+| full | 0.097 | 0.029 | 0.343 | | | |
+| no_bg_removal | 0.097 | 0.057 | 0.314 | 0.000 [-0.057, 0.071] | 7/7/21 | 1.00 |
+| no_trimming | 0.086 | 0.057 | 0.257 | -0.011 [-0.041, 0.032] | 2/5/28 | 0.45 |
+| no_group_filter | 0.051 | 0.029 | 0.200 | -0.046 [-0.088, -0.013] | 1/8/26 | 0.039 |
+| no_kids_filter | 0.034 | 0.029 | 0.114 | -0.063 [-0.100, -0.032] | 0/10/25 | 0.002 |
+| image_only | 0.051 | 0.029 | 0.143 | -0.046 [-0.106, 0.006] | 3/10/22 | 0.092 |
+- Only 1 good list (>= 3/5) of 35 for the full system, so the good-list rate says little; P@5 and hit@5 carry it.
+  Low overall: most searched test garments are outerwear (26 of the 35 are tops labelled outerwear yes) while the
+  catalog has ~300 outerwear items among 17.6k (mostly T-shirts/shirts/kurtas, 60x80 photos).
+- Group and kids filters can only help by construction when the detector's group is right (unfiltered in-group /
+  adult hits are a prefix of the filtered list); the one garment where no_group_filter won is G021 (coat bottom
+  detected as a skirt). Trimming changed only 8 masks (full 0.10 vs no_trimming 0.05 P@5 on those, n.s.).
+- Cutoff 0.70: hides 18 lists (0 good) and shows 17 (1 good), but the hidden lists held about as much relevant
+  content (8 vs 9 relevant products, hit@5 0.39 vs 0.29); rank correlation score vs relevant count -0.08. The
+  tuning-frame pattern (everything below 0.70 bad) does not carry over as a quality signal.
+- Skipped: "too small" dropped G023 (4/5 relevant, the only other good list) and G042 (2/5); "not worn by a
+  person" dropped G002 and G034, exactly the two outlines the user labelled mostly console / half gun.
+- Self-agreement (10 repeats, 202 product labels): 97.5% identical, Cohen's kappa 0.77; flags 10/10 identical.
+- Descriptions (35 real searched garments, labels.csv): type 24/35 (0.69), colour 27/35 (0.77), pattern 23/35
+  (0.66), whole 16/35 (0.46). All 12 pattern errors are "printed"/"floral" on plain garments (hologram overlays,
+  harness gear, knitted trim); type errors mostly the red leather jacket called coat/blouse/t-shirt. Outerwear: CLIP
+  22/26 vs detector 5/26, but every clear-answer top is outerwear, so this measures jacket recall only.
+- Automatic both@5 (kids not relevant): full 0.154, no_bg 0.154, no_trim 0.154, no_group 0.086, no_kids 0.086,
+  image_only 0.040; agrees with the human labels on 94.3% of 650 pairs (more lenient than the judge).
 
 ## Known issues and notes for later phases
 - Class confusion between shirt and outwear (bus.jpg fleece, Tears of Steel military jacket and patterned jacket all
@@ -468,30 +514,18 @@ tuning labels (rechecked 2026-12-15: 0.351 with the old labels; the draft's colo
 - [ ] Phase 6: evaluation scripts + figures. Part 1 (committed + pushed 2026-12-14): test-frame candidates (not frozen),
   Fashionpedia detection eval, latency benchmark, judging tool + scoring tested on tuning frames, label check.
   Part 2 (2026-12-15): user decisions, 32 test frames frozen, judging page + draft labels for the test frames.
-  Left: user reviews the labels, user judges, scoring, write-up.
+  Labels reviewed by the user, judging done, scored (2026-12-17, step 7). Left: write-up.
 
 ## Next steps (start here in a new session)
-State on 2026-12-15: Phases 1-5 + demo fixes + Phase 6 part 1 committed and pushed (f7e0b53). Phase 6 part 2
-(user decisions, frozen test frames, judging page + draft labels for the test frames, see step 6 above) is done;
-it is committed only if the user said yes (check `git log`).
+State on 2026-12-17: Phases 1-5 + demo fixes + Phase 6 parts 1 and 2 committed and pushed (part 2 = 97ab149).
+Labels reviewed, judging done and scored (step 7); check `git log` for whether that is committed.
 Same rules as always: one step at a time, show results, wait for the user's yes before committing.
-**Never show the user pipeline results on the test frames outside judge.html** (user rule, 2026-12-15).
+Judging is finished, so the "no pipeline results on the test frames" rule no longer applies. Never re-judge or
+change flags/labels after seeing results.
 To see the demo: `.\.venv\Scripts\python.exe -m scripts.run_demo` (port 8000 must be free).
 
-### 1. Needs the user (in this order)
-1. **Review the draft labels:** `eval/retrieval_test/label_review_1..5.jpg` (crop + labels) and
-   `eval/retrieval_test/labels_draft.csv`. Save the corrected version as `eval/retrieval_test/labels.csv` and keep
-   the draft (shows what changed). Re-run `python -m scripts.eval_retrieval labels-sheet --run eval/retrieval_test
-   --labels eval/retrieval_test/labels.csv` (must say "Label check: OK").
-2. **Judge:** open `eval/retrieval_test/judge.html` (1,021 cards on 52 pages, ~45-60 min, can stop and continue:
-   progress is kept in the browser), then Export CSV into eval/retrieval_test/. Don't open garments.csv/lists.csv
-   before judging (they contain the settings' results).
-
-### 2. Then
-1. `python -m scripts.eval_retrieval score --run eval/retrieval_test --judgments <csv> --labels eval/retrieval_test/labels.csv`
-   -> reports/figures/ (retrieval_settings, cutoff_check, description_accuracy, ...). Commit the judgments, labels.csv
-   and the figures.
-2. Report: write up detection (step 2 table), latency (step 3 table), retrieval/description/cutoff results, plus the
+### 1. Next
+1. Report: write up detection (step 2 table), latency (step 3 table), retrieval/description/cutoff results, plus the
    limitations listed in "Phase 6" (small cast / repeated outfits, Phase 5-seen shots, blinding limit, Fashionpedia
    domain gap, 4-group mAP + approximate "top", 32 test frames instead of ~50).
 

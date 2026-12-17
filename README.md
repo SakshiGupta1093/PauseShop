@@ -153,7 +153,8 @@ Test frames: `eval/eval_frames.txt`, 32 Tears of Steel frames, frozen before any
 looked at. About 50 were planned, but only 32 candidate shots show a person's torso (the film is full of
 face close-ups). Judging rule: a product is relevant if it is the same type of garment, roughly the same
 colour and made for adults (kids' products never count). An outline that covers two garments is judged
-as the garment that covers most of it.
+as the garment that covers most of it. The judgments and reference labels are in `eval/retrieval_test/`;
+the retrieval, cutoff and description results are summarised in `reports/figures/retrieval_summary.txt`.
 
 ## Project layout
 

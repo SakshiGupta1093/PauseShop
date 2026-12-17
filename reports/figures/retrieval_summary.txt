@@ -1,0 +1,44 @@
+run: eval\retrieval_test
+judgments: eval\retrieval_test\judgments_retrieval_test.csv
+garments: 42, judged 42, flagged as not a real garment / wrong outline: 3
+flagged per app status: no_good_match 1 of 19, shown 1 of 18, skipped 1 of 5
+
+Retrieval on 35 garments the app searches (good list = at least 3 of 5 relevant):
+        setting  garments  p_at_5  good_list  hit_at_5  p_at_1
+           full        35   0.097      0.029     0.343   0.086
+  no_bg_removal        35   0.097      0.057     0.314   0.086
+    no_trimming        35   0.086      0.057     0.257   0.086
+no_group_filter        35   0.051      0.029     0.200   0.029
+ no_kids_filter        35   0.034      0.029     0.114   0.029
+     image_only        35   0.051      0.029     0.143   0.057
+
+Paired differences with the full system (95% bootstrap CI over frames; sign test on per-garment P@5):
+        setting  p_at_5_diff_vs_full   p_at_5_diff_ci  good_list_diff_vs_full good_list_diff_ci garments_better/worse/same  sign_test_p
+  no_bg_removal               -0.000  [-0.057, 0.071]                   0.029   [-0.061, 0.138]                     7/7/21        1.000
+    no_trimming               -0.011  [-0.041, 0.032]                   0.029    [0.000, 0.103]                     2/5/28        0.453
+no_group_filter               -0.046 [-0.088, -0.013]                   0.000    [0.000, 0.000]                     1/8/26        0.039
+ no_kids_filter               -0.063 [-0.100, -0.032]                   0.000    [0.000, 0.000]                    0/10/25        0.002
+     image_only               -0.046  [-0.106, 0.006]                   0.000   [-0.081, 0.088]                    3/10/22        0.092
+
+Only the 8 garments whose mask trimming changed (full vs no_trimming):
+    setting  garments  p_at_5  good_list  hit_at_5
+       full         8    0.10        0.0     0.375
+no_trimming         8    0.05        0.0     0.125
+
+'No good match' cutoff 0.7 on 35 full-system lists: shown 17 (1 good, 16 bad), hidden 18 (0 good, 18 bad)
+good-list rate of the lists the app shows: 0.059 (all lists: 0.029)
+
+Skipped garments (judged anyway): not worn by a person: 1 garments, good lists 0, too fragmented: 1 garments, good lists 0, too small: 2 garments, good lists 1
+Skipped garments the judge flagged as not a real garment: not worn by a person 1/2, too fragmented 0/1, too small 0/2
+
+Self-agreement on 10 repeated garments: 0.975 of 202 product labels identical, Cohen's kappa 0.770; flag identical for 10/10 garments
+
+Description accuracy on 35 real garments the app searches (reference labels):
+             part  correct  garments  accuracy
+             type       24        35     0.686
+           colour       27        35     0.771
+          pattern       23        35     0.657
+whole description       16        35     0.457
+Shirt vs jacket on 26 tops with a clear answer: detector right 5, CLIP description right 22
+Automatic both@5 per setting (Phase 4 metric; kids' products count as not relevant): full 0.154, no_bg_removal 0.154, no_trimming 0.154, no_group_filter 0.086, no_kids_filter 0.086, image_only 0.04
+Automatic rule vs human judgment on 650 unique pairs: agree 0.943

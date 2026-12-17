@@ -1,0 +1,7 @@
+part,correct,garments,accuracy
+type,24,35,0.686
+colour,27,35,0.771
+pattern,23,35,0.657
+whole description,16,35,0.457
+outerwear yes/no: detector,5,26,0.192
+outerwear yes/no: CLIP,22,26,0.846

@@ -1,0 +1,36 @@
+garment_id,frame_name,garment,detector_label,ref_type,desc_text,type_ok,colour_ok,pattern_ok
+G001,tears_of_steel_720p_t0053.0s,1,long sleeved shirt,lab coat,light blue printed jacket,True,False,False
+G003,tears_of_steel_720p_t0055.0s,1,long sleeved shirt,hooded anorak,purple floral jacket,True,True,False
+G004,tears_of_steel_720p_t0055.0s,2,long sleeved shirt,lab coat,beige printed jacket,True,True,False
+G005,tears_of_steel_720p_t0145.0s,1,long sleeved shirt,plaid overshirt,navy blue plaid blouse,False,True,True
+G006,tears_of_steel_720p_t0191.0s,1,short sleeved shirt,plaid shirt/coat,green plaid jacket,True,True,True
+G008,tears_of_steel_720p_t0195.0s,2,long sleeved outwear,military jacket,brown leather jacket,True,True,True
+G009,tears_of_steel_720p_t0195.0s,3,long sleeved shirt,leather jacket,maroon coat,False,True,True
+G010,tears_of_steel_720p_t0203.0s,1,long sleeved shirt,leather jacket,maroon leather jacket,True,True,True
+G011,tears_of_steel_720p_t0203.0s,2,long sleeved outwear,patchwork coat,blue plaid coat,True,False,True
+G012,tears_of_steel_720p_t0203.0s,3,long sleeved shirt,military jacket,brown jacket,True,True,True
+G013,tears_of_steel_720p_t0213.0s,1,long sleeved shirt,hooded anorak,pink floral jacket,True,False,False
+G014,tears_of_steel_720p_t0213.0s,2,long sleeved shirt,lab coat,pink printed sweatshirt,False,False,False
+G015,tears_of_steel_720p_t0215.0s,1,long sleeved outwear,patchwork coat,olive green plaid jacket,True,True,True
+G016,tears_of_steel_720p_t0215.0s,2,long sleeved shirt,leather jacket,maroon floral blouse,False,True,False
+G017,tears_of_steel_720p_t0219.0s,1,long sleeved shirt,leather jacket,pink printed jacket,True,True,False
+G018,tears_of_steel_720p_t0255.0s,1,long sleeved shirt,leather jacket,maroon coat,True,True,True
+G019,tears_of_steel_720p_t0255.0s,2,trousers,trousers,brown cargo pants,True,True,True
+G020,tears_of_steel_720p_t0255.0s,3,long sleeved shirt,jacket,olive green printed jacket,True,False,False
+G022,tears_of_steel_720p_t0255.0s,5,trousers,trousers,olive green cargo pants,True,True,True
+G024,tears_of_steel_720p_t0301.0s,1,trousers,jeans,black printed track pants,False,True,False
+G025,tears_of_steel_720p_t0301.0s,2,long sleeved outwear,jacket,navy blue jacket,True,True,True
+G026,tears_of_steel_720p_t0367.0s,1,long sleeved shirt,military jacket,brown leather jacket,True,True,True
+G027,tears_of_steel_720p_t0373.0s,1,long sleeved shirt,leather jacket,maroon coat,False,True,True
+G028,tears_of_steel_720p_t0373.0s,2,long sleeved shirt,military jacket,brown jacket,True,True,True
+G029,tears_of_steel_720p_t0403.0s,1,long sleeved shirt,military jacket,brown jacket,True,True,True
+G030,tears_of_steel_720p_t0403.0s,2,long sleeved shirt,leather jacket,brown leather jacket,True,True,True
+G031,tears_of_steel_720p_t0423.0s,1,long sleeved shirt,hooded anorak,purple coat,True,True,True
+G032,tears_of_steel_720p_t0429.0s,1,long sleeved shirt,leather jacket,brown t-shirt,False,True,True
+G033,tears_of_steel_720p_t0433.0s,1,long sleeved shirt,jacket,navy blue jacket,True,True,True
+G035,tears_of_steel_720p_t0469.0s,2,long sleeved shirt,protective jacket,beige coat,True,True,True
+G036,tears_of_steel_720p_t0483.0s,1,long sleeved outwear,jacket,blue printed jacket,True,False,False
+G037,tears_of_steel_720p_t0493.0s,1,long sleeved shirt,jacket,blue printed hoodie,False,True,False
+G038,tears_of_steel_720p_t0503.0s,1,long sleeved shirt,jacket,blue printed shirt,False,False,False
+G040,tears_of_steel_720p_t0561.0s,1,long sleeved shirt,leather jacket,brown coat,False,True,True
+G041,tears_of_steel_720p_t0577.0s,1,long sleeved outwear,plaid shirt/coat,brown plaid hoodie,False,False,True

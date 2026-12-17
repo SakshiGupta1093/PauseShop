@@ -671,6 +671,12 @@ def score(run: Path, judgments_file: Path, labels_file: Path | None, out: Path) 
     sweep = pd.DataFrame(sweep).round(3)
     sweep.to_csv(free_path(out / "cutoff_check.csv"), index=False)
     save_cutoff_figure(sweep, cutoff, free_path(out / "cutoff_check.png"), synthetic)
+    # When good lists are rare the sweep says little, so also compare what the shown and hidden lists contained.
+    split_table = cutoff_shown_vs_hidden(full_lists, cutoff)
+    say("Shown vs hidden lists (relevant products, P@5, hit@5):")
+    say(split_table.to_string(index=False))
+    split_table.to_csv(free_path(out / "cutoff_shown_vs_hidden.csv"), index=False)
+    save_cutoff_scatter(full_lists, cutoff, free_path(out / "cutoff_scatter.png"), synthetic)
 
     # Garments the app skips: would their lists have been bad?
     skipped = per[(per.setting == "full") & (per.status_full == "skipped")].merge(garments[["garment_id", "skip_reason"]])
@@ -747,6 +753,63 @@ def score_with_labels(garments, lists, relevance, labels, colour_to_catalog, out
     pairs = auto.dropna(subset=["human"]).drop_duplicates(["garment_id", "product_id"])
     if len(pairs):
         say(f"Automatic rule vs human judgment on {len(pairs)} unique pairs: agree {(pairs.both_fit == (pairs.human == 1)).mean():.3f}")
+
+
+def rank_correlation(a: pd.Series, b: pd.Series) -> float:
+    """Spearman's rank correlation, from pandas ranks (scipy is not installed)."""
+    return float(a.rank().corr(b.rank()))
+
+
+def cutoff_shown_vs_hidden(full_lists: pd.DataFrame, cutoff: float) -> pd.DataFrame:
+    """The full system's lists split by the 'no good match' cutoff: how much relevant content each side had."""
+    rows = []
+    for name, part in [("shown (score >= cutoff)", full_lists[full_lists.best_image_score >= cutoff]),
+                       ("hidden (score < cutoff)", full_lists[full_lists.best_image_score < cutoff])]:
+        rows.append({"lists": name, "count": len(part), "relevant_products": int(part.relevant.sum()),
+                     "p_at_5": round(part.p_at_5.mean(), 3), "hit_at_5": round(part.hit_at_5.mean(), 3),
+                     "good_lists": int(part.good_list.sum())})
+    table = pd.DataFrame(rows)
+    # Does a higher best-image score go with more relevant products at all? (same value on both rows)
+    table["rank_corr_score_vs_relevant"] = round(rank_correlation(full_lists.best_image_score, full_lists.relevant), 3)
+    return table
+
+
+def save_cutoff_scatter(full_lists: pd.DataFrame, cutoff: float, path: Path, synthetic: bool = False) -> None:
+    """One dot per full-system list: its best image similarity (x) against the relevant products in its top 5 (y)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    text, muted = "#191919", "#666666"                  # text inks; series colours only on the marks
+    rng = np.random.default_rng(SEED)                   # small vertical jitter so equal counts don't hide each other
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    groups = [("shown by the app", full_lists.best_image_score >= cutoff, "#257de0", "o"),
+              ("hidden as 'no good match'", full_lists.best_image_score < cutoff, "#f47230", "s")]
+    for name, selected, colour, marker in groups:       # marker shape too, so the groups don't rely on colour alone
+        part = full_lists[selected]
+        jittered = part.relevant + rng.uniform(-0.15, 0.15, len(part))
+        ax.scatter(part.best_image_score, jittered, s=64, c=colour, marker=marker, edgecolors="white",
+                   linewidths=1.5, zorder=3, label=f"{name} ({len(part)} lists)")
+    ax.axvline(cutoff, color=muted, ls="--", lw=1.2, zorder=2)
+    ax.text(cutoff, 5.3, f" cutoff {cutoff}", color=muted, fontsize=9, va="center")
+    ax.axhline(GOOD_LIST - 0.5, color="#bbbbbb", lw=1, ls=":", zorder=1)
+    ax.text(ax.get_xlim()[0], GOOD_LIST - 0.38, f" good list: {GOOD_LIST} or more of 5", color=muted, fontsize=9)
+    ax.set_ylim(-0.5, 5.6)
+    ax.set_yticks(range(6))
+    ax.set_xlabel("best image similarity of the list (the score the cutoff uses)", color=text)
+    ax.set_ylabel("relevant products in the top 5 (judged)", color=text)
+    rho = rank_correlation(full_lists.best_image_score, full_lists.relevant)
+    ax.set_title(f"Similarity score vs judged relevance ({len(full_lists)} lists, rank correlation {rho:.2f})",
+                 fontsize=11, color=text)
+    ax.tick_params(colors=muted)
+    for side in ["top", "right"]:
+        ax.spines[side].set_visible(False)
+    ax.grid(alpha=0.25)
+    ax.legend(fontsize=9, loc="upper left", frameon=False, labelcolor=text)
+    if synthetic:
+        mark_synthetic(fig)
+    fig.tight_layout()
+    fig.savefig(path, dpi=130)
+    plt.close(fig)
 
 
 def mark_synthetic(fig) -> None:
