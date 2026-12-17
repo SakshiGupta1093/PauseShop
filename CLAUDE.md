@@ -545,20 +545,25 @@ credits + QR to the repo, and a 3-minute talk script. Preview shown to the user 
   Fashionpedia detection eval, latency benchmark, judging tool + scoring tested on tuning frames, label check.
   Part 2 (2026-12-15): user decisions, 32 test frames frozen, judging page + draft labels for the test frames.
   Labels reviewed by the user, judging done, scored (2026-12-17, step 7; committed e34c8e1, pushed).
-  Poster + talk script (2026-12-17, see "Poster"). Left: report write-up.
+  Poster + talk script (2026-12-17, committed e305b6f, pushed). Report: first full draft (2026-12-17), waiting
+  for the user's review.
 
 ## Next steps (start here in a new session)
 State on 2026-12-17: Phases 1-5 + demo fixes + Phase 6 (incl. judged results, e34c8e1) committed and pushed.
-Poster + talk script made in reports/poster/; check `git log` for whether that is committed.
+Poster + talk script in reports/poster/ (e305b6f, pushed).
 Same rules as always: one step at a time, show results, wait for the user's yes before committing.
 Judging is finished, so the "no pipeline results on the test frames" rule no longer applies. Never re-judge or
 change flags/labels after seeing results.
 To see the demo: `.\.venv\Scripts\python.exe -m scripts.run_demo` (port 8000 must be free).
 
 ### 1. Next
-1. Report: write up detection (step 2 table), latency (step 3 table), retrieval/description/cutoff results, plus the
-   limitations listed in "Phase 6" (small cast / repeated outfits, Phase 5-seen shots, blinding limit, Fashionpedia
-   domain gap, 4-group mAP + approximate "top", 32 test frames instead of ~50).
+1. Report: first full draft written 2026-12-17 as a Claude Doc on claude.ai (private to the user, titled
+   "PauseShop: Identifying Outfits in a Paused Video Frame"; not in the repo). Sections: abstract, intro, related
+   work, method, data, evaluation protocol, results (Tables 1-5, Figures 1-6), discussion + limitations,
+   conclusion, references. Every number checked against reports/figures/. References checked against the
+   official proceedings/journal pages on 2026-12-17 (fixed: DeepFashion2 was missing author L. Wu; two related-work
+   sentences reworded to match the papers' abstracts; pages + links added). Open: the course's format/length rules
+   (unknown), and whether a copy belongs in reports/.
 
 ### 3. Demo issues still open (not planned as fixes)
 Weak results that pass the cutoff (190 s blurry back view -> green T-shirt + Hanes hub; 570 s cargo pants -> grey
