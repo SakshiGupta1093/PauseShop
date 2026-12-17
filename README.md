@@ -172,6 +172,11 @@ python -m scripts.render_poster
 
 The demo screenshot (`assets/demo_screenshot.jpg`) is a live run of the web player, paused at 5:01.
 
+## Report
+
+The project report (19 pages, US letter) is `reports/report/PauseShop_report.pdf`: method, data,
+evaluation protocol, results on the held-out test frames, limitations and references.
+
 ## Project layout
 
 ```
@@ -180,7 +185,7 @@ pauseshop/     pipeline code (config, detection, garments, embeddings, catalog, 
 frontend/      the web player (plain HTML/CSS/JS)
 scripts/       runnable entry points
 eval/          tuning frame list, labels and results; Phase 6 test-frame candidates (small CSV/text files)
-reports/       Phase 6 result tables and figures (figures/), poster + talk script (poster/)
+reports/       Phase 6 result tables and figures (figures/), poster + talk script (poster/), report PDF (report/)
 data/          datasets, videos, frames, test images   (not in git)
 models/        model weights                           (not in git)
 outputs/       debug images from the scripts           (not in git)

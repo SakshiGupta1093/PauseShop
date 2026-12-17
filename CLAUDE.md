@@ -78,6 +78,7 @@ eval/               tuning frames + labels + tuning results (small, committed); 
 reports/figures/    Phase 6: result CSVs + small PNGs (detection, latency; retrieval after judging), committed
 reports/poster/     poster.html + poster.css (editable source), assets/, poster.pdf, poster_preview.png,
                     talk_script.txt (3-minute talk), committed
+reports/report/     PauseShop_report.pdf: PDF export of the report (the editable original is a Claude Doc)
 data/ models/ outputs/ .venv/   git-ignored
 ```
 
@@ -562,8 +563,10 @@ To see the demo: `.\.venv\Scripts\python.exe -m scripts.run_demo` (port 8000 mus
    work, method, data, evaluation protocol, results (Tables 1-5, Figures 1-6), discussion + limitations,
    conclusion, references. Every number checked against reports/figures/. References checked against the
    official proceedings/journal pages on 2026-12-17 (fixed: DeepFashion2 was missing author L. Wu; two related-work
-   sentences reworded to match the papers' abstracts; pages + links added). Open: the course's format/length rules
-   (unknown), and whether a copy belongs in reports/.
+   sentences reworded to match the papers' abstracts; pages + links added). PDF copy (doc rev 35, 19 pages):
+   reports/report/PauseShop_report.pdf, from the doc's PDF export (base64 decoded by a script). The export prints a
+   LaTeX code block as raw TeX, so the fusion formula is plain text in the doc. After editing the doc, export again
+   to a new file name (never overwrite). Open: the course's format/length rules (unknown).
 
 ### 3. Demo issues still open (not planned as fixes)
 Weak results that pass the cutoff (190 s blurry back view -> green T-shirt + Hanes hub; 570 s cargo pants -> grey
