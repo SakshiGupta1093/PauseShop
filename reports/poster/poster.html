@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PauseShop poster</title>
+<!--
+  One-page poster, landscape US letter (11 x 8.5 in = 1056 x 816 CSS px).
+  Edit the text here and the look in poster.css. Pictures and charts are in assets/ and are made by
+  `python -m scripts.make_poster_figures` (real results only); the demo screenshot is a live run of the app.
+  Make the PDF + PNG preview with `python -m scripts.render_poster`.
+-->
+<link rel="stylesheet" href="poster.css">
+</head>
+<body>
+<div class="poster">
+
+  <!-- 1. Header -->
+  <header class="header">
+    <h1>PauseShop: Identifying Outfits in a Paused Video Frame</h1>
+    <div class="byline"><b>Sakshi Gupta</b><br>CS 5330 Computer Vision &middot; Northeastern University</div>
+  </header>
+
+  <!-- 2. Problem + 3./4. Pipeline, with the computer vision used in each step -->
+  <section class="top">
+    <div class="card problem">
+      <h2>Problem</h2>
+      <ul>
+        <li>Prime Video X-Ray shows <b>who</b> is on screen; PauseShop shows <b>what they wear</b>.</li>
+        <li>Pause: every garment is <b>outlined</b>.</li>
+        <li>Click one: <b>description</b>, <b>5 similar products</b>, <b>Google Shopping</b> link.</li>
+      </ul>
+    </div>
+
+    <div class="card pipeline">
+      <h2>Pipeline: computer vision in every step</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="thumb dark"><img src="assets/pipeline_1_frame.jpg" alt="paused frame"><span class="pause">&#10074;&#10074;</span></div>
+          <div class="step-name"><span class="num">1</span>Pause</div>
+          <div class="step-cv">Grab the frame, send it to the backend</div>
+        </li>
+        <li class="step">
+          <div class="thumb"><img src="assets/pipeline_2_detect.jpg" alt="garment masks"></div>
+          <div class="step-name"><span class="num">2</span>Detect + segment</div>
+          <div class="step-cv">YOLOv8-seg trained on DeepFashion2</div>
+        </li>
+        <li class="step">
+          <div class="thumb"><img src="assets/pipeline_3_trim.jpg" alt="person mask"></div>
+          <div class="step-name"><span class="num">3</span>Trim to wearer</div>
+          <div class="step-cv">Person masks remove other people's pixels</div>
+        </li>
+        <li class="step">
+          <div class="thumb"><img src="assets/pipeline_4_cutout.jpg" alt="cut-out"></div>
+          <div class="step-name"><span class="num">4</span>Cut out</div>
+          <div class="step-cv">Mask cut-out on white, like a catalog photo</div>
+        </li>
+        <li class="step">
+          <div class="thumb chips">
+            <div>
+              <div class="chip main">navy blue jacket</div>
+              <div class="mini">jacket 44% &middot; navy blue 43% &middot; plain 81%</div>
+            </div>
+          </div>
+          <div class="step-name"><span class="num">5</span>Describe</div>
+          <div class="step-cv">CLIP zero-shot: type, colour, pattern</div>
+        </li>
+        <li class="step">
+          <div class="thumb products">
+            <img src="assets/pipeline_5_product1.jpg" alt="product"><img src="assets/pipeline_5_product2.jpg" alt="product"><img src="assets/pipeline_5_product3.jpg" alt="product">
+          </div>
+          <div class="step-name"><span class="num">6</span>Search</div>
+          <div class="step-cv">CLIP + FAISS; query = 60% image + 40% text</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Output photos and 6. results -->
+  <main class="main">
+
+    <div class="col">
+      <section class="card">
+        <h2>Pause, click a garment, shop</h2>
+        <div class="shot"><img src="assets/demo_screenshot.jpg" alt="PauseShop player with outlines and the results panel"></div>
+        <p class="caption">Paused at 5:01 &middot; description, Shopping link, 5 products &middot; <b>0.82 s</b> on a CPU laptop</p>
+      </section>
+      <section class="card">
+        <h2>Background removal + person trimming</h2>
+        <div class="trio">
+          <figure><img src="assets/trim_1_box.jpg" alt="box crop"><figcaption>Box crop</figcaption></figure>
+          <figure><img src="assets/trim_2_cutout.jpg" alt="cut-out"><figcaption>Cut-out (mask)</figcaption></figure>
+          <figure><img src="assets/trim_3_trimmed.jpg" alt="trimmed cut-out"><figcaption>Trimmed to wearer</figcaption></figure>
+        </div>
+        <p class="caption"><span class="swatch orange"></span>Orange = the neighbour's hand, removed by trimming (10% of the mask).</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card examples">
+        <h2>A good result, an honest failure</h2>
+        <div class="example">
+          <div class="ex-head">
+            <img class="ex-crop tall" src="assets/example_good_crop.jpg" alt="navy jacket">
+            <div class="ex-text">
+              <div class="verdict ok">&#10003; 3 of 5 judged relevant</div>
+              <div>Navy jacket, 5:01</div>
+              <div class="said">described: &ldquo;navy blue jacket&rdquo;</div>
+            </div>
+          </div>
+          <img class="tiles" src="assets/example_good_tiles.png" alt="5 products, 3 judged relevant">
+        </div>
+        <div class="example">
+          <div class="ex-head">
+            <img class="ex-crop wide" src="assets/example_failure_crop.jpg" alt="red leather jacket">
+            <div class="ex-text">
+              <div class="verdict no">&#10007; 0 of 5 relevant</div>
+              <div>Red leather jacket, 3:35</div>
+              <div class="said">described: &ldquo;maroon floral blouse&rdquo;</div>
+            </div>
+          </div>
+          <img class="tiles" src="assets/example_failure_tiles.png" alt="5 products, none relevant">
+          <p class="caption why"><b>Why:</b> knitted trim likely read as &ldquo;floral&rdquo;; image-only search
+            also 0/5. Score 0.80 passed the cutoff.</p>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Descriptions (35 test garments)</h2>
+        <div class="stats">
+          <div class="stat"><div class="big">69%</div>type <span class="n">24/35</span></div>
+          <div class="stat"><div class="big">77%</div>colour <span class="n">27/35</span></div>
+          <div class="stat"><div class="big">66%</div>pattern <span class="n">23/35</span></div>
+          <div class="stat"><div class="big">46%</div>all 3 <span class="n">16/35</span></div>
+        </div>
+        <p class="caption">All 12 pattern errors: plain called printed/floral</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card results">
+        <h2>Retrieval: blind human judging</h2>
+        <div class="legend"><span class="key blue"></span>P@5: share of top 5 that fit
+          <span class="key orange"></span>hit@5: any fit</div>
+        <img class="chart" src="assets/retrieval.svg" alt="retrieval chart">
+        <p class="caption">35 garments, 32 held-out frames &middot; * p &lt; 0.05 vs full &middot;
+          low overall: 26/35 are jackets/coats</p>
+
+        <h2>Detection: Fashionpedia val</h2>
+        <div class="legend"><span class="key blue"></span>box AP50 <span class="key orange"></span>mask AP50
+          &middot; 1,158 images</div>
+        <img class="chart" src="assets/detection.svg" alt="detection chart">
+        <p class="caption">*top: approximate class mapping</p>
+
+        <h2>Speed: seconds per pause</h2>
+        <img class="chart" src="assets/speed.svg" alt="speed chart">
+        <p class="caption">x = garments in frame &middot; median + middle 50% (141 runs)</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- 7. Limitations and 8. footer -->
+  <footer class="bottom">
+    <div class="card limits">
+      <h2>Limitations</h2>
+      <ul>
+        <li><b>Street-to-shop gap:</b> film frames vs studio photos</li>
+        <li><b>Catalog:</b> 17.6k tiny 60&times;80 photos, ~300 jackets/coats</li>
+        <li><b>Fragmented masks:</b> open jackets, occlusions</li>
+        <li><b>Small cast:</b> outfits repeat across frames</li>
+      </ul>
+    </div>
+    <div class="credits">
+      <b>Data and models</b><br>
+      Tears of Steel (CC BY 3.0) &copy; Blender Foundation | mango.blender.org<br>
+      Kaggle Fashion Product Images (Small), Param Aggarwal &middot; Fashionpedia val<br>
+      YOLOv8-seg DeepFashion2 + person weights: Bingsu/adetailer<br>
+      CLIP ViT-B/32 (OpenAI, via open_clip) &middot; FAISS &middot; FastAPI<br>
+      <b>Code: github.com/SakshiGupta1093/PauseShop</b>
+    </div>
+    <img class="qr" src="assets/qr_github.png" alt="QR code to the GitHub repository">
+  </footer>
+
+</div>
+</body>
+</html>

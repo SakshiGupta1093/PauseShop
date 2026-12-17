@@ -123,7 +123,7 @@ of the image-only results (`tuning_judgments.csv`), reference labels per garment
 (`tuning_garment_labels.csv`), the text-weight comparison (`text_weight_comparison.csv`) and
 the CLIP descriptions (`tuning_descriptions.csv`). The final evaluation uses different frames.
 
-## Evaluation (Phase 6, in progress)
+## Evaluation (Phase 6)
 
 ```powershell
 # Test-frame candidates: one frame per film shot with a large enough person, away from the tuning
@@ -156,6 +156,22 @@ colour and made for adults (kids' products never count). An outline that covers 
 as the garment that covers most of it. The judgments and reference labels are in `eval/retrieval_test/`;
 the retrieval, cutoff and description results are summarised in `reports/figures/retrieval_summary.txt`.
 
+## Poster
+
+One-page poster (landscape US letter) with the real results, plus a 3-minute talk script:
+`reports/poster/poster.pdf`, `poster_preview.png`, `talk_script.txt`. The editable source is
+`reports/poster/poster.html` + `poster.css`; its pictures and charts are in `reports/poster/assets/`.
+
+```powershell
+# Charts, pipeline pictures, the two retrieval examples and the QR code, made from the results files
+# (existing files are kept: delete one to make it again)
+python -m scripts.make_poster_figures
+# PDF + PNG preview with headless Chrome (never overwrites: a second run writes poster_2.pdf, ...)
+python -m scripts.render_poster
+```
+
+The demo screenshot (`assets/demo_screenshot.jpg`) is a live run of the web player, paused at 5:01.
+
 ## Project layout
 
 ```
@@ -164,7 +180,7 @@ pauseshop/     pipeline code (config, detection, garments, embeddings, catalog, 
 frontend/      the web player (plain HTML/CSS/JS)
 scripts/       runnable entry points
 eval/          tuning frame list, labels and results; Phase 6 test-frame candidates (small CSV/text files)
-reports/       Phase 6 result tables and figures
+reports/       Phase 6 result tables and figures (figures/), poster + talk script (poster/)
 data/          datasets, videos, frames, test images   (not in git)
 models/        model weights                           (not in git)
 outputs/       debug images from the scripts           (not in git)

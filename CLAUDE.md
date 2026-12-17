@@ -69,11 +69,15 @@ scripts/            download_assets.py, detect_image.py, extract_frames.py, crop
                     Phase 6: pick_eval_frames.py (candidate test frames, --mark, --freeze N),
                     eval_detection.py (Fashionpedia val COCO AP), eval_speed.py (latency per step + cold start),
                     eval_retrieval.py (prepare / labels-sheet / score / synthetic-judgments; blind judge.html)
+                    Poster: make_poster_figures.py (assets from the results files; skips existing files),
+                    render_poster.py (headless Chrome -> PDF + 2x PNG preview, free_path, checks 1 page)
 data/index/         catalog.faiss, catalog_products.csv (row i = vector i), catalog_embeddings.npy  (git-ignored)
 eval/               tuning frames + labels + tuning results (small, committed); Phase 6: eval_frames.txt (frozen
                     test frames), eval_frame_candidates.csv, retrieval_test/ (the judging run: CSVs committed;
                     judge.html, visuals/ and label_*.jpg git-ignored, regenerable with `prepare`)
 reports/figures/    Phase 6: result CSVs + small PNGs (detection, latency; retrieval after judging), committed
+reports/poster/     poster.html + poster.css (editable source), assets/, poster.pdf, poster_preview.png,
+                    talk_script.txt (3-minute talk), committed
 data/ models/ outputs/ .venv/   git-ignored
 ```
 
@@ -479,6 +483,32 @@ tuning labels (rechecked 2026-12-15: 0.351 with the old labels; the draft's colo
 - Automatic both@5 (kids not relevant): full 0.154, no_bg 0.154, no_trim 0.154, no_group 0.086, no_kids 0.086,
   image_only 0.040; agrees with the human labels on 94.3% of 650 pairs (more lenient than the judge).
 
+## Poster (2026-12-17, for the 3-minute presentation on 2026-12-18)
+User spec: one landscape letter page (11 x 8.5 in), PDF + editable HTML/CSS, ~70% visuals, short bullets only,
+real numbers only, fresh demo screenshot with the current control bar, box crop vs cut-out vs trimmed, one good
+result + one honest failure, results (detection AP50, retrieval per setting, speed, descriptions), limitations,
+credits + QR to the repo, and a 3-minute talk script. Preview shown to the user before committing.
+- Layout (1056 x 816 CSS px): header; Problem + 6-step pipeline band; 3 columns (demo screenshot + trimming
+  comparison | good/failure examples + description numbers | retrieval, detection, speed charts); limitations +
+  credits + QR. **"How it uses CV" is merged into the pipeline: each step's caption names its CV method** (saves a
+  section; the user's six CV items are all there).
+- Charts are SVG sized to their slot (CHART_SIZES in make_poster_figures.py, px / 96) so they show 1:1; legends are in
+  the HTML next to each heading (matplotlib legends covered bars). Detection = horizontal paired bars with one
+  "box / mask" label per row (two labels collided). Description accuracy = four big numbers instead of a chart.
+- Demo screenshot: warm run of the live app at 301 s (G025 navy jacket selected, "2 garments found in 0.82 s");
+  the first try after idle said 4.03 s (RAM paging) and was retaken. Taken with a scratch CDP script (not committed);
+  its 5 products are the same as lists.csv for G025. The CSS crops the browser scrollbar.
+- Examples: G025 (301 s, "navy blue jacket", 3/5 judged relevant) and G016 (215 s red leather jacket, "maroon
+  floral blouse", 0/5, image score 0.80 so the cutoff showed it). **Checked before writing the caption: G016
+  image_only was also 0/5 (T-shirts + Hanes hub), so the text is NOT what caused the failure**; the caption says
+  "knitted trim likely read as floral; image-only search also 0/5". Trimming example: 203 s #2 (G011), 10.1% of
+  the mask removed (the neighbour's hand).
+- QR made with OpenCV's QRCodeEncoder (no new package) and decoded again from the asset, the preview and the PDF
+  rendered at 300 dpi. The PDF was rasterized for checking with pypdfium2 installed into the scratchpad only (not a
+  project dependency).
+- Talk script: ~450 spoken words, every number in the talk is on the poster; Q&A notes at the end use
+  reports/figures/retrieval_summary.txt.
+
 ## Known issues and notes for later phases
 - Class confusion between shirt and outwear (bus.jpg fleece, Tears of Steel military jacket and patterned jacket all
   labelled "long sleeved shirt"). Handled in Phase 4: CLIP's type is used in the description.
@@ -514,11 +544,12 @@ tuning labels (rechecked 2026-12-15: 0.351 with the old labels; the draft's colo
 - [ ] Phase 6: evaluation scripts + figures. Part 1 (committed + pushed 2026-12-14): test-frame candidates (not frozen),
   Fashionpedia detection eval, latency benchmark, judging tool + scoring tested on tuning frames, label check.
   Part 2 (2026-12-15): user decisions, 32 test frames frozen, judging page + draft labels for the test frames.
-  Labels reviewed by the user, judging done, scored (2026-12-17, step 7). Left: write-up.
+  Labels reviewed by the user, judging done, scored (2026-12-17, step 7; committed e34c8e1, pushed).
+  Poster + talk script (2026-12-17, see "Poster"). Left: report write-up.
 
 ## Next steps (start here in a new session)
-State on 2026-12-17: Phases 1-5 + demo fixes + Phase 6 parts 1 and 2 committed and pushed (part 2 = 97ab149).
-Labels reviewed, judging done and scored (step 7); check `git log` for whether that is committed.
+State on 2026-12-17: Phases 1-5 + demo fixes + Phase 6 (incl. judged results, e34c8e1) committed and pushed.
+Poster + talk script made in reports/poster/; check `git log` for whether that is committed.
 Same rules as always: one step at a time, show results, wait for the user's yes before committing.
 Judging is finished, so the "no pipeline results on the test frames" rule no longer applies. Never re-judge or
 change flags/labels after seeing results.

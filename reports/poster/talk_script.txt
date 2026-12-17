@@ -1,0 +1,80 @@
+PauseShop: 3-minute talk (walk the poster from top to bottom)
+About 450 spoken words, which is about 3 minutes at 150 words a minute. Cues in [brackets] are not spoken.
+Every number in the talk is on the poster; the extra numbers in the Q&A notes at the end come from
+reports/figures/retrieval_summary.txt.
+
+
+[0:00  TITLE + PROBLEM, top left]
+
+Hi, I'm Sakshi. My project is PauseShop: identifying outfits in a paused video frame.
+
+You may know Prime Video X-Ray: you pause a show and it tells you who is on screen.
+PauseShop does that for clothes: pause, and every garment is outlined.
+Click one for a description, five similar products and a Google Shopping link.
+
+
+[0:20  PIPELINE, top row, point at each step]
+
+Every step of the pipeline is computer vision.
+
+One: the browser sends the paused frame to my Python backend.
+Two: a YOLOv8 segmentation model, trained on DeepFashion2, finds each garment
+and gives me a pixel mask, not just a box.
+Three: a second model finds the people, and I remove garment pixels that belong to someone else.
+Four: the mask cuts the garment out onto white, like a catalog photo.
+Five: CLIP describes it zero-shot: type, colour and pattern, like "navy blue jacket".
+Six: CLIP and a FAISS index search 17,600 products. The query is 60% image and 40% description text.
+
+
+[1:05  DEMO + CUT-OUTS, left column]
+
+This is the real app, paused in the open movie Tears of Steel.
+I clicked the jacket, and the panel shows its description, the Shopping button and five products.
+That pause took 0.82 seconds on my laptop's CPU.
+
+Below, the box crop still has background. The cut-out keeps only the coat,
+and trimming removes the neighbour's hand, shown in orange.
+
+
+[1:30  GOOD RESULT + FAILURE, middle column]
+
+These two come from test frames I never used for tuning.
+The navy jacket gets three relevant jackets out of five.
+The failure: this red leather jacket was called a "maroon floral blouse", probably because of
+its knitted trim, and none of the five products fit, even when searching with the image alone.
+Its score was 0.80, so my "no good match" cutoff missed it.
+
+
+[1:55  RESULTS, right column]
+
+I judged the search results blind, without knowing which version found them:
+35 garments on 32 held-out frames.
+The numbers are low: precision at five is 0.10, and 34% of garments get at least one good product.
+One reason: 26 of the 35 test garments are jackets or coats, and the catalog has only about 300.
+Switching off the garment-group filter or the kids' filter made results significantly worse.
+Background removal and trimming made no measurable difference on these frames.
+
+On Fashionpedia, the detector's box AP50 goes from 0.52 for skirts to 0.84 for trousers.
+A pause takes a quarter of a second with no clothing, and about 1.1 seconds with four garments.
+The descriptions get the type right 69% of the time, the colour 77%.
+
+
+[2:45  LIMITATIONS + CLOSE, bottom]
+
+The main limits: film frames look nothing like tiny studio catalog photos,
+open jackets split masks into pieces, and the small cast means outfits repeat.
+
+The code is on GitHub. The QR code is in the corner. Thank you!
+
+
+------------------------------------------------------------------
+If someone asks (short answers, all from the results):
+- Why is precision so low?  Jackets/coats are 26 of 35 test garments but only ~300 of 17.6k catalog
+  products, and catalog photos are 60x80 pixels.
+- Did background removal help?  Not measurably here: same P@5 (0.10) with and without it;
+  7 garments better, 7 worse.
+- Does the text in the query help?  Image only scored 0.05 vs 0.10, but that was not significant (p = 0.09).
+- How reliable is your judging?  I re-judged 10 garments without knowing they were repeats:
+  97.5% of my labels were the same (Cohen's kappa 0.77).
+- Is the detector trained by you?  No: pretrained YOLOv8s-seg weights (DeepFashion2) from Hugging Face,
+  no training in this project.
