@@ -6,6 +6,29 @@ and shows visually similar products from a catalog, plus a Google Shopping link.
 
 CS 5330 (Computer Vision) final project, Northeastern University.
 
+## Submission info
+
+- **Name:** Sakshi Gupta (solo project, no other group members)
+- **Project description:** PauseShop is a video player that works like an "X-Ray for outfits". When
+  the user pauses, the current frame is sent to a local Python server. A YOLOv8 segmentation model
+  (pretrained on DeepFashion2) finds and outlines each clothing item, person masks check that someone
+  is wearing it, and the garment is cut out from the background. CLIP describes each item zero-shot
+  (type, colour, pattern, e.g. "navy blue jacket") and finds the 5 most similar products in a catalog
+  of 17.6k clothing photos with a FAISS index, plus a Google Shopping search link. The player draws
+  clickable outlines on the paused frame and shows the results in a sidebar. Everything runs on a CPU
+  in about 1 s per pause. Evaluation: detection AP on Fashionpedia, a speed benchmark, and blind human
+  judgments of the top-5 products on 32 held-out movie frames, with ablations of each design choice.
+- **Demo video (silent, 2x speed):** https://youtu.be/NSagh9SATNE
+- **Report:** `reports/report/ieee/PauseShop_IEEE_report.pdf`
+- **Data and models** (not included; download steps under Setup below):
+  - Product catalog: Kaggle Fashion Product Images (Small),
+    https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small
+  - Demo video: *Tears of Steel* (CC BY 3.0) © Blender Foundation | mango.blender.org,
+    https://mango.blender.org/
+  - Detection evaluation: Fashionpedia validation set, https://fashionpedia.github.io/home/
+  - Clothing detector and person segmenter weights: https://huggingface.co/Bingsu/adetailer
+  - CLIP ViT-B/32 (OpenAI weights) via open_clip, https://github.com/mlfoundations/open_clip
+
 ## Pipeline
 
 1. **Frontend**: a web video player grabs the frame when you pause and sends it to the backend.

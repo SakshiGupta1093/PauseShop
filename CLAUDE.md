@@ -592,6 +592,13 @@ To see the demo: `.\.venv\Scripts\python.exe -m scripts.run_demo` (port 8000 mus
    sentence now says the drafter saw each garment's detected group (CLAUDE.md step 6), not "no pipeline output".
    Figures 1 (TikZ, in main.tex), 4 and 5 (scripts/make_report_figures.py) are redrawn; Fig. 3 uses
    demo_screenshot_cropped.jpg (scrollbar cut off at x = 1980). Open: the course's format/length rules (unknown).
+3. **Demo video + submission (2026-12-18):** silent demo recorded with headless Chrome (scratch CDP script, not
+   committed; pauses were slow, 4-17 s, because of RAM pressure during recording), sped up 2x with a "2x speed"
+   label: outputs/demo_video/PauseShop_demo_2x.mp4 (git-ignored), on YouTube: https://youtu.be/NSagh9SATNE.
+   README.md has a "Submission info" section (name, solo, project description, video URL, data links; the
+   description was written by me from the project, the user may swap in the check-in text). Gradescope upload:
+   the IEEE PDF, outputs/submission/PauseShop_code.zip (README, requirements, pauseshop/, frontend/, scripts/),
+   README.md.
 
 ### 3. Demo issues still open (not planned as fixes)
 Weak results that pass the cutoff (190 s blurry back view -> green T-shirt + Hanes hub; 570 s cargo pants -> grey
