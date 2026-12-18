@@ -71,6 +71,9 @@ scripts/            download_assets.py, detect_image.py, extract_frames.py, crop
                     eval_retrieval.py (prepare / labels-sheet / score / synthetic-judgments; blind judge.html)
                     Poster: make_poster_figures.py (assets from the results files; skips existing files),
                     render_poster.py (headless Chrome -> PDF + 2x PNG preview, free_path, checks 1 page)
+                    IEEE report: make_report_figures.py (2 column-width vector charts drawn from
+                    reports/figures/*.csv + pictures copied from the poster assets into reports/report/ieee/figures/;
+                    skips existing files; asserts it never writes to reports/figures/)
 data/index/         catalog.faiss, catalog_products.csv (row i = vector i), catalog_embeddings.npy  (git-ignored)
 eval/               tuning frames + labels + tuning results (small, committed); Phase 6: eval_frames.txt (frozen
                     test frames), eval_frame_candidates.csv, retrieval_test/ (the judging run: CSVs committed;
@@ -78,7 +81,12 @@ eval/               tuning frames + labels + tuning results (small, committed); 
 reports/figures/    Phase 6: result CSVs + small PNGs (detection, latency; retrieval after judging), committed
 reports/poster/     poster.html + poster.css (editable source), assets/, poster.pdf, poster_preview.png,
                     talk_script.txt (3-minute talk), committed
-reports/report/     PauseShop_report.pdf: PDF export of the report (the editable original is a Claude Doc)
+reports/report/     PauseShop_report.pdf: PDF export of the report (the editable original is a Claude Doc);
+                    IEEE-conference-template-062824/ + IEEE*.bib/.bst/README: the official IEEE files (user's
+                    download, never edited)
+reports/report/ieee/ IEEE two-column version: main.tex, refs.bib, IEEEtran.cls/.bst (copies), figures/,
+                    PauseShop_IEEE_report.pdf (8 pages). Self-contained (Overleaf-ready); LaTeX build files and
+                    main.pdf are git-ignored
 data/ models/ outputs/ .venv/   git-ignored
 ```
 
@@ -562,11 +570,28 @@ To see the demo: `.\.venv\Scripts\python.exe -m scripts.run_demo` (port 8000 mus
    "PauseShop: Identifying Outfits in a Paused Video Frame"; not in the repo). Sections: abstract, intro, related
    work, method, data, evaluation protocol, results (Tables 1-5, Figures 1-6), discussion + limitations,
    conclusion, references. Every number checked against reports/figures/. References checked against the
-   official proceedings/journal pages on 2026-12-17 (fixed: DeepFashion2 was missing author L. Wu; two related-work
-   sentences reworded to match the papers' abstracts; pages + links added). PDF copy (doc rev 35, 19 pages):
+   official proceedings/journal pages on 2026-12-17 (two related-work sentences reworded to match the papers'
+   abstracts; pages + links added). PDF copy (doc rev 35, 19 pages):
    reports/report/PauseShop_report.pdf, from the doc's PDF export (base64 decoded by a script). The export prints a
    LaTeX code block as raw TeX, so the fusion formula is plain text in the doc. After editing the doc, export again
-   to a new file name (never overwrite). Open: the course's format/length rules (unknown).
+   to a new file name (never overwrite).
+   **Two reference errors remain in the Claude Doc / PauseShop_report.pdf** (found 2026-12-17 while making the IEEE
+   version; fixed only there): DeepFashion2's CVPR 2019 paper has 5 authors (Ge, Zhang, Wang, Tang, Luo; L. Wu is
+   only on the arXiv preprint, so the earlier "fix" that added him was wrong); FAISS is IEEE Trans. Big Data
+   vol. 7 no. 3, **2021** (2019 = online date).
+2. **IEEE version (2026-12-17, user-required format):** reports/report/ieee/ (see Layout). Built from the PDF
+   (unchanged since 7b1165d) with the official template, `\documentclass[conference]{IEEEtran}` + IEEEtran.bst;
+   MiKTeX pdflatex/bibtex/pdflatex/pdflatex, no errors, no overfull boxes, all fonts embedded. Abstract one
+   paragraph, 199 words (wc). Changes vs the doc: added YOLO (CVPR 2016) and Mask R-CNN (ICCV 2017) refs (both
+   checked on CVF), Dress Like a Star labelled ICCV 2017 Workshops in text + reference, page numbers for every
+   proceedings paper (from the printed CVF PDFs / Springer), the two fixes above; a "Context from prior work (not
+   directly comparable)" subsection (prose only, never in a table with our results): DeepFashion2 Match R-CNN
+   top-20 < 0.7 with GT boxes, Mask R-CNN box AP 0.667 / mask AP 0.674 on DF2 val; Where to Buy It dresses top-10
+   33.5% / top-1 15.6% (all read from the official PDFs); a description-accuracy table; method details for
+   reproducibility (full vocab, catalog filters, class->group mapping, package versions). The reference-label
+   sentence now says the drafter saw each garment's detected group (CLAUDE.md step 6), not "no pipeline output".
+   Figures 1 (TikZ, in main.tex), 4 and 5 (scripts/make_report_figures.py) are redrawn; Fig. 3 uses
+   demo_screenshot_cropped.jpg (scrollbar cut off at x = 1980). Open: the course's format/length rules (unknown).
 
 ### 3. Demo issues still open (not planned as fixes)
 Weak results that pass the cutoff (190 s blurry back view -> green T-shirt + Hanes hub; 570 s cargo pants -> grey

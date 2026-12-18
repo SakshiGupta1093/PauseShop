@@ -67,3 +67,12 @@ kaggle.json
 Thumbs.db
 .vscode/
 .idea/
+
+# LaTeX build files of the IEEE report (the PDF kept in git is PauseShop_IEEE_report.pdf)
+reports/report/ieee/*.aux
+reports/report/ieee/*.bbl
+reports/report/ieee/*.blg
+reports/report/ieee/*.log
+reports/report/ieee/*.out
+reports/report/ieee/*.synctex.gz
+reports/report/ieee/main.pdf

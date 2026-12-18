@@ -1,0 +1,725 @@
+% PauseShop: IEEE two-column conference version of the project report.
+% Based on the official IEEE conference template (IEEE-conference-template-062824.tex, 6/27/2024),
+% which is kept unchanged in ../IEEE-conference-template-062824/.
+% Build: pdflatex main, bibtex main, pdflatex main, pdflatex main.
+% Figures in figures/ come from scripts/make_report_figures.py (charts drawn from reports/figures/*.csv;
+% pictures copied from reports/poster/assets/). Every number is taken from eval/, reports/figures/ or CLAUDE.md.
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\definecolor{goodgreen}{RGB}{10,150,35}
+\definecolor{badred}{RGB}{200,40,40}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{1.5em}   % fewer stretched lines around long names and URLs
+
+\begin{document}
+
+\title{PauseShop: Identifying Outfits in a Paused Video Frame}
+
+\author{\IEEEauthorblockN{Sakshi Gupta}
+\IEEEauthorblockA{\textit{Northeastern University}\\
+gupta.s8@northeastern.edu}}
+
+\maketitle
+
+\begin{abstract}
+PauseShop turns a paused video frame into a shopping query. It outlines each garment a person wears, describes it
+in words, and returns five similar catalog products plus a Google Shopping link, using only pretrained models on a
+CPU laptop. A YOLOv8 segmentation model trained on DeepFashion2 finds the garments, a person segmenter trims each
+mask to its wearer, and CLIP describes each garment and searches 17,627 catalog products with FAISS. On 32
+held-out frames of the open film Tears of Steel, with blind human judging of 35 garments, the full system reached a
+precision at 5 of 0.10 and a hit rate at 5 of 0.34. The garment-group and kidswear filters improved retrieval
+significantly (sign-test p-values 0.039 and 0.002); background removal made no measurable difference. CLIP
+zero-shot descriptions named the type correctly for 69\% of garments and the colour for 77\%. On
+Fashionpedia validation images, the detector reaches a box AP50 of 0.72 over four directly mapped garment groups.
+A pause takes a median of 0.24 s with no garments and 1.12 s with four. The main limit is the catalog: 26
+of the 35 judged garments are jackets or coats, but the catalog holds only about 300.
+\end{abstract}
+
+\begin{IEEEkeywords}
+fashion retrieval, garment segmentation, vision--language models, zero-shot description, video
+\end{IEEEkeywords}
+
+% =====================================================================================================
+\section{Introduction}
+% =====================================================================================================
+Viewers often see an outfit on screen and want to find something like it. Streaming services already show
+information when a video is paused: Amazon Prime Video's X-Ray, for example, names the actors on screen. PauseShop
+does the same for clothing. When the user pauses, every garment in the frame is outlined; clicking one opens a
+description, five similar products and a Google Shopping link.
+
+The task is hard for four reasons:
+\begin{itemize}
+\item \textbf{Domain gap.} Film frames have dramatic light, motion blur, partial views and layered clothing.
+Catalog photos show one garment on a white background (the street-to-shop problem
+\cite{liu2012street,kiapour2015where}).
+\item \textbf{Several people.} In close shots, people overlap, and one person's mask can spill onto another's
+clothes.
+\item \textbf{No training budget.} The project ran for about one week on a CPU laptop, so every model is pretrained
+and used as is.
+\item \textbf{Latency.} A pause should answer within 1 to 3 seconds, or the feature feels broken.
+\end{itemize}
+
+At a high level, PauseShop chains three standard computer-vision ideas. \emph{Instance segmentation} finds each
+garment and its pixel mask, and a second segmentation of people tells which person wears it. A
+\emph{vision--language embedding} (CLIP) maps the garment's cut-out and short text phrases into one vector space,
+so the garment can be described zero-shot by its closest phrases and compared with catalog photos by cosine
+similarity. \emph{Nearest-neighbour search} over the catalog's embeddings then returns the five closest products.
+
+The project makes four contributions:
+\begin{enumerate}
+\item An end-to-end web player (FastAPI backend, plain JavaScript frontend) that analyzes a paused frame on a CPU
+in about one second.
+\item Person-aware garment extraction: each garment mask is assigned to its wearer, trimmed where it spills onto
+another person, and skipped when nobody wears it.
+\item Retrieval that combines CLIP image similarity with a CLIP zero-shot text description, restricted to the right
+garment group and to adult products.
+\item An evaluation on 32 held-out film frames: blind pooled human judging of six system variants, description
+accuracy against reference labels, detection AP on Fashionpedia, and a latency benchmark.
+\end{enumerate}
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} describes the method and data,
+Section~\ref{sec:results} the experiments and results, and Section~\ref{sec:discussion} discusses them.
+
+% =====================================================================================================
+\section{Related Work}\label{sec:related}
+% =====================================================================================================
+\subsection{Street-to-Shop Retrieval}
+Matching clothing in everyday photos to shop photos was posed as cross-scenario retrieval by Liu et
+al.~\cite{liu2012street}, who align body parts across the two domains and use an auxiliary set. Kiapour et
+al.~\cite{kiapour2015where} defined exact street-to-shop matching: they collected 20,357 street photos and 404,683
+shop photos with 39,479 exact street--shop item matches, and showed that a similarity learned from these pairs beats
+off-the-shelf deep features. DeepFashion~\cite{liu2016deepfashion} added large-scale attribute and retrieval
+benchmarks. These works train on paired data and look for the exact item. PauseShop has no paired data and no
+training, so it relies on general-purpose features, and it looks for \emph{similar} items in a catalog that does not
+contain the on-screen garments.
+
+\subsection{Clothing in Video}
+Video2Shop~\cite{cheng2017video2shop} matches clothes in videos to the exact same items in online shops; its
+network models each detected clothing region over the frames with an LSTM. Garcia and
+Vogiatzis~\cite{garcia2017dress}, in an ICCV 2017 Workshops paper, retrieve fashion products from films and TV: a
+photo of the screen taken during playback is matched to an indexed video frame, whose clothing items are linked to
+products. PauseShop has the same goal but works on a single paused frame taken from the player itself, so it needs
+no tracking and no products linked to scenes in advance; in exchange, it can offer only similar items, not the exact
+ones.
+
+\subsection{Garment Detection and Segmentation}
+DeepFashion2~\cite{ge2019deepfashion2} annotates 801K clothing items in 13 categories with boxes, dense landmarks
+and per-pixel masks, plus 873K commercial--consumer pairs; its baseline, Match R-CNN, builds on Mask
+R-CNN~\cite{he2017maskrcnn}. Mask R-CNN extends the two-stage Faster R-CNN detector with a branch that predicts a
+mask for each object and runs at about 5 frames per second on a GPU. YOLO~\cite{redmon2016yolo} instead frames
+detection as a single regression from the image to boxes and class probabilities in one network pass, which makes
+it fast. PauseShop uses a YOLOv8 segmentation model from Ultralytics~\cite{jocher2023yolov8} that others trained on
+DeepFashion2's 13 classes; on the laptop's CPU its detection step takes medians of 0.11 to 0.17~s per frame
+(Section~\ref{sec:speed}). Fashionpedia~\cite{jia2020fashionpedia} defines an ontology of 27 main apparel
+categories, 19 apparel parts and 294 fine-grained attributes, annotated as masks with per-mask attributes on fashion
+images; its baseline, Attribute-Mask R-CNN, predicts masks and localized attributes jointly. Here Fashionpedia serves
+as an independent test set for the detector, which never saw it.
+
+\subsection{Vision--Language Features and Search}
+CLIP~\cite{radford2021clip} learns aligned image and text embeddings from 400 million image--text pairs. Its
+embeddings support zero-shot classification with text prompts and image-to-image retrieval. PauseShop uses the
+OpenCLIP implementation~\cite{ilharco2021openclip} of CLIP ViT-B/32 with OpenAI's weights for both the description
+and the search. FashionCLIP~\cite{chia2022fashionclip} fine-tunes CLIP on fashion data and is a natural upgrade.
+FAISS~\cite{johnson2021faiss} provides exact and approximate nearest-neighbour search over such embeddings;
+PauseShop uses its exact inner-product index. High-dimensional nearest-neighbour search suffers from
+\emph{hubness}~\cite{radovanovic2010hubs}: a few items appear in many result lists, which this project also
+observed.
+
+% =====================================================================================================
+\section{Method}\label{sec:method}
+% =====================================================================================================
+\subsection{Overview}
+When the video is paused, the browser draws the current frame onto a canvas, encodes it as JPEG and posts it to the
+backend. The backend runs the steps in Fig.~\ref{fig:pipeline} and returns, for each garment, an outline, a
+description, a Shopping link and five products. The browser draws the outlines over the paused video; clicking one
+opens a sidebar. All models load once when the server starts. Every threshold and weight below was set on 19 tuning
+frames (40 garments), never on the test frames (Section~\ref{sec:data}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, node distance=2.0mm and 6mm,
+  stepbox/.style={draw=black!45, rounded corners=1.5pt, text width=47mm, inner sep=2.2pt, align=left},
+  side/.style={draw=black!45, rounded corners=1.5pt, text width=23.5mm, inner sep=2.2pt, align=left},
+  exit/.style={side, dashed},
+  arr/.style={-{Stealth[length=1.5mm]}, draw=black!55, semithick},
+  lab/.style={font=\tiny, text=black!60, inner sep=1pt}]
+\node[stepbox] (s1) {\textbf{1. Pause in the browser}\\ The frame is drawn on a canvas and sent as JPEG};
+\node[stepbox, below=of s1] (s2) {\textbf{2. Detect and segment garments}\\ YOLOv8s-seg (DeepFashion2): box, mask, garment group};
+\node[stepbox, below=of s2] (s3) {\textbf{3. Find the wearer, trim the mask}\\ Person segmenter; remove pixels on other people};
+\node[stepbox, below=of s3] (s4) {\textbf{4. Skip checks}\\ Worn by a person? Big enough? At most 2 pieces?};
+\node[stepbox, below=of s4] (s5) {\textbf{5. Cut out on white}\\ Mask cut-out on a white square, like a catalog photo};
+\node[stepbox, below=of s5] (s6) {\textbf{6. CLIP image embedding}\\ ViT-B/32, one 512-d vector per garment};
+\node[stepbox, below=of s6] (s7) {\textbf{7. Describe with CLIP zero-shot}\\ Type, colour and pattern, e.g.\ ``navy blue jacket''};
+\node[stepbox, below=of s7] (s8) {\textbf{8. Search the catalog}\\ 0.6 image + 0.4 text; FAISS, group and kids filters};
+\node[stepbox, below=of s8] (s9) {\textbf{9. Best image score at least 0.70?}\\ Similarity of the closest product, image only};
+\node[stepbox, below=of s9] (s10) {\textbf{10. Show the garment}\\ Outline, description, link and 5 products};
+\node[exit, right=of s4] (skip) {\textbf{Skipped}\\ Not drawn and not searched};
+\node[side, right=of s7] (shop) {\textbf{Google Shopping link}\\ A search for the description};
+\node[exit, right=of s9] (nomatch) {\textbf{No close match found}\\ Shopping link; products behind a toggle};
+\foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s6/s7,s7/s8,s8/s9,s9/s10} \draw[arr] (\a) -- (\b);
+\draw[arr] (s4) -- node[lab, above] {fails} (skip);
+\draw[arr] (s7) -- (shop);
+\draw[arr] (s9) -- node[lab, above] {no} (nomatch);
+\node[lab, anchor=west] at ($(s4.south)!0.5!(s5.north) + (1mm,0)$) {passes};
+\node[lab, anchor=west] at ($(s9.south)!0.5!(s10.north) + (1mm,0)$) {yes};
+\draw[arr] (s6.west) -- ++(-2.5mm,0) |- (s8.west);
+\end{tikzpicture}
+\caption{The pipeline for one paused frame. Steps 2, 3, 6 and 7 are pretrained vision models; the line on the left
+carries the image embedding to the search, beside the description's text embedding. Dashed boxes are the two ways a
+garment leaves without products.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Garment Detection and Segmentation}
+A YOLOv8s segmentation model (Ultralytics~\cite{jocher2023yolov8}, from the YOLO family~\cite{redmon2016yolo})
+trained on DeepFashion2~\cite{ge2019deepfashion2} returns a box, a class and a mask for each garment. The weights
+(\texttt{deepfashion2\_yolov8s-seg.pt}) come from the Hugging Face repository Bingsu/adetailer and were not
+retrained. Settings: confidence 0.25, NMS IoU 0.5, input size 640~px, masks at full frame resolution. A confidence
+of 0.35 missed two real jackets that scored 0.29 and 0.34.
+
+NMS is class-agnostic: with per-class NMS, one fleece jacket came back twice, as a shirt and as outerwear. The 13
+DeepFashion2 classes are merged into five groups: \emph{top} (short- and long-sleeved shirt, short- and long-sleeved
+outwear, vest, sling), \emph{trousers}, \emph{shorts}, \emph{skirt} and \emph{dress} (short- and long-sleeved dress,
+vest dress, sling dress). All six upper-body classes become ``top'', because the detector often confuses shirts with
+outerwear; CLIP decides the kind of top later.
+
+\subsection{Person-Aware Masks}\label{sec:person}
+A second YOLOv8s segmentation model, trained only on people (\texttt{person\_yolov8s-seg.pt}, same repository,
+confidence 0.30), segments every person. Each garment is assigned to the person whose mask contains at least 50\% of
+the garment's mask. Three rules then apply:
+\begin{itemize}
+\item \textbf{Trimming.} Garment pixels inside another person's mask and outside the wearer's are removed. A
+stricter rule (keep only pixels inside the wearer) was tried first; it cut 14\% of a correctly segmented jacket where
+the person mask fell short.
+\item \textbf{Wearer check.} A garment with less than 50\% of its mask inside any person is skipped as ``not worn by
+a person''. This removed false detections on robots and a newspaper.
+\item \textbf{Size and shape.} A garment covering less than 1.5\% of the frame, or split into more than two pieces,
+is skipped. Specks under 5\% of the mask are not counted as pieces.
+\end{itemize}
+Fig.~\ref{fig:trim} shows the effect of the cut-out and of trimming on one garment.
+
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{1.5pt}
+\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.3pt}
+\begin{tabular}{ccc}
+\fcolorbox{black!25}{white}{\includegraphics[width=0.31\columnwidth]{figures/trim_1_box.jpg}} &
+\fcolorbox{black!25}{white}{\includegraphics[width=0.31\columnwidth]{figures/trim_2_cutout.jpg}} &
+\fcolorbox{black!25}{white}{\includegraphics[width=0.31\columnwidth]{figures/trim_3_trimmed.jpg}} \\[1pt]
+\footnotesize Box crop & \footnotesize Cut-out (mask) & \footnotesize Trimmed to wearer
+\end{tabular}
+\caption{One garment (a patchwork coat) from the frame at 3:23. The plain box crop includes the background and a
+neighbour's hand. The mask cut-out removes the background; trimming also removes the hand, shown in orange (10\% of
+the mask).}
+\label{fig:trim}
+\end{figure}
+
+\subsection{Background Removal}
+Each garment is cut out with its mask and pasted on white, like a catalog photo, then cropped to its box plus 5\%
+padding. Before CLIP, every image (query and catalog) is padded to a white square, because CLIP's preprocessing
+would otherwise crop tall images. The plain box crop is kept for the ablation in Section~\ref{sec:results}.
+
+\subsection{Description}\label{sec:description}
+The description uses CLIP ViT-B/32 with OpenAI's weights~\cite{radford2021clip}, loaded through
+OpenCLIP~\cite{ilharco2021openclip} as the model \texttt{ViT-B-32-quickgelu}. From the garment's
+512-dimensional image embedding, it answers three zero-shot questions; each answer is a softmax over text prompts
+with logit scale 100:
+\begin{itemize}
+\item \textbf{Type}, only among the words of the detected group. Top: t-shirt, shirt, polo shirt, blouse, sweater,
+sweatshirt, hoodie, jacket, leather jacket, blazer, coat (the last four count as outerwear). Trousers: jeans,
+trousers, track pants, cargo pants. Shorts: shorts, denim shorts. Skirt: skirt, denim skirt. Dress: dress, jumpsuit.
+\item \textbf{Colour}, from 16 words: black, white, grey, navy blue, blue, light blue, red, maroon, pink, orange,
+yellow, green, olive green, brown, beige, purple.
+\item \textbf{Pattern}: plain, striped, plaid, floral or printed.
+\end{itemize}
+Each option is written into three prompt templates (``a photo of \{\}.'', ``a cropped photo of \{\}.'', ``a product
+photo of \{\}.'') and the text embeddings are averaged; colour and pattern prompts use the group's noun (e.g., ``a
+photo of a red top.''). The answers form the description ``colour [pattern] type'', for example ``navy blue jacket''
+(``plain'' is left out). The Google Shopping link searches for that description.
+
+The vocabulary was pruned on the tuning frames. CLIP picked ``camouflage'' for 15 of 38 garments (patchy dark
+cut-outs), so it was removed; pattern accuracy rose from 19/38 to 33/38. Removing ``raincoat'', ``denim jacket'',
+``tank top'' and ``leggings'' raised type accuracy from 19/38 to 26/38.
+
+\subsection{Retrieval}\label{sec:retrieval}
+Every catalog photo is embedded once with CLIP. The 512-dimensional vectors are L2-normalized and stored in a FAISS
+\texttt{IndexFlatIP}~\cite{johnson2021faiss}, so the inner product is the exact cosine similarity. A query returns
+the top 5 products, with two filters applied inside FAISS through ID selectors, so filtering is exact:
+\begin{itemize}
+\item \textbf{Garment group:} only products of the detected group. A product's group comes from the catalog's
+sub-category and article type (Topwear: top; Dress: dress; Shorts and Skirts: their own groups; the rest of
+Bottomwear: trousers). Without the filter, 4 of the first 5 trial queries returned items of another group (black
+shorts for a black jacket).
+\item \textbf{Kidswear:} products for boys or girls, or with a kids' word in the name (kid, boy, girl, teen, infant,
+baby), are excluded (1,259 of 17,627). Many kids' items are labelled Men or Women, so the gender field alone is not
+enough.
+\end{itemize}
+The query fuses image and text:
+\begin{equation}
+\mathbf{q} = \frac{0.6\,\mathbf{v}_{\mathrm{image}} + 0.4\,\mathbf{v}_{\mathrm{text}}}
+{\lVert 0.6\,\mathbf{v}_{\mathrm{image}} + 0.4\,\mathbf{v}_{\mathrm{text}} \rVert},
+\label{eq:fusion}
+\end{equation}
+where $\mathbf{v}_{\mathrm{image}}$ is the garment's CLIP image embedding and $\mathbf{v}_{\mathrm{text}}$ is the
+CLIP text embedding of its description (the three templates, averaged). Products are therefore ranked by
+0.6~$\times$ image similarity + 0.4~$\times$ text similarity. The weight 0.4 was chosen on the tuning frames with an
+automatic score (a product counts if its type and colour match the reference labels). That score rose from 0.19
+with the image alone to 0.38 at 0.4, the top of a flat plateau from 0.3 to 0.6 (0.35 after the later vocabulary
+cleanup, where 0.4 was still the best weight).
+
+\textbf{No-good-match cutoff.} If the best image-only similarity (same filters) is below 0.70, the app shows ``No
+close match found'' with the Shopping link and hides the products behind a toggle. On the tuning frames, every list
+below 0.70 was bad: 13 of the 25 bad lists and none of the 13 good ones.
+
+\subsection{Web Player}
+The backend is a FastAPI application that analyzes one frame at a time; the frontend is plain HTML and JavaScript
+without libraries. The browser scales the frame to at most 1280~px wide before upload. The player has its own
+control bar under the video, so the outlines never cover the controls (Fig.~\ref{fig:demo}). Outlines are SVG
+polygons traced from the masks (OpenCV \texttt{findContours}, then \texttt{approxPolyDP} at 0.4\% of the perimeter;
+specks under 5\% of the mask are left out); garments with no good match get a dashed outline. Seeking while paused
+analyzes the new frame 250~ms after the last seek, and older answers are ignored. Everything runs locally, with no
+internet connection.
+
+On the 7.8~GB laptop, Windows paged the idle models out of memory, and the next pause then took 7 to 20~s. The
+player therefore sends a warm-up request on page load and on play (at most every 30~s), so the models are back in
+memory by the next pause.
+
+\begin{figure*}[t]
+\centering
+\fcolorbox{black!25}{white}{\includegraphics[width=0.9\textwidth]{figures/demo_screenshot_cropped.jpg}}
+\caption{The player paused at 5:01 with the navy jacket selected. The sidebar shows the description, the Shopping
+button and five products. This pause took 0.82~s.}
+\label{fig:demo}
+\end{figure*}
+
+\subsection{Data, Tuning Frames and Test Frames}\label{sec:data}
+Table~\ref{tab:data} lists every dataset. The test frames were chosen by a fixed rule and never used for tuning.
+
+\begin{table}[t]
+\caption{Datasets}
+\label{tab:data}
+\centering
+\footnotesize
+\begin{tabular}{@{}L{0.35\columnwidth}L{0.29\columnwidth}L{0.26\columnwidth}@{}}
+\toprule
+Dataset & Used for & Size \\
+\midrule
+Fashion Product Images (Small), Kaggle & catalog to search & 17,627 products after filtering \\
+\emph{Tears of Steel} (Blender Foundation, CC BY 3.0) & demo video, tuning and test frames & 734~s, 1280$\times$534~px, 24~fps \\
+Tuning frames & thresholds, vocabulary, text weight & 19 frames, 40 garments \\
+Test frames & all retrieval and description results & 32 frames, 42 garments \\
+Fashionpedia validation~\cite{jia2020fashionpedia} & detection AP & 1,158 images \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Catalog.} The Kaggle dataset holds 44,441 product photos of 60$\times$80~px on white, from the online store
+Myntra. Apparel in the sub-categories Topwear, Bottomwear and Dress is kept, minus the article types dupatta,
+suspenders, belts, stockings, tights and swimwear; 22 malformed CSV rows are skipped and 729 duplicate photos (the
+same file hash under different ids) are removed. This leaves 17,627 products: 14,652 tops, 1,908 trousers, 498
+shorts, 455 dresses and 114 skirts. Tops are mostly T-shirts (about 7,000) and shirts (about 3,000); only about 300
+are jackets, blazers or other outerwear.
+
+\textbf{Tuning frames.} 18 frames from the film plus one sample photo from Ultralytics, with 40 garments. All
+thresholds, the description vocabulary and the text weight were set on them. Their numbers appear in
+Section~\ref{sec:method} only as the reason for a setting, never as results.
+
+\textbf{Test frames.} The rule was fixed before any clothing detection or search ran on these frames:
+\begin{enumerate}
+\item Split the film into 137 shots with ffmpeg scene-change detection (threshold 0.3).
+\item Drop the end credits, every shot that contains a tuning frame, and anything within 5~s of one.
+\item In each remaining shot, take the frame (sampled every 2~s) closest to the shot's middle; shots too short for a
+sample use their middle frame. Keep it if the person segmenter finds someone covering at least 3\% of the frame.
+This left 78 candidate shots.
+\item Keep only frames where at least one person's torso is visible and in focus, judged by eye.
+\end{enumerate}
+Only 32 of the 78 candidates passed, mostly because the film is full of face close-ups; about 50 had been planned.
+The pipeline found 42 garments in these frames.
+
+\textbf{Reference labels.} Each of the 42 garments has a label row: acceptable type words, catalog article types,
+colours and patterns, and for tops whether it is outerwear. The rows were drafted from the garment crops while seeing
+only each garment's detected group (needed to check the type words), with no descriptions, statuses, scores or
+products, and then reviewed and corrected by hand (7 of 42 rows changed). Four outlines were labelled wrong
+detections, for example the lower half of a long coat detected as a skirt.
+
+\textbf{Fashionpedia.} Its categories were mapped to the five groups: pants to trousers; shorts, skirt and dress to
+themselves; and shirt/blouse, top/t-shirt/sweatshirt, sweater, cardigan, jacket, vest and coat to top. Jumpsuits,
+capes, accessories, shoes and garment parts are not evaluated, because the detector has no such classes. A secondary
+split inside ``top'' counts jacket and coat as outerwear and shirt/blouse, top/t-shirt/sweatshirt and sweater as
+shirt; cardigan and vest are ambiguous and ignored.
+
+\subsection{Implementation}
+Everything runs in Python 3.11 on Windows, CPU only. Main packages, with versions pinned in the repository's
+\texttt{requirements.txt}: ultralytics 8.4.236, open\_clip\_torch 4.3.0, PyTorch 2.15.0, faiss-cpu 1.16.1,
+OpenCV 5.1.0.95, FastAPI 0.168.0 and pycocotools 2.0.11. Every threshold above is set in
+\texttt{pauseshop/config.py}. The code is available at \url{https://github.com/SakshiGupta1093/PauseShop}.
+
+% =====================================================================================================
+\section{Experiments and Results}\label{sec:results}
+% =====================================================================================================
+\subsection{Evaluation Protocol}
+
+\textbf{Retrieval: blind pooled judging.} Six variants of the system were run on every test garment. Each variant
+switches off one component of the full system (Table~\ref{tab:variants}). The top 5 products of all six variants
+were pooled and duplicates removed, giving 819 unique garment--product pairs. Ten garments were shown a second time,
+to measure self-agreement, which added 202 cards: 1,021 cards on 52 pages in total. The author judged them on a
+self-contained HTML page. Each page showed the frame, the garment's outline and crop, and its products in a fixed
+random order. No variant names, scores or descriptions were shown.
+
+\begin{table}[t]
+\caption{The Six Variants}
+\label{tab:variants}
+\centering
+\footnotesize
+\begin{tabular}{@{}lL{0.58\columnwidth}@{}}
+\toprule
+Variant & What changes \\
+\midrule
+full & the system as described in Section~\ref{sec:method} \\
+no background removal & the plain box crop is searched instead of the cut-out \\
+no trimming & masks are not trimmed to the wearer \\
+no group filter & search over all garment groups \\
+no kids filter & kids' products stay in the catalog \\
+image only & the query is the image embedding alone \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The judging rules were fixed before judging:
+\begin{itemize}
+\item A product is \emph{relevant} if it has the same type family (for example jacket/coat/blazer, or
+jeans/trousers), roughly the same colour, and is made for adults. Kids' products are never relevant, because the
+scenario is shopping for what an adult on screen wears.
+\item An outline that covers two garments is judged as the garment covering most of it. It is \emph{flagged} if it
+is about half and half, or not a garment at all.
+\end{itemize}
+Retrieval is scored on the 35 garments the app searches and the judge did not flag. Of the 42, five were skipped by
+the app (Section~\ref{sec:person}) and two more were flagged. Skipped garments were still judged, to check the skip
+rules.
+
+\textbf{Metrics.} For each list of 5: precision at 5 (P@5, the share of relevant products), hit at 5 (at least one
+relevant), good list (at least 3 of 5 relevant), and P@1. Each variant is compared with the full system on the same
+garments. Confidence intervals (95\%) come from a bootstrap that resamples frames, because garments in one frame are
+not independent. The exact two-sided sign test counts garments where a variant is better or worse than the full
+system in P@5, ignoring ties.
+
+\textbf{Descriptions.} The type word, colour and pattern of each description are compared with the reference labels
+on the 35 searched garments that are not labelled wrong detections. A description is correct as a whole when all
+three parts are.
+
+\textbf{Detection.} The detector ran on the 1,158 Fashionpedia validation images with the app's settings, except
+confidence 0.001 and at most 100 detections per image (the COCO convention). Box and mask AP were computed with
+pycocotools~\cite{lin2014coco}, per group. AP50 counts a detection as correct at IoU $\geq$ 0.5. The main score is
+the mean over the four groups that map one to one; ``top'' is approximate, because Fashionpedia outlines every layer
+(a jacket and the shirt under it), while the detector reports one garment per region.
+
+\textbf{Speed.} The whole pipeline ran three times on each of 47 frames, round-robin, after a warm-up: 141 runs in
+total. The frames were the sample photos plus film frames from every 10~s that lie in no candidate test shot. The
+laptop has an Intel CPU with 8 logical cores and 7.8~GB of RAM; PyTorch used 4 threads, and other applications were
+closed. The benchmark records the time of each step and the total per frame, grouped by the number of garments
+searched.
+
+\subsection{Retrieval Ablations}
+The full system found at least one relevant product for 34\% of the test garments (Table~\ref{tab:retrieval}). Both
+filters helped significantly; background removal did not.
+
+\begin{table}[t]
+\caption{Retrieval on 35 Test Garments, Judged Blind}
+\label{tab:retrieval}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Variant & P@5 [95\% CI] & hit@5 & Good lists & P@1 \\
+\midrule
+full & 0.10 [0.04, 0.16] & 0.34 & 1 of 35 & 0.09 \\
+no background removal & 0.10 [0.04, 0.17] & 0.31 & 2 of 35 & 0.09 \\
+no trimming & 0.09 [0.03, 0.16] & 0.26 & 2 of 35 & 0.09 \\
+no group filter & 0.05 [0.01, 0.11] & 0.20 & 1 of 35 & 0.03 \\
+no kids filter & 0.03 [0.01, 0.07] & 0.11 & 1 of 35 & 0.03 \\
+image only & 0.05 [0.01, 0.09] & 0.14 & 1 of 35 & 0.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Precision is low for every variant, and only one full-system list reached 3 of 5. P@5 and hit@5 therefore carry the
+comparison, not the good-list rate. Fig.~\ref{fig:ablation} shows each variant's paired difference from the full
+system.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_retrieval_ablation.pdf}
+\caption{Change in P@5 when one component is removed, paired on the same 35 garments: dot = difference from the
+full system, line = 95\% bootstrap CI over frames; blue = significant in a sign test ($p < 0.05$). ``Better/worse''
+counts garments whose P@5 rose or fell against the full system.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Filters.} Removing the group filter lowered P@5 by 0.046 (1 garment better, 8 worse, $p = 0.039$);
+removing the kids filter lowered it by 0.063 (0 better, 10 worse, $p = 0.002$). A filter can only help when the
+detector's group is right. The one garment that improved without the group filter was a coat's lower half, detected
+as a skirt.
+\item \textbf{Text in the query.} Image-only search halved P@5 (0.05 vs 0.10) and lowered hit@5 from 0.34 to 0.14.
+The sign test is not significant at 0.05 (3 better, 10 worse, $p = 0.092$).
+\item \textbf{Background removal.} No measurable effect: P@5 was 0.10 either way, with 7 garments better and 7 worse
+with the plain box crop.
+\item \textbf{Trimming} changed only 8 of the 35 masks. On those 8, P@5 was 0.10 with trimming and 0.05 without, too
+few garments to test.
+\end{itemize}
+
+\textbf{Judge consistency.} On the 10 repeated garments, 97.5\% of 202 product labels were identical (Cohen's kappa
+0.77~\cite{cohen1960kappa}), and all 10 flags were the same. The automatic rule used for tuning agreed with the
+human labels on 94.3\% of 650 unique pairs, but it is more lenient.
+
+\subsection{No-Good-Match Cutoff and Skip Rules}
+The 0.70 cutoff did not separate good lists from bad ones on the test frames (Table~\ref{tab:cutoff}). The hidden
+lists held about as many relevant products as the shown ones. The rank correlation between the best image score and
+the number of relevant products was $-0.08$. On the tuning frames, every list below 0.70 had been bad; that pattern
+did not carry over.
+
+\begin{table}[t]
+\caption{Full-System Lists on Either Side of the 0.70 Cutoff}
+\label{tab:cutoff}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Lists & Count & Relevant & P@5 & hit@5 & Good \\
+ & & products & & & lists \\
+\midrule
+shown (best score $\geq$ 0.70) & 17 & 9 & 0.11 & 0.29 & 1 \\
+hidden (best score $<$ 0.70) & 18 & 8 & 0.09 & 0.39 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The skip rules removed five garments, which were judged anyway. ``Not worn by a person'' skipped exactly the two
+outlines the reference labels call mostly a console and half a gun. ``Too small'' skipped a garment whose
+full-system list had 4 of 5 relevant products, the best list in the test set.
+
+\subsection{Descriptions}
+On 35 garments, the type word was correct for 24 (69\%), the colour for 27 (77\%) and the pattern for 23 (66\%). All
+three were correct for 16 (46\%) (Table~\ref{tab:description}). All 12 pattern errors called a plain garment
+``printed'' or ``floral''; the cause was hologram light, harness straps or knitted trim. Most type errors were on one
+red leather jacket, called a coat, a blouse or a T-shirt in different shots.
+
+\begin{table}[t]
+\caption{Description Accuracy on 35 Test Garments}
+\label{tab:description}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Part & Correct & Accuracy \\
+\midrule
+type word & 24 of 35 & 0.69 \\
+colour & 27 of 35 & 0.77 \\
+pattern & 23 of 35 & 0.66 \\
+whole description & 16 of 35 & 0.46 \\
+\midrule
+outerwear yes/no: detector class & 5 of 26 & 0.19 \\
+outerwear yes/no: CLIP type word & 22 of 26 & 0.85 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every top with a clear answer in the test set (26) is outerwear. CLIP's type word said outerwear for 22 of them; the
+detector's class said so for only 5. This set measures jacket recall only, not a bias towards jackets.
+
+\subsection{Detection on Fashionpedia}
+Trousers and dresses are found reliably; skirts are the weakest clean group (Table~\ref{tab:detection}). Mask AP is
+well below box AP, likely because DeepFashion2 and Fashionpedia draw masks differently and the input is only 640~px.
+Recall for ``top'' stops at about 0.77 at any threshold, because Fashionpedia outlines both a jacket and the shirt
+under it. Inside ``top'', the detector's own shirt-or-outerwear call is unreliable, which is why CLIP names the kind
+of top.
+
+\begin{table}[t]
+\caption{Detection on 1,158 Fashionpedia Validation Images}
+\label{tab:detection}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{AP50} & \multicolumn{2}{c}{AP} & P / R \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Group & GT & box & mask & box & mask & at 0.25 \\
+\midrule
+trousers & 314 & 0.84 & 0.78 & 0.62 & 0.46 & 0.61 / 0.90 \\
+dress & 508 & 0.79 & 0.77 & 0.66 & 0.53 & 0.77 / 0.83 \\
+shorts & 106 & 0.73 & 0.58 & 0.48 & 0.31 & 0.64 / 0.78 \\
+skirt & 162 & 0.52 & 0.49 & 0.41 & 0.31 & 0.58 / 0.61 \\
+\textbf{mean of 4 above} & 1,090 & \textbf{0.72} & \textbf{0.66} & \textbf{0.54} & \textbf{0.40} & 0.65 / 0.78 \\
+\midrule
+top (approximate) & 921 & 0.67 & 0.59 & 0.55 & 0.32 & 0.74 / 0.68 \\
+\quad outerwear & 287 & 0.56 & 0.53 & 0.48 & 0.29 & 0.80 / 0.60 \\
+\quad shirt & 600 & 0.53 & 0.45 & 0.43 & 0.25 & 0.58 / 0.59 \\
+\bottomrule
+\end{tabular}
+\\[3pt]
+\parbox{\columnwidth}{\footnotesize GT = ground-truth items. AP = COCO AP averaged over IoU 0.50 to 0.95. P / R =
+box precision and recall at the app's confidence 0.25. Outerwear = jacket, coat; shirt = shirt/blouse,
+top/t-shirt/sweatshirt, sweater.}
+\end{table}
+
+\subsection{Speed}\label{sec:speed}
+Fig.~\ref{fig:latency} shows the server time per pause. Of 141 runs, 2 took more than 1.5~s and none more than 3~s.
+On frames with garments, the time splits into description 34\% (mostly the CLIP text encoder), detection 19\%,
+person segmentation 19\%, CLIP image embedding 19\%, cut-outs 7\% and FAISS search 2\%. Starting the server takes 41
+to 57~s, once.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_latency.pdf}
+\caption{Server time per pause by the number of garments searched (141 runs on 47 frames, CPU laptop). Dot =
+median; bar = middle 50\% of runs; thin line = up to the slowest run. The browser adds about 0.1 to 0.3~s for
+encoding and upload.}
+\label{fig:latency}
+\end{figure}
+
+\subsection{Examples}
+Fig.~\ref{fig:examples} shows a good result and a failure from the test frames.
+
+\begin{figure}[t]
+\centering
+\footnotesize
+\begin{minipage}{\columnwidth}
+\textbf{\textcolor{goodgreen}{3 of 5 relevant}}\enspace Navy jacket at 5:01, described as ``navy blue jacket''\\[2pt]
+\raisebox{-0.5\height}{\includegraphics[height=0.84in]{figures/example_good_crop.jpg}}\hfill
+\raisebox{-0.5\height}{\includegraphics[width=0.83\columnwidth]{figures/example_good_tiles.png}}\\[5pt]
+\textbf{\textcolor{badred}{0 of 5 relevant}}\enspace Red leather jacket at 3:35, described as ``maroon floral blouse''\\[2pt]
+\raisebox{-0.5\height}{\includegraphics[width=0.15\columnwidth]{figures/example_failure_crop.jpg}}\hfill
+\raisebox{-0.5\height}{\includegraphics[width=0.83\columnwidth]{figures/example_failure_tiles.png}}
+\end{minipage}
+\caption{A good result and a failure from the test frames; green frames mark products judged relevant. The red
+leather jacket's knitted trim was likely read as ``floral''. Image-only search also found 0 of 5 (mostly T-shirts),
+so the description is not the only cause. Its best image score of 0.80 passed the cutoff.}
+\label{fig:examples}
+\end{figure}
+
+\subsection{Context from Prior Work (Not Directly Comparable)}\label{sec:prior}
+Published fashion-retrieval and detection results measure different things from this evaluation, so they are given
+here as context only; they are not placed next to PauseShop's results as a head-to-head comparison.
+
+\textbf{Retrieval.} DeepFashion2's Match R-CNN~\cite{ge2019deepfashion2} is trained on more than 686K
+commercial--consumer pairs and evaluated on exact-item retrieval: a query counts as correct if the identical item
+appears among the top $k$ results of a gallery that is known to contain it. Even with ground-truth boxes, its top-20
+accuracy stays below 0.7. Kiapour et al.~\cite{kiapour2015where} learn a street-to-shop similarity from their
+matched pairs and are given the query's box and category; for dresses, their learned similarity places the correct
+item in the top 10 for 33.5\% of queries and at rank 1 for 15.6\%. PauseShop differs on every axis:
+(i) \emph{dataset}: film frames against a web-store catalog of 60$\times$80~px photos that does not contain the
+on-screen garments, rather than consumer or street photos against shop photos of the same items; (ii) \emph{task}:
+similar items, not the exact item; (iii) \emph{metric}: P@5 and hit@5 from one judge's relevance labels (same type
+family, roughly the same colour, made for adults), not top-$k$ exact-match accuracy; and (iv) \emph{models}:
+pretrained and used as is, with no paired data, rather than trained on hundreds of thousands of pairs. PauseShop's
+hit@5 of 0.34 is therefore neither better nor worse than these numbers: it answers a different, looser question on
+different input.
+
+\textbf{Detection.} On DeepFashion2's own validation set, Mask R-CNN reaches a box AP of 0.667 and a mask AP of 0.674
+\cite{ge2019deepfashion2}. PauseShop's detector is a different model (YOLOv8s, trained by others on DeepFashion2) and
+is tested here on a different dataset that it never saw (Fashionpedia), with different classes (five coarse groups
+mapped from Fashionpedia's categories) and a different annotation style (Fashionpedia outlines every layer). Its box
+AP of 0.54 over the four cleanly mapped groups is a cross-dataset result, not a comparison with
+\cite{ge2019deepfashion2}.
+
+% =====================================================================================================
+\section{Discussion}\label{sec:discussion}
+% =====================================================================================================
+\subsection{Key Findings}
+The weakest part of the system is the catalog, not the vision models. Of the 35 judged garments, 26 are tops labelled
+outerwear (jackets and coats), but the catalog has about 300 outerwear items among 17,627 products. Most queries
+therefore have few right answers to find. The catalog photos are also tiny (60$\times$80~px) studio shots, while the
+queries are sharp film crops in coloured light.
+
+What the results support:
+\begin{itemize}
+\item \textbf{The filters are the clearest win.} They need no learning and can only help when the detector's group
+is right.
+\item \textbf{Adding the description to the query helps}, consistently but not significantly on 35 garments
+($p = 0.092$). Hit@5 more than doubled.
+\end{itemize}
+
+\subsection{What Did Not Work}
+\begin{itemize}
+\item \textbf{Background removal made no difference on the test frames}, even though it looked helpful in an early
+check of 5 queries. Possible reasons: CLIP may already discount much of the background, and cut-outs of fragmented
+masks lose some shape. A larger test set would be needed to see a small effect.
+\item \textbf{The cutoff should be retuned or removed.} Tuned on 40 garments, it hid as much relevant content as it
+showed. CLIP similarity scores are not comparable across garments. The ``too small'' rule also dropped the best list
+in the test set.
+\item \textbf{Hubness is real.} During tuning, one kids' T-shirt appeared in 7 of 13 result lists. Mean-centering
+the embeddings did not help. Excluding kidswear removed that item, but an adult T-shirt then appeared in 17 of 38
+lists; the text fusion cut that to 6.
+\item \textbf{Vocabulary tweaks.} ``Camouflage'' had to be removed (Section~\ref{sec:description}); a pattern
+confidence threshold and a single prompt template instead of three brought no gain on the tuning frames.
+\end{itemize}
+
+\subsection{Limitations}
+\begin{itemize}
+\item \textbf{One film, small cast.} The 32 test frames are held-out frames, not held-out garments: the same
+characters' clothes appear in tuning and test frames, from other shots.
+\item \textbf{Fewer test frames than planned.} The torso rule left 32 frames instead of about 50, so confidence
+intervals are wide.
+\item \textbf{Frames seen during development.} 7 of the 32 test frames come from shots that also contain a frame
+whose results were looked at while building the demo. Nothing was tuned on them, and frames were picked by the fixed
+rule.
+\item \textbf{One judge.} Self-agreement (kappa 0.77) shows consistency, not agreement between people.
+\item \textbf{Imperfect blinding.} The judge never saw which variant found a product, but some products can only
+come from one variant: kids' products from ``no kids filter'', other garment groups from ``no group filter''.
+\item \textbf{Detection domain.} Fashionpedia is fashion photography, mostly full-body, not film frames. Only four
+groups map one to one; the ``top'' score is approximate.
+\end{itemize}
+
+\subsection{Future Work}
+\begin{enumerate}
+\item \textbf{A better catalog:} more outerwear, larger photos, and products photographed on people, closer to film
+frames.
+\item \textbf{A fashion-tuned CLIP} such as FashionCLIP~\cite{chia2022fashionclip}, which the code can swap in
+through OpenCLIP.
+\item \textbf{A detector that handles layers}, for example one trained on Fashionpedia, so a jacket and the shirt
+under it are found separately.
+\item \textbf{A score that predicts quality}, to replace the 0.70 cutoff, for example a re-ranker trained on the
+judgments collected here.
+\item \textbf{A larger evaluation} with several films and more than one judge.
+\end{enumerate}
+
+% =====================================================================================================
+\section{Conclusion}
+% =====================================================================================================
+PauseShop shows that pretrained models alone can turn a paused film frame into outlined, described and searchable
+garments in about one second on a CPU laptop. Person-aware masks and simple catalog filters make the results
+cleaner, and the two filters are the only components whose removal lowered precision significantly. Retrieval
+quality, though, is limited by a catalog that barely contains the jackets and coats people wear on screen.
+
+\section*{Acknowledgment: Data, Models and Code}
+{\raggedright
+\begin{itemize}
+\item Demo video: \emph{Tears of Steel}, (CC) Blender Foundation \textbar{} \url{mango.blender.org}, licensed
+CC BY 3.0.
+\item Product catalog: Fashion Product Images (Small) by Param Aggarwal, Kaggle,
+\url{https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small}.
+\item Detection test set: Fashionpedia validation images and annotations~\cite{jia2020fashionpedia},
+\url{https://fashionpedia.github.io/home/}.
+\item Detector and person segmenter weights: \texttt{deepfashion2\_yolov8s-seg.pt} and
+\texttt{person\_yolov8s-seg.pt} from Bingsu/adetailer on Hugging Face, \url{https://huggingface.co/Bingsu/adetailer}.
+\item Libraries: Ultralytics, OpenCLIP, PyTorch, FAISS, OpenCV, FastAPI, pycocotools.
+\item Project code: \url{https://github.com/SakshiGupta1093/PauseShop}.
+\end{itemize}
+\par}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

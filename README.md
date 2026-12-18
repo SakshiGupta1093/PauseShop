@@ -177,6 +177,18 @@ The demo screenshot (`assets/demo_screenshot.jpg`) is a live run of the web play
 The project report (19 pages, US letter) is `reports/report/PauseShop_report.pdf`: method, data,
 evaluation protocol, results on the held-out test frames, limitations and references.
 
+The same report as an **IEEE two-column conference paper** (8 pages) is
+`reports/report/ieee/PauseShop_IEEE_report.pdf`. Its source folder is self-contained and uploads to Overleaf
+as is: `main.tex` (based on the official IEEE conference template), `refs.bib`, `IEEEtran.cls`, `IEEEtran.bst`
+and `figures/`. To rebuild it with MiKTeX or TeX Live:
+
+```powershell
+# charts drawn from reports/figures/*.csv + pictures copied from the poster assets (skips existing files)
+.\.venv\Scripts\python.exe -m scripts.make_report_figures
+cd reports/report/ieee
+pdflatex main; bibtex main; pdflatex main; pdflatex main   # -> main.pdf
+```
+
 ## Project layout
 
 ```
@@ -185,7 +197,8 @@ pauseshop/     pipeline code (config, detection, garments, embeddings, catalog, 
 frontend/      the web player (plain HTML/CSS/JS)
 scripts/       runnable entry points
 eval/          tuning frame list, labels and results; Phase 6 test-frame candidates (small CSV/text files)
-reports/       Phase 6 result tables and figures (figures/), poster + talk script (poster/), report PDF (report/)
+reports/       Phase 6 result tables and figures (figures/), poster + talk script (poster/), report PDF (report/),
+               IEEE version of the report with its LaTeX source (report/ieee/)
 data/          datasets, videos, frames, test images   (not in git)
 models/        model weights                           (not in git)
 outputs/       debug images from the scripts           (not in git)
