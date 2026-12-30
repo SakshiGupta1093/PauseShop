@@ -1,14 +1,14 @@
 # PauseShop
 
-Pause a video and shop the outfits on screen. PauseShop finds each piece of clothing in the
-paused frame, describes it ("navy blue jacket") and shows the five most similar products from a
-catalog, plus a Google Shopping link. Everything runs locally on a CPU.
+**PauseShop** finds the clothes people are wearing in a paused video frame and shows similar products you can buy.
+
+When you pause a show on Prime Video, X-Ray tells you who's on screen. I wanted it to tell me what they're wearing, so I built a version that outlines every garment in the frame, describes it, and finds lookalikes from a product catalog, all in about a second on a laptop.
+
+Demo video : https://youtu.be/NSagh9SATNE
 
 <!-- Demo GIF goes here:
 ![PauseShop demo](docs/demo.gif)
 -->
-
-Demo video (silent, 2x speed): https://youtu.be/NSagh9SATNE
 
 ## Quick start
 
