@@ -1,238 +1,121 @@
 # PauseShop
 
-Pause a video and see what people on screen are wearing. PauseShop detects each
-clothing item in the paused frame, describes it (e.g. "black leather jacket"),
-and shows visually similar products from a catalog, plus a Google Shopping link.
+Pause a video and shop the outfits on screen. PauseShop finds each piece of clothing in the
+paused frame, describes it ("navy blue jacket") and shows the five most similar products from a
+catalog, plus a Google Shopping link. Everything runs locally on a CPU.
 
-CS 5330 (Computer Vision) final project, Northeastern University.
+<!-- Demo GIF goes here:
+![PauseShop demo](docs/demo.gif)
+-->
 
-## Submission info
+Demo video (silent, 2x speed): https://youtu.be/NSagh9SATNE
 
-- **Name:** Sakshi Gupta (solo project, no other group members)
-- **Project description:** PauseShop is a video player that works like an "X-Ray for outfits". When
-  the user pauses, the current frame is sent to a local Python server. A YOLOv8 segmentation model
-  (pretrained on DeepFashion2) finds and outlines each clothing item, person masks check that someone
-  is wearing it, and the garment is cut out from the background. CLIP describes each item zero-shot
-  (type, colour, pattern, e.g. "navy blue jacket") and finds the 5 most similar products in a catalog
-  of 17.6k clothing photos with a FAISS index, plus a Google Shopping search link. The player draws
-  clickable outlines on the paused frame and shows the results in a sidebar. Everything runs on a CPU
-  in about 1 s per pause. Evaluation: detection AP on Fashionpedia, a speed benchmark, and blind human
-  judgments of the top-5 products on 32 held-out movie frames, with ablations of each design choice.
-- **Demo video (silent, 2x speed):** https://youtu.be/NSagh9SATNE
-- **Report:** `reports/report/ieee/PauseShop_IEEE_report.pdf`
-- **Data and models** (not included; download steps under Setup below):
-  - Product catalog: Kaggle Fashion Product Images (Small),
-    https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small
-  - Demo video: *Tears of Steel* (CC BY 3.0) © Blender Foundation | mango.blender.org,
-    https://mango.blender.org/
-  - Detection evaluation: Fashionpedia validation set, https://fashionpedia.github.io/home/
-  - Clothing detector and person segmenter weights: https://huggingface.co/Bingsu/adetailer
-  - CLIP ViT-B/32 (OpenAI weights) via open_clip, https://github.com/mlfoundations/open_clip
+## Quick start
 
-## Pipeline
-
-1. **Frontend**: a web video player grabs the frame when you pause and sends it to the backend.
-2. **Detection + segmentation**: YOLOv8-seg pretrained on DeepFashion2 (13 clothing classes).
-3. **Background removal**: each garment's mask cuts it out of the frame.
-4. **Description**: CLIP zero-shot matching for type, color and pattern.
-5. **Visual search**: CLIP embeddings of the product catalog, searched with FAISS (top 5),
-   using the garment's image embedding mixed with the text embedding of its description.
-6. **Shopping link**: a Google Shopping search URL built from the description.
-
-## Setup (Windows, PowerShell, CPU only)
-
-Requires Python 3.11.
+You need Python 3.11, ffmpeg and a Kaggle API token for the product catalog
+(kaggle.com → Settings → API → Create New Token, saved as `C:\Users\<you>\.kaggle\kaggle.json`).
+Tested on Windows 11 with PowerShell, CPU only.
 
 ```powershell
+git clone https://github.com/SakshiGupta1093/PauseShop.git
+cd PauseShop
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# Download the model weights (clothing detector + person segmenter) and sample test images
-python -m scripts.download_assets
-```
+python -m scripts.download_assets     # clothing detector + person segmenter weights
+python -m scripts.download_catalog    # product photos (~600 MB)
+python -m scripts.build_index         # CLIP embeddings + FAISS index (~20 min on CPU, once)
 
-### Product catalog and search index
-
-Needs a Kaggle API key at `C:\Users\<you>\.kaggle\kaggle.json`
-(kaggle.com → Settings → API → Create New Token).
-
-```powershell
-# Download the catalog (~600 MB): data/catalog/styles.csv + data/catalog/images/
-python -m scripts.download_catalog
-
-# Embed ~17.6k clothing product photos with CLIP and build the FAISS index (~20-25 min on CPU, once)
-python -m scripts.build_index
-```
-
-### Demo video
-
-Download *Tears of Steel* (720p, 372 MB) from the official Blender mirror into `data/videos/`:
-
-```powershell
+# Demo film: Tears of Steel (372 MB) and a browser-friendly .mp4 copy
 curl.exe -L -o data\videos\tears_of_steel_720p.mov http://ftp.nluug.nl/pub/graphics/blender/demo/movies/ToS/tears_of_steel_720p.mov
-
-# Make a copy Chrome can play (.mp4, H.264 + AAC; the .mov is kept). Needs ffmpeg.
 python -m scripts.convert_video --video data\videos\tears_of_steel_720p.mov
+
+python -m scripts.run_demo            # loads the models (about a minute), opens http://127.0.0.1:8000
 ```
 
-Other clips (e.g. from Pexels) can go in `data/videos/` too. `.mp4`/`.webm` files play directly;
-other formats show up in the player as "needs conversion" until converted the same way.
+Pick the video, play it and pause. Each garment gets a clickable outline. Click one to see its
+description, five similar products and a Shopping link. A dashed outline means no close match was
+found. Any `.mp4` you put in `data/videos/` also shows up in the player. Once set up, the demo runs
+offline; only the Shopping links need the internet.
 
-## Web demo
+## How it works
 
-```powershell
-python -m scripts.run_demo
-```
+1. **Grab the frame.** On pause, the player (plain HTML/JS) copies the frame to a canvas and sends
+   it to a local FastAPI server.
+2. **Detect clothing.** YOLOv8s-seg trained on DeepFashion2 (13 clothing classes) returns a box and
+   a pixel mask for each garment.
+3. **Cut it out.** A second YOLOv8 model segments the people. A garment must lie mostly inside one
+   person, so a robot or a newspaper is skipped. Pixels that belong to another person are removed,
+   and the garment is placed on a white background like a catalog photo.
+4. **Describe it.** CLIP (ViT-B/32) picks the type, colour and pattern zero-shot from short word
+   lists.
+5. **Search the catalog.** The garment's CLIP image embedding is mixed 60/40 with the text
+   embedding of its description and searched in a FAISS index of 17.6k product photos. The search
+   only looks at the same garment group (top, trousers, shorts, skirt or dress) and at adult
+   clothing. If the best image match is weak, the garment is marked "no close match".
+6. **Show it.** The player draws the outlines over the paused frame. The sidebar shows the
+   description, the top 5 products and a Google Shopping search for the description.
 
-This loads all models (30-50 s on a laptop CPU), warms them up, and opens
-http://127.0.0.1:8000 in the browser. Pick a video, play it, and pause:
+Thresholds and on/off switches for every step are in [pauseshop/config.py](pauseshop/config.py).
 
-- every garment found in the paused frame gets a clickable outline (dashed = no close match);
-- clicking one shows its description, the 5 most similar catalog products, and a Google Shopping link;
-- garments with no close match say so and offer the Shopping link instead;
-- detections nobody is wearing (robots, a newspaper) are skipped, and the status line says so;
-- *Shop this scene* lists every garment in the frame;
-- pressing play clears everything.
+## Results
 
-The control bar sits under the video (play/pause, seek bar, mute), so it never covers outlines
-at the bottom of the frame. Clicking the picture or pressing Space also plays and pauses.
+Measured on one laptop (Intel CPU, PyTorch with 4 threads, 8 GB RAM). Descriptions and product
+matches were judged on 32 frames from the film that were not used to tune anything.
 
-Everything runs locally and works offline (models, catalog, index and videos are on disk);
-only the Google Shopping links need internet. `--no-browser` skips opening a tab, `--port` changes the port.
-A pause takes about 0.3 s (no clothing) to 1.5 s (four garments) on a 4-core laptop CPU.
+| What | How it was measured | Result |
+|---|---|---|
+| Clothing detection | Fashionpedia validation set (1,158 photos), box AP50 | 0.722 averaged over trousers, shorts, skirts and dresses; 0.667 for tops |
+| Speed per pause | median of 141 runs on 47 frames | 0.24 s with no clothing, 1.12 s with 4 garments; no run over 3 s |
+| Descriptions | 35 garments, compared with hand labels | type 69%, colour 77%, pattern 66%, all three right 46% |
+| Similar products | 35 garments, top 5 judged by hand without knowing which setting found them | precision@5 0.097; a relevant product in the top 5 for 34% of garments |
 
-## Scripts
+A product counts as relevant if it is the same kind of garment, roughly the same colour and made
+for adults. On the same 35 garments, turning off the kidswear filter (precision@5 0.034) or the
+garment-group filter (0.051) made results significantly worse. Image-only search, without the
+description, scored 0.051, but that drop is not statistically significant (p = 0.09). Background
+removal and person trimming made no measurable difference.
 
-Run every command from the repo root with the venv active. Results are saved to `outputs/`;
-a script never overwrites an earlier figure (a taken name gets `_2`, `_3`, ...).
+Product search is the weak spot: 26 of the 35 test garments are jackets or coats, and the
+catalog has only about 300 outerwear items among 17.6k products, most of them T-shirts and shirts.
 
-```powershell
-# Grab still frames from a video: one every 20 s, plus a contact sheet to pick frames by eye
-python -m scripts.extract_frames --video data\videos\tears_of_steel_720p.mov --every 20
-python -m scripts.extract_frames --video data\videos\tears_of_steel_720p.mov --times 40 240
+The result tables are in [reports/figures/](reports/figures/), made by `scripts/eval_detection.py`,
+`scripts/eval_speed.py` and `scripts/eval_retrieval.py`. A longer write-up is in
+[reports/report/ieee/PauseShop_IEEE_report.pdf](reports/report/ieee/PauseShop_IEEE_report.pdf).
 
-# Phase 1: detect + segment clothing (default image: data/test_images/bus.jpg)
-python -m scripts.detect_image
-python -m scripts.detect_image --images path\to\frame.jpg
+## Known limitations
 
-# Phase 2: cut each garment out onto a white background (default image: data/test_images/zidane.jpg)
-# Saves a comparison figure: box crop | mask cut-out | mask trimmed to its person
-python -m scripts.crop_garments --images path\to\frame.jpg
-
-# Phases 3-4: for every garment in a frame, describe it ("navy blue jacket"), build its
-# Google Shopping link and find the 5 most similar catalog products
-# (default image: data/test_images/zidane.jpg)
-python -m scripts.search_similar --frames path\to\frame.jpg
-
-# Phase 4 tuning: compare text/image weights for the search on the tuning frames
-python -m scripts.compare_text_weights
-```
-
-`search_similar` also writes a `_log.csv` next to the figure: one line per garment with its
-size, number of mask pieces, share inside its wearer's mask, description, Google Shopping link
-and status (`shown`, `no_good_match`, or `skipped` with the reason).
-
-Settings are in [pauseshop/config.py](pauseshop/config.py), including the on/off switches used
-for the report comparisons (`TRIM_MASKS_TO_PERSON`, `REQUIRE_WEARER`, `FILTER_SEARCH_BY_GARMENT_GROUP`,
-`EXCLUDE_KIDSWEAR`, `FUSE_TEXT_WITH_IMAGE`) and the tuned values (`MIN_GARMENT_AREA`,
-`MAX_GARMENT_PIECES`, `NO_GOOD_MATCH_SCORE`, `TEXT_WEIGHT`).
-
-## Tuning data
-
-The thresholds and weights were chosen on 19 **tuning frames** listed in
-[eval/tuning_frames.txt](eval/tuning_frames.txt). The evidence is in `eval/`: hand judgments
-of the image-only results (`tuning_judgments.csv`), reference labels per garment
-(`tuning_garment_labels.csv`), the text-weight comparison (`text_weight_comparison.csv`) and
-the CLIP descriptions (`tuning_descriptions.csv`). The final evaluation uses different frames.
-
-## Evaluation (Phase 6)
-
-```powershell
-# Test-frame candidates: one frame per film shot with a large enough person, away from the tuning
-# frames and the end credits. Writes eval/eval_frame_candidates.csv + contact sheets to mark by hand.
-python -m scripts.pick_eval_frames
-python -m scripts.pick_eval_frames --mark          # redraw the sheets after marking torso_visible
-python -m scripts.pick_eval_frames --freeze 50     # write eval/eval_frames.txt (refuses to overwrite)
-
-# Detection on the Fashionpedia validation set (COCO box/mask AP per garment group)
-python -m scripts.eval_detection --prepare         # download + extract the 1,158 val images (once)
-python -m scripts.eval_detection
-
-# Speed: time per pipeline step by number of garments, plus cold start
-python -m scripts.eval_speed
-
-# Retrieval, judged blind by hand: six settings (full system, no background removal, no person
-# trimming, no group filter, no kidswear filter, image only), products pooled per garment
-python -m scripts.eval_retrieval prepare --frames eval/eval_frames.txt --out eval/retrieval_test
-python -m scripts.eval_retrieval labels-sheet --run eval/retrieval_test --labels eval/retrieval_test/labels.csv
-#   -> open eval/retrieval_test/judge.html, judge, Export CSV
-python -m scripts.eval_retrieval score --run eval/retrieval_test --judgments path\to\judgments.csv --labels path\to\labels.csv
-```
-
-Results (CSV + PNG) are written to `reports/figures/`, never overwriting earlier files.
-
-Test frames: `eval/eval_frames.txt`, 32 Tears of Steel frames, frozen before any result on them was
-looked at. About 50 were planned, but only 32 candidate shots show a person's torso (the film is full of
-face close-ups). Judging rule: a product is relevant if it is the same type of garment, roughly the same
-colour and made for adults (kids' products never count). An outline that covers two garments is judged
-as the garment that covers most of it. The judgments and reference labels are in `eval/retrieval_test/`;
-the retrieval, cutoff and description results are summarised in `reports/figures/retrieval_summary.txt`.
-
-## Poster
-
-One-page poster (landscape US letter) with the real results, plus a 3-minute talk script:
-`reports/poster/poster.pdf`, `poster_preview.png`, `talk_script.txt`. The editable source is
-`reports/poster/poster.html` + `poster.css`; its pictures and charts are in `reports/poster/assets/`.
-
-```powershell
-# Charts, pipeline pictures, the two retrieval examples and the QR code, made from the results files
-# (existing files are kept: delete one to make it again)
-python -m scripts.make_poster_figures
-# PDF + PNG preview with headless Chrome (never overwrites: a second run writes poster_2.pdf, ...)
-python -m scripts.render_poster
-```
-
-The demo screenshot (`assets/demo_screenshot.jpg`) is a live run of the web player, paused at 5:01.
-
-## Report
-
-The project report (19 pages, US letter) is `reports/report/PauseShop_report.pdf`: method, data,
-evaluation protocol, results on the held-out test frames, limitations and references.
-
-The same report as an **IEEE two-column conference paper** (8 pages) is
-`reports/report/ieee/PauseShop_IEEE_report.pdf`. Its source folder is self-contained and uploads to Overleaf
-as is: `main.tex` (based on the official IEEE conference template), `refs.bib`, `IEEEtran.cls`, `IEEEtran.bst`
-and `figures/`. To rebuild it with MiKTeX or TeX Live:
-
-```powershell
-# charts drawn from reports/figures/*.csv + pictures copied from the poster assets (skips existing files)
-.\.venv\Scripts\python.exe -m scripts.make_report_figures
-cd reports/report/ieee
-pdflatex main; bibtex main; pdflatex main; pdflatex main   # -> main.pdf
-```
-
-## Project layout
-
-```
-pauseshop/     pipeline code (config, detection, garments, embeddings, catalog, describe,
-               pipeline = all steps together, api = web server)
-frontend/      the web player (plain HTML/CSS/JS)
-scripts/       runnable entry points
-eval/          tuning frame list, labels and results; Phase 6 test-frame candidates (small CSV/text files)
-reports/       Phase 6 result tables and figures (figures/), poster + talk script (poster/), report PDF (report/),
-               IEEE version of the report with its LaTeX source (report/ieee/)
-data/          datasets, videos, frames, test images   (not in git)
-models/        model weights                           (not in git)
-outputs/       debug images from the scripts           (not in git)
-```
+- **Small catalog.** The product photos are 60x80 px and mostly T-shirts and shirts, so jackets and
+  coats rarely find a good match.
+- **Small evaluation.** 32 frames from one film, judged by one person. The cast is small, so the same
+  outfits appear (from other shots and angles) in the frames used for tuning.
+- **The "no close match" cutoff is unreliable.** On the test frames, the lists it hid held about as
+  many relevant products as the lists it showed.
+- **Pattern errors.** CLIP calls plain garments "printed" or "floral" when they have hologram light,
+  straps or knitted trim on them. This caused all 12 pattern errors in the test set.
+- **Shirts vs. jackets.** The detector often confuses the two, so it only decides the garment
+  group; CLIP decides the type.
+- **Imperfect masks.** Occluders such as railings or a hand stay inside a mask, and an arm crossing a
+  garment cuts it into pieces.
+- **Memory.** The server uses about 3.7 GB. On an 8 GB laptop, Windows can page it out while idle,
+  and the next pause then takes several seconds. The player sends warm-up requests on page load
+  and on play to reduce this.
+- Only tested on Windows, CPU only.
 
 ## Credits
 
-- Clothing detector weights: `deepfashion2_yolov8s-seg.pt` from [Bingsu/adetailer](https://huggingface.co/Bingsu/adetailer), trained on DeepFashion2.
-- Person segmenter weights: `person_yolov8s-seg.pt` from the same repo.
-- Detection framework: [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics).
-- Product catalog: [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) by Param Aggarwal, Kaggle.
-- CLIP: [OpenAI CLIP](https://github.com/openai/CLIP) ViT-B/32 weights via [open_clip](https://github.com/mlfoundations/open_clip); search with [FAISS](https://github.com/facebookresearch/faiss).
-- Detection evaluation: [Fashionpedia](https://fashionpedia.github.io/home/) validation set (Jia et al., ECCV 2020), scored with [pycocotools](https://github.com/cocodataset/cocoapi).
-- Demo video: *Tears of Steel*, (CC) Blender Foundation | [mango.blender.org](https://mango.blender.org), licensed CC BY 3.0.
+- **Film:** *Tears of Steel*, (CC) Blender Foundation | [mango.blender.org](https://mango.blender.org),
+  licensed CC BY 3.0.
+- **Product catalog:** [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small)
+  by Param Aggarwal, Kaggle.
+- **Detection evaluation:** [Fashionpedia](https://fashionpedia.github.io/home/) validation set
+  (Jia et al., ECCV 2020), scored with [pycocotools](https://github.com/cocodataset/cocoapi).
+- **Clothing detector:** `deepfashion2_yolov8s-seg.pt` from
+  [Bingsu/adetailer](https://huggingface.co/Bingsu/adetailer), trained on
+  [DeepFashion2](https://github.com/switchablenorms/DeepFashion2).
+- **Person segmenter:** `person_yolov8s-seg.pt` from the same repository.
+- **CLIP:** [OpenAI CLIP](https://github.com/openai/CLIP) ViT-B/32 weights via
+  [open_clip](https://github.com/mlfoundations/open_clip).
+- **Built with** [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics),
+  [FAISS](https://github.com/facebookresearch/faiss) and [FastAPI](https://fastapi.tiangolo.com/).
